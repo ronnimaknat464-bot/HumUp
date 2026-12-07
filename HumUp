@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Казино ⭐</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: var(--tg-theme-bg-color, #17212b);
+    --card: var(--tg-theme-secondary-bg-color, #232e3c);
+    --text: var(--tg-theme-text-color, #ffffff);
+    --hint: var(--tg-theme-hint-color, #8a99a8);
+    --accent: var(--tg-theme-button-color, #2ea6ff);
+    --accent-text: var(--tg-theme-button-text-color, #ffffff);
+    --danger: #e05252;
+    --win: #4cd964;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 20px 16px 32px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; user-select: none;
+  }
+  .header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--card); object-fit: cover; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .hello { font-size: 15px; }
+  .hello b { display: block; font-size: 18px; margin-top: 2px; }
+
+  .balance {
+    background: var(--card); border-radius: 16px;
+    padding: 22px; text-align: center; margin-bottom: 24px;
+  }
+  .balance .label { color: var(--hint); font-size: 14px; margin-bottom: 6px; }
+  .balance .amount { font-size: 40px; font-weight: 700; }
+  .balance .amount span { font-size: 24px; }
+
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 16px;
+  }
+  .tab {
+    flex: 1; padding: 12px; border-radius: 12px;
+    background: var(--card); color: var(--text);
+    border: 0; font-size: 15px; font-weight: 600;
+    transition: background .15s;
+  }
+  .tab.active { background: var(--accent); color: var(--accent-text); }
+
+  .play-area {
+    background: var(--card); border-radius: 16px;
+    padding: 28px 20px; text-align: center; margin-bottom: 20px;
+    min-height: 140px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .dice {
+    font-size: 72px; line-height: 1;
+    transition: transform .3s;
+  }
+  .dice.rolling { animation: shake .12s infinite; }
+  @keyframes shake {
+    0%,100% { transform: rotate(0) scale(1); }
+    50% { transform: rotate(12deg) scale(1.08); }
+  }
+  .slots {
+    display: flex; gap: 8px; font-size: 48px;
+  }
+  .slots div {
+    width: 72px; height: 88px; background: var(--bg);
+    border-radius: 12px; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .msg { font-size: 17px; margin-top: 16px; min-height: 24px; }
+  .msg.win { color: var(--win); font-weight: 600; }
+  .msg.lose { color: var(--danger); font-weight: 600; }
+
+  .bets { display: flex; gap: 8px; margin-bottom: 20px; }
+  .bet {
+    flex: 1; padding: 18px 0; border-radius: 12px;
+    background: var(--accent); color: var(--accent-text);
+    border: 0; font-size: 17px; font-weight: 700;
+    transition: transform .1s;
+  }
+  .bet:active { transform: scale(.96); }
+  .bet:disabled { opacity: .4; }
+
+  .reset {
+    width: 100%; padding: 14px; border-radius: 12px;
+    background: transparent; color: var(--hint);
+    border: 1px solid var(--card); font-size: 15px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="avatar" id="avatar">👤</div>
+  <div class="hello">
+    Игрок
+    <b id="name">Гость</b>
+  </div>
+</div>
+
+<div class="balance">
+  <div class="label">Баланс</div>
+  <div class="amount"><span id="bal">100</span> ⭐</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-game="dice">🎲 Кости</button>
+  <button class="tab" data-game="slots">🎰 Слоты</button>
+</div>
+
+<div class="play-area">
+  <div id="diceView" class="dice">🎲</div>
+  <div id="slotsView" class="slots" style="display:none">
+    <div>❓</div><div>❓</div><div>❓</div>
+  </div>
+  <div class="msg" id="msg">Сделай ставку</div>
+</div>
+
+<div class="bets">
+  <button class="bet" data-bet="10">10 ⭐</button>
+  <button class="bet" data-bet="50">50 ⭐</button>
+  <button class="bet" data-bet="100">100 ⭐</button>
+</div>
+
+<button class="reset" id="reset">Сбросить баланс до 100 ⭐</button>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor?.(tg.themeParams.bg_color || '#17212b');
+  }
+
+  // имя и аватар
+  const user = tg?.initDataUnsafe?.user;
+  if (user) {
+    document.getElementById('name').textContent =
+      user.first_name + (user.last_name ? ' ' + user.last_name : '');
+    if (user.photo_url) {
+      const av = document.getElementById('avatar');
+      av.innerHTML = `<img src="${user.photo_url}" style="width:100%;height:100%;border-radius:50%">`;
+    }
+  }
+
+  // состояние
+  let balance = 100;
+  let currentGame = 'dice';
+  let busy = false;
+  const START = 100;
+
+  const $bal = document.getElementById('bal');
+  const $msg = document.getElementById('msg');
+  const $dice = document.getElementById('diceView');
+  const $slots = document.getElementById('slotsView');
+  const slotCells = $slots.querySelectorAll('div');
+  const betButtons = document.querySelectorAll('.bet');
+
+  function renderBalance() { $bal.textContent = balance; }
+  function setMsg(text, cls = '') {
+    $msg.textContent = text;
+    $msg.className = 'msg ' + cls;
+  }
+  function lock(v) {
+    busy = v;
+    betButtons.forEach(b => b.disabled = v || balance < +b.dataset.bet);
+  }
+  function refreshButtons() { lock(busy); }
+
+  // смена игры
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (busy) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentGame = tab.dataset.game;
+      if (currentGame === 'dice') {
+        $dice.style.display = 'block';
+        $slots.style.display = 'none';
+        $dice.textContent = '🎲';
+      } else {
+        $dice.style.display = 'none';
+        $slots.style.display = 'flex';
+        slotCells.forEach(c => c.textContent = '❓');
+      }
+      setMsg('Сделай ставку');
+    });
+  });
+
+  // ставка
+  betButtons.forEach(btn => btn.addEventListener('click', () => {
+    if (busy) return;
+    const bet = +btn.dataset.bet;
+    if (balance < bet) { setMsg('Недостаточно звёзд', 'lose'); return; }
+    currentGame === 'dice' ? playDice(bet) : playSlots(bet);
+  }));
+
+  function playDice(bet) {
+    lock(true);
+    balance -= bet; renderBalance();
+    $dice.classList.add('rolling');
+    setMsg('Кидаю...');
+    let ticks = 0;
+    const iv = setInterval(() => {
+      $dice.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)];
+      if (++ticks >= 10) {
+        clearInterval(iv);
+        const roll = Math.floor(Math.random() * 6) + 1;
+        $dice.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][roll-1];
+        $dice.classList.remove('rolling');
+        let payout = 0;
+        if (roll === 6) payout = bet * 3;
+        else if (roll >= 4) payout = bet * 2;
+        balance += payout; renderBalance();
+        if (payout > 0) setMsg(`Выпало ${roll}. Выигрыш +${payout} ⭐`, 'win');
+        else setMsg(`Выпало ${roll}. Проигрыш −${bet} ⭐`, 'lose');
+        lock(false);
+      }
+    }, 80);
+  }
+
+  function playSlots(bet) {
+    lock(true);
+    balance -= bet; renderBalance();
+    setMsg('Кручу...');
+    const symbols = ['🍒','🍋','💎','⭐','7️⃣'];
+    let ticks = 0;
+    const iv = setInterval(() => {
+      slotCells.forEach(c => c.textContent = symbols[Math.floor(Math.random()*symbols.length)]);
+      if (++ticks >= 12) {
+        clearInterval(iv);
+        const spin = [0,0,0].map(() => symbols[Math.floor(Math.random()*symbols.length)]);
+        slotCells.forEach((c,i) => c.textContent = spin[i]);
+        let payout = 0;
+        if (spin[0] === spin[1] && spin[1] === spin[2]) {
+          payout = spin[0] === '7️⃣' ? bet * 10 : bet * 5;
+        } else if (spin[0] === spin[1] || spin[1] === spin[2]) {
+          payout = bet * 2;
+        }
+        balance += payout; renderBalance();
+        if (payout > 0) setMsg(`Три в ряд! Выигрыш +${payout} ⭐`, 'win');
+        else setMsg(`Не совпало. −${bet} ⭐`, 'lose');
+        lock(false);
+      }
+    }, 100);
+  }
+
+  // сброс
+  document.getElementById('reset').addEventListener('click', () => {
+    if (busy) return;
+    balance = START; renderBalance();
+    setMsg('Баланс сброшен');
+    $dice.textContent = '🎲';
+    slotCells.forEach(c => c.textContent = '❓');
+  });
+
+  // финальная проверка кнопок при старте
+  refreshButtons();
+  setInterval(refreshButtons, 800);
+</script>
+
+</body>
+</html>
