@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>HumUp — Апгрейд</title>
+<title>HumUp — Апгрейдер</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --bg: #13111C;
-    --bg-card: #1C1926;
+    --bg: #0F0D17;
+    --bg-card: #1A1725;
+    --bg-card-2: #242033;
     --text: #FFFFFF;
     --text-muted: #8E8A9E;
     --accent: #7B5CFF;
@@ -16,13 +17,15 @@
     --green: #22C55E;
     --green-grad: linear-gradient(135deg, #4ADE80 0%, #16A34A 100%);
     --red: #EF4444;
+    --gold: #FFC107;
     --border: #2D283D;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--bg); color: var(--text);
-    min-height: 100vh; padding-bottom: 80px; user-select: none;
+    min-height: 100vh; padding-bottom: 40px; user-select: none;
+    overflow-x: hidden;
   }
 
   /* ШАПКА */
@@ -32,164 +35,229 @@
     position: sticky; top: 0; z-index: 10;
   }
   .logo { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
-  .logo span { color: #FFC107; }
-  .top-wallet { display: flex; align-items: center; gap: 8px; }
+  .logo span { color: var(--gold); }
   .balance-chip {
-    background: rgba(255,255,255,0.08); padding: 6px 12px;
-    border-radius: 20px; font-size: 14px; font-weight: 600;
-    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.08); padding: 8px 16px;
+    border-radius: 20px; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; transition: background 0.15s;
+    border: 1px solid transparent;
   }
-  .balance-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-  .balance-chip .star { color: #FFC107; }
-  .btn-back {
-    background: transparent; color: var(--text); border: 1px solid var(--border);
-    border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: 600;
-  }
+  .balance-chip:active { background: rgba(255,255,255,0.15); border-color: var(--accent); }
+  .balance-chip .star { color: var(--gold); font-size: 16px; }
 
-  /* КОЛЬЦО */
-  .wheel-wrap {
+  /* КРУГ СО СТРЕЛКОЙ */
+  .wheel-section {
     display: flex; flex-direction: column; align-items: center;
-    padding: 20px 16px;
+    padding: 10px 16px 20px;
   }
   .wheel-container {
-    position: relative; width: 300px; height: 300px;
-    margin-bottom: 20px;
+    position: relative; width: 320px; height: 320px;
+    margin-bottom: 10px;
   }
   canvas { width: 100%; height: 100%; display: block; }
-  .pointer {
-    position: absolute; top: -10px; left: 50%;
-    transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 12px solid transparent;
-    border-right: 12px solid transparent;
-    border-top: 24px solid #FFC107;
-    z-index: 10;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
-  }
-  .result-text {
-    font-size: 22px; font-weight: 800; text-align: center;
-    min-height: 32px; margin-bottom: 12px;
-  }
-  .result-text.win { color: var(--green); }
-  .result-text.lose { color: var(--red); }
 
-  /* ВЫБОР МНОЖИТЕЛЯ */
-  .multiplier-row {
+  /* РЕЗУЛЬТАТ */
+  .result-text {
+    font-size: 24px; font-weight: 900; text-align: center;
+    min-height: 36px; margin-bottom: 8px; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .result-text.win { color: var(--green); text-shadow: 0 0 20px rgba(34,197,94,0.5); }
+  .result-text.lose { color: var(--red); text-shadow: 0 0 20px rgba(239,68,68,0.5); }
+  .result-sub { font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 16px; }
+
+  /* МНОЖИТЕЛИ */
+  .mult-row {
     display: flex; gap: 8px; justify-content: center;
-    margin-bottom: 16px; flex-wrap: wrap;
+    margin-bottom: 16px; flex-wrap: wrap; padding: 0 16px;
   }
   .mult-btn {
     background: var(--bg-card); color: var(--text);
     border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px 20px; font-size: 16px; font-weight: 700;
-    transition: all 0.15s;
+    padding: 10px 18px; font-size: 15px; font-weight: 800;
+    transition: all 0.15s; min-width: 64px;
   }
   .mult-btn.active {
     background: var(--accent-grad); border-color: transparent;
-    box-shadow: 0 4px 12px rgba(123, 92, 255, 0.4);
+    box-shadow: 0 4px 16px rgba(123, 92, 255, 0.5);
+    transform: scale(1.05);
   }
 
   /* СТАВКИ */
   .bets-row {
     display: flex; gap: 8px; justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 20px; padding: 0 16px;
   }
   .bet-btn {
-    background: var(--accent-grad); color: #fff;
-    border: 0; border-radius: 12px;
-    padding: 14px 24px; font-size: 17px; font-weight: 800;
-    transition: transform 0.1s;
+    flex: 1; max-width: 90px; background: var(--bg-card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 0; font-size: 16px; font-weight: 800;
+    transition: all 0.15s;
   }
-  .bet-btn:active { transform: scale(0.95); }
+  .bet-btn.active {
+    background: var(--accent-grad); border-color: transparent;
+    box-shadow: 0 4px 16px rgba(123, 92, 255, 0.4);
+    transform: scale(1.05);
+  }
   .bet-btn:disabled { opacity: 0.4; }
 
   /* КНОПКА КРУТИТЬ */
   .spin-btn {
     background: var(--green-grad); color: #fff;
     border: 0; border-radius: 16px;
-    padding: 18px 48px; font-size: 20px; font-weight: 900;
+    padding: 18px 60px; font-size: 22px; font-weight: 900;
     letter-spacing: 1px; text-transform: uppercase;
-    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
-    transition: transform 0.1s;
+    box-shadow: 0 6px 24px rgba(34, 197, 94, 0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: block; margin: 0 auto;
   }
-  .spin-btn:active { transform: scale(0.96); }
-  .spin-btn:disabled { opacity: 0.4; box-shadow: none; }
+  .spin-btn:active { transform: scale(0.96); box-shadow: 0 3px 12px rgba(34, 197, 94, 0.3); }
+  .spin-btn:disabled { opacity: 0.4; box-shadow: none; transform: none; }
 
-  /* НИЖНЕЕ МЕНЮ */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(28, 25, 38, 0.95); backdrop-filter: blur(10px);
-    display: flex; justify-content: space-around;
-    padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--border); z-index: 100;
+  /* МАГАЗИН (МОДАЛКА) */
+  .shop-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(6px); z-index: 200;
+    display: none; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    animation: fadeIn 0.2s ease;
   }
-  .nav-item {
-    display: flex; flex-direction: column; align-items: center;
-    gap: 4px; color: var(--text-muted);
-    font-size: 11px; font-weight: 600;
-    background: none; border: 0;
+  .shop-overlay.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .shop-panel {
+    background: var(--bg-card); width: 100%; max-width: 500px;
+    border-radius: 24px 24px 0 0; padding: 24px 16px 32px;
+    max-height: 85vh; overflow-y: auto;
+    animation: slideUp 0.3s ease;
+    border-top: 1px solid var(--border);
   }
-  .nav-item.active { color: #fff; }
-  .nav-icon {
-    width: 24px; height: 24px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  .shop-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
   }
-  .nav-item.active .nav-icon {
-    background: var(--accent-grad);
-    box-shadow: 0 4px 10px rgba(123, 92, 255, 0.4);
+  .shop-title { font-size: 22px; font-weight: 900; }
+  .shop-close {
+    background: var(--bg-card-2); color: var(--text);
+    border: 0; width: 36px; height: 36px; border-radius: 50%;
+    font-size: 20px; line-height: 1; display: flex;
+    align-items: center; justify-content: center;
   }
+
+  .shop-balance {
+    background: var(--bg-card-2); border-radius: 12px;
+    padding: 12px 16px; display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 20px;
+    font-size: 15px; font-weight: 600;
+  }
+  .shop-balance .val { color: var(--gold); font-weight: 800; font-size: 18px; }
+
+  .gifts-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .gift-card {
+    background: var(--bg-card-2); border-radius: 16px;
+    padding: 16px 8px; text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.1s;
+    cursor: pointer;
+  }
+  .gift-card:active { transform: scale(0.95); }
+  .gift-emoji { font-size: 36px; margin-bottom: 6px; display: block; }
+  .gift-name { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+  .gift-price {
+    font-size: 13px; font-weight: 800; color: var(--gold);
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .gift-price .star { font-size: 11px; }
+
+  .shop-note {
+    text-align: center; font-size: 11px; color: var(--text-muted);
+    margin-top: 20px; line-height: 1.4;
+  }
+
+  /* ТОСТ */
+  .toast {
+    position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+    background: var(--bg-card-2); color: #fff;
+    padding: 12px 24px; border-radius: 24px;
+    font-weight: 600; font-size: 14px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 300; border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
 </style>
 </head>
 <body>
 
 <!-- ШАПКА -->
 <div class="header">
-  <button class="btn-back" onclick="location.href='https://ronnimaknat464-bot.github.io/HumUp/'">← Назад</button>
   <div class="logo">Hum<span>Up</span></div>
-  <div class="top-wallet">
-    <div class="balance-chip">
-      <span class="dot"></span>
-      <span id="header-bal">4 569</span> <span class="star">⭐</span>
-    </div>
+  <div class="balance-chip" onclick="openShop()">
+    <span class="star">⭐</span>
+    <span id="balanceDisplay">4 569</span>
   </div>
 </div>
 
-<!-- КОЛЬЦО -->
-<div class="wheel-wrap">
+<!-- КРУГ -->
+<div class="wheel-section">
   <div class="wheel-container">
-    <div class="pointer"></div>
-    <canvas id="wheelCanvas" width="600" height="600"></canvas>
+    <canvas id="arrowCanvas" width="640" height="640"></canvas>
   </div>
 
-  <div class="result-text" id="result">Выбери ставку и множитель</div>
+  <div class="result-text" id="result">Выбери ставку</div>
+  <div class="result-sub" id="resultSub">Шанс победы: 33.3%</div>
 
   <!-- Множители -->
-  <div class="multiplier-row">
-    <button class="mult-btn" data-mult="2">x2</button>
-    <button class="mult-btn active" data-mult="3">x3</button>
+  <div class="mult-row" id="multRow">
+    <button class="mult-btn" data-mult="1.5">x1.5</button>
+    <button class="mult-btn active" data-mult="2">x2</button>
+    <button class="mult-btn" data-mult="3">x3</button>
     <button class="mult-btn" data-mult="5">x5</button>
     <button class="mult-btn" data-mult="10">x10</button>
   </div>
 
   <!-- Ставки -->
-  <div class="bets-row">
-    <button class="bet-btn" data-bet="10">10 ⭐</button>
-    <button class="bet-btn" data-bet="50">50 ⭐</button>
-    <button class="bet-btn" data-bet="100">100 ⭐</button>
+  <div class="bets-row" id="betsRow">
+    <button class="bet-btn" data-bet="10">10</button>
+    <button class="bet-btn active" data-bet="50">50</button>
+    <button class="bet-btn" data-bet="100">100</button>
+    <button class="bet-btn" data-bet="500">500</button>
   </div>
 
   <button class="spin-btn" id="spinBtn">Крутить</button>
 </div>
 
-<!-- НИЖНЕЕ МЕНЮ -->
-<div class="bottom-nav">
-  <button class="nav-item" onclick="location.href='https://ronnimaknat464-bot.github.io/HumUp/'">
-    <div class="nav-icon">🎮</div> Игры
-  </button>
-  <button class="nav-item active">
-    <div class="nav-icon">⚔️</div> Апгрейд
-  </button>
+<!-- МАГАЗИН -->
+<div class="shop-overlay" id="shopOverlay" onclick="closeShopOnOverlay(event)">
+  <div class="shop-panel" onclick="event.stopPropagation()">
+    <div class="shop-header">
+      <div class="shop-title">🎁 Магазин подарков</div>
+      <button class="shop-close" onclick="closeShop()">✕</button>
+    </div>
+
+    <div class="shop-balance">
+      <span>Твой баланс:</span>
+      <span class="val"><span id="shopBalance">4 569</span> ⭐</span>
+    </div>
+
+    <div class="gifts-grid" id="giftsGrid"></div>
+
+    <div class="shop-note">
+      Подарки добавляются в инвентарь. Реальная отправка через Telegram появится после подключения бота и сервера.
+    </div>
+  </div>
 </div>
+
+<!-- ТОСТ -->
+<div class="toast" id="toast"></div>
 
 <script>
 const tg = window.Telegram?.WebApp;
@@ -197,84 +265,116 @@ if (tg) { tg.ready(); tg.expand(); }
 
 // ---------- СОСТОЯНИЕ ----------
 let balance = 4569;
-let currentBet = 10;
-let currentMult = 3;
+let currentBet = 50;
+let currentMult = 2;
 let spinning = false;
+let inventory = [];
 
-const canvas = document.getElementById('wheelCanvas');
+// ---------- ОТРИСОВКА КРУГА ----------
+const canvas = document.getElementById('arrowCanvas');
 const ctx = canvas.getContext('2d');
-const cx = 300, cy = 300, radius = 260;
-let rotation = 0; // текущий угол поворота кольца (радианы)
-let targetRotation = 0;
-let animationId = null;
+const cx = 320, cy = 320, radius = 280;
+let arrowAngle = -Math.PI / 2; // стрелка смотрит вверх
 
-// ---------- ОТРИСОВКА КОЛЬЦА ----------
-function drawWheel(currentRotation) {
-  ctx.clearRect(0, 0, 600, 600);
+function drawWheel(angle) {
+  ctx.clearRect(0, 0, 640, 640);
 
-  // Фон кольца
+  // Внешнее кольцо
   ctx.beginPath();
-  ctx.arc(cx, cy, radius + 20, 0, Math.PI * 2);
-  ctx.fillStyle = '#1C1926';
+  ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
+  ctx.fillStyle = '#0F0D17';
   ctx.fill();
 
-  // Шанс выигрыша = 100 / множитель (%)
-  const winChance = 100 / currentMult; // например 33.3 для x3
+  // Шанс выигрыша
+  const winChance = 100 / currentMult;
   const winAngle = (winChance / 100) * Math.PI * 2;
 
-  // Зелёный сектор (победа) — по центру сверху с учётом поворота
-  // Сектор начинается от -winAngle/2 до +winAngle/2 относительно "верха" (угол -PI/2)
-  const baseAngle = -Math.PI / 2; // верх
-
-  // Красный сектор (весь остальной круг)
+  // Красный фон (проигрыш) — весь круг
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.fillStyle = '#2D1B2D'; // тёмно-красный
+  ctx.fillStyle = '#3D1B1B';
   ctx.fill();
 
-  // Зелёный сектор
+  // Зелёный сектор (победа) — рисуем от верха, но с учётом вращения стрелки
+  // Сектор зафиксирован в пространстве, стрелка вращается
+  const baseAngle = -Math.PI / 2; // верх
   ctx.beginPath();
   ctx.moveTo(cx, cy);
   ctx.arc(cx, cy, radius,
-    baseAngle - winAngle / 2 + currentRotation,
-    baseAngle + winAngle / 2 + currentRotation
+    baseAngle - winAngle / 2,
+    baseAngle + winAngle / 2
   );
   ctx.closePath();
   ctx.fillStyle = '#16A34A';
   ctx.fill();
 
-  // Обводка кольца
+  // Обводка
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   ctx.strokeStyle = '#2D283D';
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 6;
   ctx.stroke();
 
   // Центральный круг
   ctx.beginPath();
-  ctx.arc(cx, cy, 60, 0, Math.PI * 2);
-  ctx.fillStyle = '#13111C';
+  ctx.arc(cx, cy, 70, 0, Math.PI * 2);
+  ctx.fillStyle = '#1A1725';
   ctx.fill();
   ctx.strokeStyle = '#2D283D';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 4;
   ctx.stroke();
 
   // Текст в центре
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 20px sans-serif';
+  ctx.font = 'bold 24px sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(`x${currentMult}`, cx, cy);
+
+  // СТРЕЛКА
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+
+  // Тень стрелки
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 4;
+
+  // Тело стрелки (треугольник)
+  ctx.beginPath();
+  ctx.moveTo(0, -radius + 30); // остриё
+  ctx.lineTo(-18, 0);
+  ctx.lineTo(18, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#FFC107';
+  ctx.fill();
+
+  // Обводка
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#E5A800';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Хвост стрелки
+  ctx.beginPath();
+  ctx.moveTo(-12, 0);
+  ctx.lineTo(12, 0);
+  ctx.lineTo(8, 80);
+  ctx.lineTo(-8, 80);
+  ctx.closePath();
+  ctx.fillStyle = '#E5A800';
+  ctx.fill();
+
+  ctx.restore();
 }
 
 // ---------- АНИМАЦИЯ ----------
-function spinWheel() {
+function spin() {
   if (spinning) return;
 
-  const bet = currentBet;
-  if (balance < bet) {
-    document.getElementById('result').textContent = 'Недостаточно звёзд';
-    document.getElementById('result').className = 'result-text lose';
+  if (balance < currentBet) {
+    showToast('Недостаточно звёзд');
     return;
   }
 
@@ -282,85 +382,92 @@ function spinWheel() {
   document.getElementById('spinBtn').disabled = true;
   document.querySelectorAll('.bet-btn, .mult-btn').forEach(b => b.disabled = true);
 
-  // Списываем ставку
-  balance -= bet;
+  balance -= currentBet;
   updateBalanceUI();
 
-  // Определяем результат ЗАРАНЕЕ (честно по шансу)
+  // Результат заранее
   const winChance = 100 / currentMult;
   const isWin = Math.random() * 100 < winChance;
 
-  // Целевой угол:
-  // Если выигрыш — стрелка должна попасть в зелёный сектор (в его центр)
-  // Если проигрыш — в красную зону (случайная точка вне зелёного)
-  let finalAngle;
-  const baseAngle = -Math.PI / 2;
+  // Целевой угол стрелки
+  const baseAngle = -Math.PI / 2; // верх
   const winAngle = (winChance / 100) * Math.PI * 2;
 
+  let targetAngle;
   if (isWin) {
-    // Попадаем в центр зелёного сектора
-    finalAngle = baseAngle;
+    // Попадаем в зелёный сектор (центр)
+    targetAngle = baseAngle;
   } else {
-    // Попадаем в красную зону (слева или справа от зелёного)
+    // Попадаем в красную зону
     const redStart = baseAngle + winAngle / 2;
     const redEnd = baseAngle + Math.PI * 2 - winAngle / 2;
-    finalAngle = redStart + Math.random() * (redEnd - redStart);
+    targetAngle = redStart + Math.random() * (redEnd - redStart);
   }
 
-  // Сколько оборотов сделать (5-8 полных + доворот до нужного угла)
+  // Полные обороты + доворот
   const fullSpins = (5 + Math.floor(Math.random() * 4)) * Math.PI * 2;
-  // Нормализуем: текущий поворот + обороты + разница до целевого угла
-  const targetAbsolute = fullSpins + finalAngle - baseAngle;
+  const targetAbsolute = fullSpins + targetAngle - arrowAngle;
 
-  const startRotation = rotation;
-  const endRotation = startRotation + targetAbsolute;
-  const duration = 4000; // мс
+  const startAngle = arrowAngle;
+  const endAngle = startAngle + targetAbsolute;
+  const duration = 4500;
   const startTime = performance.now();
 
-  // Функция замедления (ease-out cubic)
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
+  function easeOutQuart(t) {
+    return 1 - Math.pow(1 - t, 4);
   }
 
   function animate(now) {
     const elapsed = now - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    const eased = easeOutCubic(progress);
+    const eased = easeOutQuart(progress);
 
-    rotation = startRotation + (endRotation - startRotation) * eased;
-    drawWheel(rotation);
+    arrowAngle = startAngle + (endAngle - startAngle) * eased;
+    drawWheel(arrowAngle);
 
     if (progress < 1) {
-      animationId = requestAnimationFrame(animate);
+      requestAnimationFrame(animate);
     } else {
-      // Конец анимации
-      rotation = endRotation;
+      arrowAngle = endAngle;
       spinning = false;
       document.getElementById('spinBtn').disabled = false;
       document.querySelectorAll('.bet-btn, .mult-btn').forEach(b => b.disabled = false);
 
       const resultEl = document.getElementById('result');
+      const subEl = document.getElementById('resultSub');
+
       if (isWin) {
-        const payout = bet * currentMult;
+        const payout = Math.floor(currentBet * currentMult);
         balance += payout;
         updateBalanceUI();
-        resultEl.textContent = `🎉 Победа! +${payout} ⭐`;
+        resultEl.textContent = `🎉 +${payout} ⭐`;
         resultEl.className = 'result-text win';
+        subEl.textContent = `Ставка x${currentMult} сработала`;
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
       } else {
-        resultEl.textContent = `💀 Промах. −${bet} ⭐`;
+        resultEl.textContent = `💀 −${currentBet} ⭐`;
         resultEl.className = 'result-text lose';
+        subEl.textContent = `Стрелка в красной зоне`;
         if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
       }
     }
   }
 
-  animationId = requestAnimationFrame(animate);
+  requestAnimationFrame(animate);
 }
 
 // ---------- UI ----------
 function updateBalanceUI() {
-  document.getElementById('header-bal').textContent = balance.toLocaleString('ru-RU');
+  document.getElementById('balanceDisplay').textContent = balance.toLocaleString('ru-RU');
+  document.getElementById('shopBalance').textContent = balance.toLocaleString('ru-RU');
+}
+
+function showToast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
 // Выбор множителя
@@ -369,10 +476,12 @@ document.querySelectorAll('.mult-btn').forEach(btn => {
     if (spinning) return;
     document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentMult = parseInt(btn.dataset.mult);
-    drawWheel(rotation);
-    document.getElementById('result').textContent = `Шанс победы: ${(100 / currentMult).toFixed(1)}%`;
+    currentMult = parseFloat(btn.dataset.mult);
+    drawWheel(arrowAngle);
+    const winChance = (100 / currentMult).toFixed(1);
+    document.getElementById('result').textContent = `Шанс победы: ${winChance}%`;
     document.getElementById('result').className = 'result-text';
+    document.getElementById('resultSub').textContent = `Множитель x${currentMult}`;
   });
 });
 
@@ -380,24 +489,70 @@ document.querySelectorAll('.mult-btn').forEach(btn => {
 document.querySelectorAll('.bet-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     if (spinning) return;
+    document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
     currentBet = parseInt(btn.dataset.bet);
-    document.querySelectorAll('.bet-btn').forEach(b => {
-      b.style.background = '';
-      b.style.boxShadow = '';
-    });
-    btn.style.background = 'linear-gradient(135deg, #FFC107 0%, #FF9800 100%)';
-    btn.style.boxShadow = '0 4px 12px rgba(255, 193, 7, 0.4)';
   });
 });
 
-document.getElementById('spinBtn').addEventListener('click', spinWheel);
+document.getElementById('spinBtn').addEventListener('click', spin);
 
-// Инициализация
-drawWheel(0);
+// ---------- МАГАЗИН ----------
+const GIFTS = [
+  { id: 'bear', emoji: '🧸', name: 'Мишка', price: 50 },
+  { id: 'rose', emoji: '🌹', name: 'Роза', price: 25 },
+  { id: 'cake', emoji: '🎂', name: 'Торт', price: 100 },
+  { id: 'heart', emoji: '💖', name: 'Сердце', price: 15 },
+  { id: 'cup', emoji: '🏆', name: 'Кубок', price: 200 },
+  { id: 'rocket', emoji: '🚀', name: 'Ракета', price: 500 },
+];
+
+function renderGifts() {
+  const grid = document.getElementById('giftsGrid');
+  grid.innerHTML = GIFTS.map(g => `
+    <div class="gift-card" onclick="buyGift('${g.id}')">
+      <span class="gift-emoji">${g.emoji}</span>
+      <div class="gift-name">${g.name}</div>
+      <div class="gift-price">${g.price} <span class="star">⭐</span></div>
+    </div>
+  `).join('');
+}
+
+function buyGift(id) {
+  const gift = GIFTS.find(g => g.id === id);
+  if (!gift) return;
+
+  if (balance < gift.price) {
+    showToast('Недостаточно звёзд');
+    return;
+  }
+
+  balance -= gift.price;
+  inventory.push(gift);
+  updateBalanceUI();
+  showToast(`Куплено: ${gift.emoji} ${gift.name}`);
+  if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+}
+
+function openShop() {
+  document.getElementById('shopOverlay').classList.add('show');
+  renderGifts();
+}
+
+function closeShop() {
+  document.getElementById('shopOverlay').classList.remove('show');
+}
+
+function closeShopOnOverlay(e) {
+  if (e.target === document.getElementById('shopOverlay')) {
+    closeShop();
+  }
+}
+
+// ---------- СТАРТ ----------
+drawWheel(arrowAngle);
 updateBalanceUI();
-// Подсветить первую ставку
-document.querySelector('.bet-btn').style.background = 'linear-gradient(135deg, #FFC107 0%, #FF9800 100%)';
-document.querySelector('.bet-btn').style.boxShadow = '0 4px 12px rgba(255, 193, 7, 0.4)';
+document.getElementById('resultSub').textContent = 'Шанс победы: 50.0%';
 </script>
 
 </body>
