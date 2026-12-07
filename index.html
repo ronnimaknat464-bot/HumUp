@@ -475,4 +475,22 @@ function drawUpgradeWheel(rot) {
   uCtx.beginPath(); uCtx.arc(uCx, uCy, uRadius, 0, Math.PI * 2);
   uCtx.strokeStyle = '#2D283D'; uCtx.lineWidth = 6; uCtx.stroke();
 
-  uCtx.beginPath(); uCtx.arc(uCx, uCy, 50,
+  uCtx.beginPath(); uCtx.arc(uCx, uCy, 50, 0, Math.PI * 2);
+  uCtx.fillStyle = '#12161F'; uCtx.fill();
+  uCtx.strokeStyle = '#2D283D'; uCtx.lineWidth = 4; uCtx.stroke();
+
+  uCtx.fillStyle = '#FFFFFF';
+  uCtx.font = 'bold 24px sans-serif';
+  uCtx.textAlign = 'center'; uCtx.textBaseline = 'middle';
+  uCtx.fillText(`x${uMult}`, uCx, uCy);
+
+  uCtx.save();
+  uCtx.translate(uCx, uCy); uCtx.rotate(rot);
+  uCtx.beginPath(); uCtx.moveTo(0, -uRadius + 20); uCtx.lineTo(-15, 0); uCtx.lineTo(15, 0);
+  uCtx.closePath(); uCtx.fillStyle = '#FFC107'; uCtx.fill();
+  uCtx.beginPath(); uCtx.moveTo(-10, 0); uCtx.lineTo(10, 0); uCtx.lineTo(6, 60); uCtx.lineTo(-6, 60);
+  uCtx.closePath(); uCtx.fillStyle = '#E5A800'; uCtx.fill();
+  uCtx.restore();
+}
+
+document.querySelectorAll('#up
