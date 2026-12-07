@@ -42,8 +42,9 @@
     background: rgba(255,255,255,0.06); padding: 6px 12px;
     border-radius: 20px; font-size: 14px; font-weight: 700;
     display: flex; align-items: center; gap: 6px; border: 1px solid var(--border);
-    cursor: pointer;
+    cursor: pointer; transition: border-color 0.2s;
   }
+  .balance-chip:active { border-color: var(--blue); }
   .balance-chip .star { color: var(--gold); font-size: 14px; }
   .btn-plus {
     width: 32px; height: 32px; border-radius: 50%;
@@ -86,7 +87,9 @@
     background: linear-gradient(to top, rgba(11,14,20,1) 0%, rgba(11,14,20,0.2) 60%, transparent 100%);
     z-index: 1;
   }
-  .game-img { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 80px; z-index: 0; }
+  .game-visual {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 0;
+  }
   .game-meta { position: relative; z-index: 2; }
   .game-online {
     display: inline-flex; align-items: center; gap: 4px;
@@ -98,15 +101,56 @@
   .game-title { font-size: 18px; font-weight: 900; line-height: 1.1; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
   .game-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
 
-  /* ОБЩИЕ НАСТРОЙКИ ДЛЯ ИГР */
+  /* CSS-ИКОНКИ ИГР */
+  .icon-upgrade {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: conic-gradient(from -45deg, #2EA6FF 0deg, #4FC3F7 90deg, #1A1F2B 90deg);
+    position: relative; box-shadow: 0 0 20px rgba(46,166,255,0.3);
+  }
+  .icon-upgrade::after {
+    content: ''; position: absolute; inset: 15px; border-radius: 50%; background: var(--bg-card);
+  }
+  .icon-rocket {
+    width: 60px; height: 90px;
+    background: linear-gradient(180deg, #fff 0%, #4FC3F7 100%);
+    border-radius: 50% 50% 20% 20%;
+    position: relative;
+  }
+  .icon-rocket::before {
+    content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 30px;
+    background: linear-gradient(180deg, #FFC107 0%, #EF4444 100%);
+    border-radius: 50% 50% 0 0;
+    filter: blur(2px);
+  }
+  .icon-cow {
+    width: 80px; height: 60px; background: #fff; border-radius: 20px 20px 10px 10px; position: relative;
+  }
+  .icon-cow::before {
+    content: ''; position: absolute; top: -15px; left: 10px; width: 30px; height: 30px;
+    background: #fff; border-radius: 50%;
+  }
+  .icon-cow::after {
+    content: ''; position: absolute; top: -10px; right: 10px; width: 25px; height: 25px;
+    background: #12161F; border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+  }
+  .icon-cases {
+    width: 80px; height: 60px; background: var(--blue-grad);
+    border-radius: 10px; position: relative; border: 3px solid #fff;
+  }
+  .icon-cases::after {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 20px; height: 20px; background: #fff; border-radius: 50%;
+  }
+
+  /* АПГРЕЙДЕР */
+  .game-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px; }
   .back-btn {
     background: transparent; color: var(--text);
     border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px;
     font-size: 14px; font-weight: 600;
   }
-  .game-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px; }
-
-  /* --- АПГРЕЙДЕР --- */
   .wheel-container {
     position: relative; width: 300px; height: 300px;
     margin-bottom: 20px; margin-top: 10px;
@@ -118,53 +162,56 @@
     border-right: 12px solid transparent; border-top: 24px solid #fff;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); z-index: 5;
   }
-  .mult-row { display: flex; gap: 6px; width: 100%; max-width: 340px; margin-bottom: 16px; }
-  .mult-btn {
+  .mult-row, .bets-row { display: flex; gap: 6px; width: 100%; max-width: 340px; margin-bottom: 16px; }
+  .mult-btn, .bet-btn {
     flex: 1; background: var(--bg-card); color: var(--text);
     border: 1px solid var(--border); border-radius: 10px;
     padding: 10px 0; font-size: 13px; font-weight: 700;
     transition: all 0.15s;
   }
-  .mult-btn.active { background: var(--blue-grad); border-color: transparent; box-shadow: 0 4px 12px rgba(46,166,255,0.3); }
-  .mult-btn:disabled { opacity: 0.4; }
-  
-  .bets-row { display: flex; gap: 6px; width: 100%; max-width: 340px; margin-bottom: 20px; }
-  .bet-btn {
-    flex: 1; background: var(--bg-card); color: var(--text);
-    border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 0; font-size: 13px; font-weight: 700;
-  }
-  .bet-btn.active { background: var(--blue-grad); border-color: transparent; box-shadow: 0 4px 12px rgba(46,166,255,0.3); }
-  .bet-btn:disabled { opacity: 0.4; }
-  
+  .mult-btn.active, .bet-btn.active { background: var(--blue-grad); border-color: transparent; }
+  .mult-btn:disabled, .bet-btn:disabled { opacity: 0.4; }
   .action-btn {
     width: 100%; max-width: 340px; background: var(--blue-grad); color: #fff;
     border: 0; border-radius: 16px; padding: 18px; font-size: 18px; font-weight: 900;
     box-shadow: 0 6px 20px rgba(46, 166, 255, 0.3); transition: transform 0.1s;
   }
   .action-btn:active { transform: scale(0.97); }
-  .action-btn:disabled { opacity: 0.5; box-shadow: none; }
+  .action-btn:disabled { opacity: 0.5; }
 
-  /* --- КОРОВКА --- */
+  /* КОРОВКА */
   .cow-stage {
-    width: 100%; max-width: 340px; height: 220px;
+    width: 100%; max-width: 340px; height: 240px;
     background: #1A1F2B; border-radius: 16px;
     position: relative; overflow: hidden;
     border: 1px solid var(--border); margin-bottom: 16px;
-    display: flex; flex-direction: column; justify-content: flex-end;
   }
   .road {
-    width: 100%; height: 30px; background: #2D3748;
-    border-top: 2px dashed rgba(255,255,255,0.2); border-bottom: 2px dashed rgba(255,255,255,0.2);
+    width: 100%; height: 40px; background: #2D3748;
+    border-top: 2px dashed rgba(255,255,255,0.1); border-bottom: 2px dashed rgba(255,255,255,0.1);
     position: absolute; left: 0;
   }
-  .cow-icon {
-    position: absolute; font-size: 32px; z-index: 10;
-    transition: bottom 0.3s ease-out;
+  .cow-pixel {
+    position: absolute; width: 40px; height: 30px;
+    background: #fff; border-radius: 10px 10px 5px 5px;
+    z-index: 10; transition: bottom 0.3s ease-out; left: 50%; transform: translateX(-50%);
   }
-  .car {
-    position: absolute; font-size: 32px; z-index: 5;
-    transition: left 0.5s linear;
+  .cow-pixel::before {
+    content: ''; position: absolute; top: -10px; left: 0; width: 15px; height: 15px;
+    background: #fff; border-radius: 50%;
+  }
+  .cow-pixel::after {
+    content: ''; position: absolute; top: -5px; right: 0; width: 15px; height: 15px;
+    background: #12161F; border-radius: 50% 50% 50% 0; transform: rotate(45deg);
+  }
+  .cow-eye {
+    position: absolute; top: 5px; left: 5px; width: 5px; height: 5px;
+    background: #000; border-radius: 50%; z-index: 11;
+  }
+  .car-pixel {
+    position: absolute; width: 50px; height: 25px;
+    background: var(--red); border-radius: 5px;
+    z-index: 5; transition: left 0.5s linear;
   }
   .crash-overlay {
     position: absolute; inset: 0; background: rgba(239, 68, 68, 0.8);
@@ -175,10 +222,48 @@
   .cow-stat-box { background: var(--bg-card); border-radius: 12px; padding: 10px 16px; border: 1px solid var(--border); }
   .cow-stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
   .cow-stat-val { font-size: 20px; font-weight: 900; color: var(--green); }
-  
   .cow-actions { display: flex; gap: 10px; width: 100%; max-width: 340px; }
   .btn-cashout { background: var(--green); color: #fff; flex: 1; }
   .btn-next { background: var(--blue-grad); color: #fff; flex: 1; }
+
+  /* МАГАЗИН */
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+  .shop-card {
+    background: var(--bg-card); border-radius: 20px; padding: 16px;
+    border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center;
+  }
+  .gift-visual {
+    width: 80px; height: 80px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 40px;
+  }
+  .shop-card-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .shop-card-price {
+    font-size: 14px; font-weight: 700; color: var(--gold);
+    display: flex; align-items: center; gap: 4px; margin-bottom: 12px;
+  }
+  .btn-buy {
+    width: 100%; background: var(--bg-card-2); color: #fff;
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px;
+    font-size: 14px; font-weight: 700; transition: background 0.2s;
+  }
+  .btn-buy:active { background: var(--blue); }
+  .btn-buy:disabled { opacity: 0.4; }
+
+  /* CSS ПОДАРКИ */
+  .g-bear { width: 60px; height: 60px; background: #8B5A2B; border-radius: 50%; position: relative; }
+  .g-bear::before, .g-bear::after { content: ''; position: absolute; top: -10px; width: 20px; height: 20px; background: #8B5A2B; border-radius: 50%; }
+  .g-bear::before { left: -5px; } .g-bear::after { right: -5px; }
+  .g-rose { width: 40px; height: 60px; background: #EF4444; border-radius: 50% 50% 10% 10%; position: relative; }
+  .g-rose::after { content: ''; position: absolute; bottom: -30px; left: 15px; width: 6px; height: 30px; background: #22C55E; }
+  .g-cake { width: 60px; height: 50px; background: #F472B6; border-radius: 10px; position: relative; }
+  .g-cake::after { content: ''; position: absolute; top: -10px; left: 25px; width: 10px; height: 15px; background: #FFC107; border-radius: 50%; }
+  .g-heart { width: 50px; height: 50px; background: #EF4444; transform: rotate(45deg); position: relative; border-radius: 5px; }
+  .g-heart::before, .g-heart::after { content: ''; position: absolute; width: 50px; height: 50px; background: #EF4444; border-radius: 50%; }
+  .g-heart::before { top: -25px; left: 0; } .g-heart::after { top: 0; left: -25px; }
+  .g-cup { width: 50px; height: 60px; background: #FFC107; border-radius: 0 0 20px 20px; position: relative; }
+  .g-cup::before { content: ''; position: absolute; top: 10px; left: -15px; width: 15px; height: 25px; border: 5px solid #FFC107; border-radius: 10px 0 0 10px; border-right: 0; }
+  .g-rocket { width: 30px; height: 60px; background: #fff; border-radius: 20px 20px 0 0; position: relative; }
+  .g-rocket::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 30px; height: 20px; background: #EF4444; border-radius: 0 0 10px 10px; }
 
   /* НИЖНЕЕ МЕНЮ */
   .bottom-nav {
@@ -192,6 +277,7 @@
   .nav-item.active { color: var(--blue); }
   .nav-icon { width: 22px; height: 22px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
   .nav-item.active .nav-icon { background: var(--blue-grad); box-shadow: 0 2px 8px rgba(46, 166, 255, 0.4); }
+  .nav-icon svg { width: 16px; height: 16px; fill: currentColor; }
 
   /* ТОСТ */
   .toast {
@@ -211,7 +297,7 @@
   <div class="header">
     <div class="logo">Hum<span>Up</span></div>
     <div class="header-right">
-      <div class="balance-chip"><span class="star">★</span><span class="balance-val">59</span></div>
+      <div class="balance-chip" onclick="editBalance()"><span class="star">★</span><span class="balance-val">59</span></div>
       <button class="btn-plus" onclick="showToast('В разработке')">+</button>
       <div class="avatar">M</div>
     </div>
@@ -223,19 +309,19 @@
   </div>
   <div class="grid">
     <div class="game-card" onclick="switchScreen('screen-upgrade')">
-      <div class="game-img">⚔️</div>
+      <div class="game-visual"><div class="icon-upgrade"></div></div>
       <div class="game-meta"><div class="game-online">19 играют</div><div class="game-title">Апгрейд</div><div class="game-sub">До ×20 · NFT</div></div>
     </div>
     <div class="game-card" onclick="showToast('В разработке')">
-      <div class="game-img">🚀</div>
+      <div class="game-visual"><div class="icon-rocket"></div></div>
       <div class="game-meta"><div class="game-online">354 играют</div><div class="game-title">Ракетка</div><div class="game-sub">Забери до взрыва</div></div>
     </div>
     <div class="game-card" onclick="switchScreen('screen-cow')">
-      <div class="game-img">🐄</div>
+      <div class="game-visual"><div class="icon-cow"></div></div>
       <div class="game-meta"><div class="game-online">254 играют</div><div class="game-title">Коровка</div><div class="game-sub">Переведи через дорогу</div></div>
     </div>
     <div class="game-card" onclick="showToast('В разработке')">
-      <div class="game-img">📦</div>
+      <div class="game-visual"><div class="icon-cases"></div></div>
       <div class="game-meta"><div class="game-online">191 играют</div><div class="game-title">Кейсы</div><div class="game-sub">20 кейсов</div></div>
     </div>
   </div>
@@ -246,7 +332,7 @@
   <div class="header">
     <button class="back-btn" onclick="switchScreen('screen-menu')">← Назад</button>
     <div class="logo">Hum<span>Up</span></div>
-    <div class="balance-chip"><span class="star">★</span><span class="balance-val">59</span></div>
+    <div class="balance-chip" onclick="editBalance()"><span class="star">★</span><span class="balance-val">59</span></div>
   </div>
   <div class="game-wrap">
     <div class="wheel-container">
@@ -275,42 +361,57 @@
   <div class="header">
     <button class="back-btn" onclick="exitCow()">← Назад</button>
     <div class="logo">Hum<span>Up</span></div>
-    <div class="balance-chip"><span class="star">★</span><span class="balance-val">59</span></div>
+    <div class="balance-chip" onclick="editBalance()"><span class="star">★</span><span class="balance-val">59</span></div>
   </div>
   <div class="game-wrap">
     <div class="cow-stats">
-      <div class="cow-stat-box">
-        <div class="cow-stat-label">Множитель</div>
-        <div class="cow-stat-val" id="cowMult">x1.00</div>
-      </div>
-      <div class="cow-stat-box">
-        <div class="cow-stat-label">Выигрыш</div>
-        <div class="cow-stat-val" id="cowWin">0 ★</div>
-      </div>
+      <div class="cow-stat-box"><div class="cow-stat-label">Множитель</div><div class="cow-stat-val" id="cowMult">x1.00</div></div>
+      <div class="cow-stat-box"><div class="cow-stat-label">Выигрыш</div><div class="cow-stat-val" id="cowWin">0 ★</div></div>
     </div>
-
     <div class="cow-stage">
       <div class="crash-overlay" id="crashOverlay">CRASHED</div>
       <div class="road" style="bottom: 60px;"></div>
       <div class="road" style="bottom: 120px;"></div>
       <div class="road" style="bottom: 180px;"></div>
-      <div class="cow-icon" id="cow" style="bottom: 10px; left: 50%; transform: translateX(-50%);">🐄</div>
-      <div class="car" id="car1">🚗</div>
-      <div class="car" id="car2">🚙</div>
-      <div class="car" id="car3">🚕</div>
+      <div class="cow-pixel" id="cow" style="bottom: 10px;"><div class="cow-eye"></div></div>
+      <div class="car-pixel" id="car1" style="bottom: 60px; left: -60px;"></div>
+      <div class="car-pixel" id="car2" style="bottom: 120px; left: -60px; background: #2EA6FF;"></div>
+      <div class="car-pixel" id="car3" style="bottom: 180px; left: -60px; background: #FFC107;"></div>
     </div>
-
-    <div class="mult-row" id="cowBetsRow" style="margin-bottom: 16px;">
+    <div class="bets-row" style="margin-bottom: 16px;">
       <button class="bet-btn cow-bet-btn" data-bet="10">10</button>
       <button class="bet-btn active cow-bet-btn" data-bet="50">50</button>
       <button class="bet-btn cow-bet-btn" data-bet="100">100</button>
     </div>
-
     <div class="cow-actions">
       <button class="action-btn btn-cashout" id="cowCashoutBtn" onclick="cowCashout()" disabled>Забрать</button>
       <button class="action-btn btn-next" id="cowNextBtn" onclick="cowNext()">Идти</button>
     </div>
   </div>
+</div>
+
+<!-- МАГАЗИН -->
+<div class="screen" id="screen-shop">
+  <div class="header">
+    <div class="logo">Hum<span>Up</span></div>
+    <div class="header-right">
+      <div class="balance-chip" onclick="editBalance()"><span class="star">★</span><span class="balance-val">59</span></div>
+    </div>
+  </div>
+  <div class="shop-grid" id="shopGrid"></div>
+</div>
+
+<!-- НИЖНЕЕ МЕНЮ -->
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="switchScreen('screen-menu'); setNav('nav-home')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div> Главная
+  </button>
+  <button class="nav-item" id="nav-shop" onclick="switchScreen('screen-shop'); setNav('nav-shop')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg></div> Магазин
+  </button>
+  <button class="nav-item" id="nav-earn" onclick="showToast('В разработке'); setNav('nav-earn')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div> Заработок
+  </button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -320,9 +421,12 @@ const tg = window.Telegram?.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
 // ---------- ОБЩЕЕ ----------
-let balance = 59;
+let balance = parseInt(localStorage.getItem('humup_balance')) || 59;
+let inventory = JSON.parse(localStorage.getItem('humup_inventory')) || [];
+
 function updateBalanceUI() {
   document.querySelectorAll('.balance-val').forEach(el => el.textContent = balance);
+  localStorage.setItem('humup_balance', balance);
 }
 function showToast(text) {
   const t = document.getElementById('toast');
@@ -334,6 +438,18 @@ function switchScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
+function setNav(id) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function editBalance() {
+  const val = prompt('Введите ваш баланс (звёзды):', balance);
+  if (val !== null && !isNaN(val) && val.trim() !== '') {
+    balance = parseInt(val);
+    updateBalanceUI();
+    showToast('Баланс обновлен');
+  }
+}
 
 // ==========================================
 // АПГРЕЙДЕР
@@ -341,293 +457,22 @@ function switchScreen(id) {
 const uCanvas = document.getElementById('upgradeCanvas');
 const uCtx = uCanvas.getContext('2d');
 const uCx = 300, uCy = 300, uRadius = 240;
-let uRotation = 0; // Текущий угол стрелки
-let uSpinning = false;
-let uBet = 50;
-let uMult = 2;
+let uRotation = 0; let uSpinning = false; let uBet = 50; let uMult = 2;
 
 function drawUpgradeWheel(rot) {
   uCtx.clearRect(0, 0, 600, 600);
-  
-  // Шанс победы = 100 / uMult
   const winChance = 100 / uMult;
   const winAngle = (winChance / 100) * Math.PI * 2;
-  
-  // База: стрелка смотрит вверх (-PI/2)
   const baseAngle = -Math.PI / 2;
 
-  // 1. Красный (проигрыш) - весь круг
-  uCtx.beginPath();
-  uCtx.arc(uCx, uCy, uRadius, 0, Math.PI * 2);
-  uCtx.fillStyle = '#3D1B1B';
-  uCtx.fill();
+  uCtx.beginPath(); uCtx.arc(uCx, uCy, uRadius, 0, Math.PI * 2);
+  uCtx.fillStyle = '#3D1B1B'; uCtx.fill();
 
-  // 2. Зеленый (победа)
-  uCtx.beginPath();
-  uCtx.moveTo(uCx, uCy);
+  uCtx.beginPath(); uCtx.moveTo(uCx, uCy);
   uCtx.arc(uCx, uCy, uRadius, baseAngle - winAngle / 2, baseAngle + winAngle / 2);
-  uCtx.closePath();
-  uCtx.fillStyle = '#16A34A';
-  uCtx.fill();
+  uCtx.closePath(); uCtx.fillStyle = '#16A34A'; uCtx.fill();
 
-  // 3. Обводка и центр
-  uCtx.beginPath();
-  uCtx.arc(uCx, uCy, uRadius, 0, Math.PI * 2);
-  uCtx.strokeStyle = '#2D283D';
-  uCtx.lineWidth = 6;
-  uCtx.stroke();
+  uCtx.beginPath(); uCtx.arc(uCx, uCy, uRadius, 0, Math.PI * 2);
+  uCtx.strokeStyle = '#2D283D'; uCtx.lineWidth = 6; uCtx.stroke();
 
-  uCtx.beginPath();
-  uCtx.arc(uCx, uCy, 50, 0, Math.PI * 2);
-  uCtx.fillStyle = '#12161F';
-  uCtx.fill();
-
-  // 4. СТРЕЛКА (крутится)
-  uCtx.save();
-  uCtx.translate(uCx, uCy);
-  uCtx.rotate(rot);
-  
-  uCtx.beginPath();
-  uCtx.moveTo(0, -uRadius + 20);
-  uCtx.lineTo(-15, 0);
-  uCtx.lineTo(15, 0);
-  uCtx.closePath();
-  uCtx.fillStyle = '#FFC107';
-  uCtx.fill();
-  
-  uCtx.beginPath();
-  uCtx.moveTo(-10, 0);
-  uCtx.lineTo(10, 0);
-  uCtx.lineTo(6, 60);
-  uCtx.lineTo(-6, 60);
-  uCtx.closePath();
-  uCtx.fillStyle = '#E5A800';
-  uCtx.fill();
-  
-  uCtx.restore();
-}
-
-// Настройка апгрейдера
-document.querySelectorAll('#upgradeMultRow .mult-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (uSpinning) return;
-    document.querySelectorAll('#upgradeMultRow .mult-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    uMult = parseFloat(btn.dataset.mult);
-    drawUpgradeWheel(uRotation);
-  });
-});
-
-document.querySelectorAll('#upgradeBetsRow .bet-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (uSpinning) return;
-    document.querySelectorAll('#upgradeBetsRow .bet-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    uBet = parseInt(btn.dataset.bet);
-  });
-});
-
-document.getElementById('upgradeSpinBtn').addEventListener('click', () => {
-  if (uSpinning) return;
-  if (balance < uBet) { showToast('Недостаточно звёзд'); return; }
-  
-  uSpinning = true;
-  document.getElementById('upgradeSpinBtn').disabled = true;
-  document.querySelectorAll('#upgradeMultRow .mult-btn, #upgradeBetsRow .bet-btn').forEach(b => b.disabled = true);
-  
-  balance -= uBet;
-  updateBalanceUI();
-
-  const winChance = 100 / uMult;
-  const isWin = Math.random() * 100 < winChance;
-  
-  const winAngle = (winChance / 100) * Math.PI * 2;
-  let targetAngle;
-  
-  if (isWin) {
-    // Стрелка встает ровно на зеленое
-    targetAngle = -Math.PI / 2;
-  } else {
-    // Стрелка встает в красное (не попадает в зеленое)
-    targetAngle = (Math.PI / 2) + (Math.random() - 0.5) * Math.PI;
-  }
-
-  // 5-7 полных оборотов
-  const fullSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
-  
-  // Приводим к одному обороту для расчета пути
-  const currentMod = uRotation % (Math.PI * 2);
-  const targetMod = (targetAngle + Math.PI * 2) % (Math.PI * 2);
-  
-  // Высчитываем нужный доворот
-  let diff = targetMod - currentMod;
-  if (diff < 0) diff += Math.PI * 2;
-
-  const startRot = uRotation;
-  const endRot = uRotation + fullSpins + diff;
-  const duration = 4000;
-  const startTime = performance.now();
-
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-
-  function animate(now) {
-    const t = Math.min((now - startTime) / duration, 1);
-    uRotation = startRot + (endRot - startRot) * easeOut(t);
-    drawUpgradeWheel(uRotation);
-
-    if (t < 1) {
-      requestAnimationFrame(animate);
-    } else {
-      uRotation = endRot;
-      uSpinning = false;
-      document.getElementById('upgradeSpinBtn').disabled = false;
-      document.querySelectorAll('#upgradeMultRow .mult-btn, #upgradeBetsRow .bet-btn').forEach(b => b.disabled = false);
-
-      if (isWin) {
-        const payout = Math.floor(uBet * uMult);
-        balance += payout;
-        updateBalanceUI();
-        showToast(`🎉 Победа! +${payout} ★`);
-        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      } else {
-        showToast(`💀 Проигрыш −${uBet} ★`);
-        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-      }
-    }
-  }
-  requestAnimationFrame(animate);
-});
-
-// ==========================================
-// КОРОВКА
-// ==========================================
-let cowBet = 50;
-let cowMult = 1.0;
-let cowState = 'idle'; // idle, playing, crashed
-let cowStep = 0; // сколько дорог пройдено
-
-const cowEl = document.getElementById('cow');
-const car1 = document.getElementById('car1');
-const car2 = document.getElementById('car2');
-const car3 = document.getElementById('car3');
-const crashOverlay = document.getElementById('crashOverlay');
-const cowNextBtn = document.getElementById('cowNextBtn');
-const cowCashoutBtn = document.getElementById('cowCashoutBtn');
-const cowMultText = document.getElementById('cowMult');
-const cowWinText = document.getElementById('cowWin');
-
-function resetCars() {
-  car1.style.left = '-50px'; car1.style.bottom = '60px';
-  car2.style.left = '-50px'; car2.style.bottom = '120px';
-  car3.style.left = '-50px'; car3.style.bottom = '180px';
-}
-
-function updateCowUI() {
-  cowMultText.textContent = 'x' + cowMult.toFixed(2);
-  cowWinText.textContent = Math.floor(cowBet * cowMult) + ' ★';
-  cowWinText.style.color = cowState === 'crashed' ? 'var(--red)' : 'var(--green)';
-}
-
-function resetCowGame() {
-  cowState = 'idle';
-  cowStep = 0;
-  cowMult = 1.0;
-  cowEl.style.bottom = '10px';
-  crashOverlay.style.display = 'none';
-  cowNextBtn.textContent = 'Идти';
-  cowCashoutBtn.disabled = true;
-  resetCars();
-  updateCowUI();
-}
-
-document.querySelectorAll('.cow-bet-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (cowState !== 'idle') return;
-    document.querySelectorAll('.cow-bet-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    cowBet = parseInt(btn.dataset.bet);
-    updateCowUI();
-  });
-});
-
-function exitCow() {
-  resetCowGame();
-  switchScreen('screen-menu');
-}
-
-function cowNext() {
-  if (cowState === 'crashed') { resetCowGame(); return; }
-
-  if (cowState === 'idle') {
-    if (balance < cowBet) { showToast('Недостаточно звёзд'); return; }
-    balance -= cowBet;
-    updateBalanceUI();
-    cowState = 'playing';
-    cowCashoutBtn.disabled = false;
-  }
-
-  // Следующий шаг
-  cowStep++;
-  cowEl.style.bottom = (10 + cowStep * 60) + 'px';
-  
-  // Увеличиваем множитель
-  cowMult += 0.2 + (cowStep * 0.1);
-  updateCowUI();
-
-  // Шанс краша растет с каждым шагом (от 15% до 50%)
-  const crashChance = Math.min(15 + cowStep * 5, 50);
-  const isCrash = Math.random() * 100 < crashChance;
-
-  if (isCrash) {
-    // Анимация машины
-    const car = [car1, car2, car3][Math.floor(Math.random() * 3)];
-    car.style.left = '50%';
-    
-    setTimeout(() => {
-      cowState = 'crashed';
-      crashOverlay.style.display = 'flex';
-      cowNextBtn.textContent = 'Заново';
-      cowCashoutBtn.disabled = true;
-      updateCowUI();
-      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-      showToast('💀 Коровку сбили!');
-    }, 400);
-
-  } else {
-    // Успешный переход
-    showToast(`Переход успешен! x${cowMult.toFixed(2)}`);
-    if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    // Пробегающая машина для декора
-    const car = [car1, car2, car3][Math.floor(Math.random() * 3)];
-    car.style.left = '-50px';
-    setTimeout(() => car.style.left = '120%', 50);
-    setTimeout(() => car.style.left = '-50px', 2000);
-  }
-}
-
-function cowCashout() {
-  if (cowState !== 'playing') return;
-  
-  const payout = Math.floor(cowBet * cowMult);
-  balance += payout;
-  updateBalanceUI();
-  
-  cowState = 'idle';
-  cowStep = 0;
-  cowMult = 1.0;
-  cowEl.style.bottom = '10px';
-  cowNextBtn.textContent = 'Идти';
-  cowCashoutBtn.disabled = true;
-  updateCowUI();
-  
-  showToast(`💰 Забрано +${payout} ★`);
-  if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-}
-
-// Инициализация при старте
-updateBalanceUI();
-drawUpgradeWheel(uRotation);
-resetCowGame();
-</script>
-</body>
-</html>
+  uCtx.beginPath(); uCtx.arc(uCx, uCy, 50,
