@@ -382,7 +382,7 @@
     }
     .advent-day.claimed {
       border-color: var(--nft-green);
-      opacity: 0.8;
+      opacity: 0.85;
     }
     .advent-day.locked {
       opacity: 0.45;
@@ -703,7 +703,7 @@
       border-radius: 14px;
       padding: 8px 10px;
       text-align: right;
-      min-width: 142px;
+      min-width: 148px;
     }
     .stake-stars-label { font-size: 10px; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
     .stake-preset-row { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
@@ -1176,7 +1176,6 @@
 
   <!-- SCREEN 2: CASES & ADVENT CALENDAR -->
   <section class="screen" id="screen-cases">
-    <!-- Advent Calendar: Day 1 active = 100 stars -->
     <div class="advent-card">
       <div class="advent-top">
         <div>
@@ -1355,7 +1354,6 @@
       tg.expand();
     }
 
-    // Telegram Gift Illustrations (Original + New from IMG_1083..IMG_1087)
     const TG_GIFT_SVGS = {
       heart: `<svg viewBox="0 0 80 80"><defs><radialGradient id="gHeart" cx="38%" cy="32%" r="62%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></radialGradient></defs><path d="M40 66 C18 50 12 36 12 27 C12 18 19 12 27 12 C33 12 37 15 40 20 C43 15 47 12 53 12 C61 12 68 18 68 27 C68 36 62 50 40 66 Z" fill="url(#gHeart)"/><path d="M12 31 Q40 43 68 31 L65 39 Q40 50 15 39 Z" fill="#facc15"/></svg>`,
       bear: `<svg viewBox="0 0 80 80"><defs><radialGradient id="gBear" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs><circle cx="24" cy="22" r="8" fill="url(#gBear)"/><circle cx="56" cy="22" r="8" fill="url(#gBear)"/><ellipse cx="40" cy="52" rx="18" ry="16" fill="url(#gBear)"/><circle cx="40" cy="30" r="16" fill="url(#gBear)"/><ellipse cx="40" cy="34" rx="7" ry="5" fill="#fde68a"/><circle cx="34" cy="27" r="2" fill="#1c1917"/><circle cx="46" cy="27" r="2" fill="#1c1917"/></svg>`,
@@ -1381,7 +1379,6 @@
       cauldron: `<svg viewBox="0 0 80 80"><path d="M22 34 C18 54 26 64 40 64 C54 64 62 54 58 34 Z" fill="#4c1d95"/><ellipse cx="40" cy="34" rx="18" ry="6" fill="#84cc16"/><circle cx="43" cy="34" r="5" fill="#fff"/></svg>`,
       crystalball: `<svg viewBox="0 0 80 80"><circle cx="40" cy="37" r="21" fill="#9333ea"/><circle cx="40" cy="37" r="10" fill="#f8fafc"/><rect x="26" y="57" width="28" height="7" rx="3" fill="#475569"/></svg>`,
       mittens: `<svg viewBox="0 0 80 80"><rect x="18" y="24" width="18" height="28" rx="9" transform="rotate(-15 27 38)" fill="#ef4444"/><rect x="44" y="24" width="18" height="28" rx="9" transform="rotate(15 53 38)" fill="#dc2626"/></svg>`,
-      /* New gifts from IMG_1083..IMG_1087 */
       starCharm: `<svg viewBox="0 0 80 80"><circle cx="40" cy="14" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5"/><polygon points="40,18 48,32 64,34 52,45 55,61 40,53 25,61 28,45 16,34 32,32" fill="#facc15"/><circle cx="36" cy="38" r="2" fill="#1e293b"/><circle cx="44" cy="38" r="2" fill="#1e293b"/></svg>`,
       bells: `<svg viewBox="0 0 80 80"><path d="M22 52 C22 34 32 28 32 28 L36 52 Z" fill="#facc15"/><path d="M58 52 C58 34 48 28 48 28 L44 52 Z" fill="#eab308"/><circle cx="40" cy="24" r="8" fill="#ef4444"/><path d="M24 20 L40 26 L56 20" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/></svg>`,
       heartBox: `<svg viewBox="0 0 80 80"><path d="M40 65 C18 50 12 36 12 27 C12 18 19 13 27 13 C33 13 37 16 40 21 C43 16 47 13 53 13 C61 13 68 18 68 27 C68 36 62 50 40 65 Z" fill="#dc2626"/><path d="M14 28 Q40 42 66 28" stroke="#f472b6" stroke-width="4" fill="none"/></svg>`,
@@ -1399,4 +1396,848 @@
       cap: `<svg viewBox="0 0 80 80"><path d="M18 44 C18 24 30 18 42 18 C54 18 62 26 62 44 Z" fill="#1e293b"/><path d="M14 44 Q42 52 68 44" stroke="#334155" stroke-width="6" stroke-linecap="round"/></svg>`,
       book: `<svg viewBox="0 0 80 80"><path d="M14 22 Q27 18 40 24 Q53 18 66 22 V58 Q53 54 40 60 Q27 54 14 58 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><line x1="40" y1="24" x2="40" y2="60" stroke="#92400e" stroke-width="2"/></svg>`,
       backpack: `<svg viewBox="0 0 80 80"><rect x="22" y="22" width="36" height="42" rx="12" fill="#334155"/><rect x="28" y="40" width="24" height="16" rx="5" fill="#475569"/><path d="M32 22 C32 14 48 14 48 22" fill="none" stroke="#64748b" stroke-width="4"/></svg>`,
-      briefcase: `<svg viewBox="0 0 80 80"><rect x="14" y="28" width="52" height="34" rx="6" fill="#1e3a8a"/><path d="M32 28 V20 H48 V28" fill="none" stroke="#facc15" stroke-width="3"/><rect x="36" y="40" width="8" height="8" rx="2
+      briefcase: `<svg viewBox="0 0 80 80"><rect x="14" y="28" width="52" height="34" rx="6" fill="#1e3a8a"/><path d="M32 28 V20 H48 V28" fill="none" stroke="#facc15" stroke-width="3"/><rect x="36" y="40" width="8" height="8" rx="2" fill="#facc15"/></svg>`,
+      pen: `<svg viewBox="0 0 80 80"><g transform="rotate(-40 40 40)"><rect x="35" y="14" width="10" height="36" rx="3" fill="#0f172a"/><polygon points="35,50 45,50 40,66" fill="#facc15"/></g></svg>`,
+      surfboard: `<svg viewBox="0 0 80 80"><g transform="rotate(35 40 40)"><ellipse cx="40" cy="40" rx="11" ry="30" fill="#f97316"/><path d="M29 40 Q40 34 51 40 L51 62 Q40 70 29 62 Z" fill="#0284c7"/></g></svg>`,
+      castle: `<svg viewBox="0 0 80 80"><rect x="20" y="34" width="40" height="30" fill="#eab308"/><rect x="16" y="24" width="12" height="40" fill="#ca8a04"/><rect x="52" y="24" width="12" height="40" fill="#ca8a04"/><polygon points="22,12 28,24 16,24" fill="#ef4444"/><polygon points="58,12 64,24 52,24" fill="#ef4444"/></svg>`,
+      floatRing: `<svg viewBox="0 0 80 80"><circle cx="40" cy="44" r="18" fill="none" stroke="#f472b6" stroke-width="9"/><path d="M40 26 V14" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/></svg>`,
+      coconut: `<svg viewBox="0 0 80 80"><circle cx="40" cy="48" r="18" fill="#78350f"/><ellipse cx="40" cy="44" rx="14" ry="7" fill="#f8fafc"/><line x1="42" y1="42" x2="54" y2="18" stroke="#ec4899" stroke-width="3"/><polygon points="44,18 62,14 56,28" fill="#22c55e"/></svg>`,
+      dog: `<svg viewBox="0 0 80 80"><circle cx="40" cy="36" r="16" fill="#d97706"/><path d="M24 30 C24 16 56 16 56 30 Z" fill="#3b82f6"/><rect x="26" y="52" width="28" height="14" rx="5" fill="#dc2626"/></svg>`,
+      car: `<svg viewBox="0 0 80 80"><rect x="14" y="38" width="52" height="16" rx="6" fill="#2563eb"/><rect x="24" y="28" width="32" height="12" rx="5" fill="#60a5fa"/><circle cx="24" cy="56" r="6" fill="#0f172a"/><circle cx="56" cy="56" r="6" fill="#0f172a"/></svg>`,
+      torch: `<svg viewBox="0 0 80 80"><polygon points="32,42 48,42 44,66 36,66" fill="#10b981"/><path d="M40 12 C50 22 48 34 40 40 C32 34 30 22 40 12 Z" fill="#facc15"/></svg>`,
+      eagle: `<svg viewBox="0 0 80 80"><path d="M14 34 L40 42 L66 26 L48 48 L44 64 L34 48 Z" fill="#e2e8f0"/></svg>`,
+      pacifier: `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="46" rx="16" ry="12" fill="#facc15"/><circle cx="40" cy="28" r="10" fill="#fde047"/></svg>`,
+      icecream: `<svg viewBox="0 0 80 80"><polygon points="26,34 54,34 40,68" fill="#d97706"/><circle cx="40" cy="28" r="14" fill="#78350f"/></svg>`,
+      redStar: `<svg viewBox="0 0 80 80"><polygon points="40,12 49,30 70,33 54,48 58,68 40,58 22,68 26,48 10,33 31,30" fill="#ef4444" stroke="#facc15" stroke-width="3"/></svg>`,
+      dove: `<svg viewBox="0 0 80 80"><rect x="16" y="16" width="48" height="48" rx="4" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/><path d="M22 44 Q40 26 58 34 Q44 48 22 44 Z" fill="#fff"/></svg>`,
+      medal: `<svg viewBox="0 0 80 80"><polygon points="28,14 38,34 32,36 22,14" fill="#ef4444"/><polygon points="52,14 42,34 48,36 58,14" fill="#dc2626"/><circle cx="40" cy="48" r="16" fill="#facc15" stroke="#eab308" stroke-width="3"/></svg>`,
+      may1: `<svg viewBox="0 0 80 80"><rect x="34" y="16" width="12" height="36" rx="4" fill="#facc15"/><path d="M16 56 Q40 46 64 56 V64 H16 Z" fill="#16a34a"/></svg>`,
+      easterEgg: `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="44" rx="18" ry="24" fill="#f97316"/><path d="M24 38 Q40 46 56 38 M23 50 Q40 58 57 50" stroke="#facc15" stroke-width="4" fill="none"/><circle cx="52" cy="22" r="7" fill="#facc15"/></svg>`,
+      bunny: `<svg viewBox="0 0 80 80"><path d="M20 44 H60 L54 64 H26 Z" fill="#15803d"/><circle cx="40" cy="36" r="12" fill="#f8fafc"/><ellipse cx="34" cy="18" rx="4" ry="11" fill="#f8fafc"/><ellipse cx="46" cy="18" rx="4" ry="11" fill="#f8fafc"/></svg>`
+    };
+
+    function giftIcon(key, cls = '') {
+      const svg = TG_GIFT_SVGS[key] || TG_GIFT_SVGS.gem;
+      return `<span class="tg-gift ${cls}">${svg}</span>`;
+    }
+
+    const TELEGRAM_GIFTS = [
+      { id: 'tg1',  key: 'heart',       name: 'Сердце с лентой',      price: 15,    isNft: false },
+      { id: 'tg2',  key: 'bear',        name: 'Плюшевый мишка',      price: 15,    isNft: false },
+      { id: 'tg3',  key: 'giftbox',     name: 'Подарочный бокс',     price: 25,    isNft: false },
+      { id: 'tg4',  key: 'rose',        name: 'Алая роза',           price: 25,    isNft: false },
+      { id: 'tg5',  key: 'cake',        name: 'Праздничный торт',    price: 50,    isNft: false },
+      { id: 'tg6',  key: 'bouquet',     name: 'Букет цветов',        price: 50,    isNft: false },
+      { id: 'tg7',  key: 'rocket',      name: 'Ракета Telegram',     price: 50,    isNft: false },
+      { id: 'tg8',  key: 'trophy',      name: 'Золотой кубок',       price: 100,   isNft: false },
+      { id: 'tg9',  key: 'ring',        name: 'Кольцо с алмазом',    price: 100,   isNft: false },
+      { id: 'tg10', key: 'gem',         name: 'Кристалл TON',        price: 100,   isNft: false },
+      { id: 'tg11', key: 'champagne',   name: 'Шампанское',          price: 50,    isNft: false },
+      { id: 'nft1', key: 'liberty',     name: 'Статуя Свободы',      price: 393,   isNft: true },
+      { id: 'nft2', key: 'snake',       name: 'Змейка 2025',         price: 367,   isNft: true },
+      { id: 'nft3', key: 'gingerbread', name: 'Пряничный человечек', price: 367,   isNft: true },
+      { id: 'nft4', key: 'keycap',      name: 'Кнопка Сердце',       price: 465,   isNft: true },
+      { id: 'nft5', key: 'moon',        name: 'Лунный кулон',        price: 471,   isNft: true },
+      { id: 'nft6', key: 'monkey',      name: 'Обезьянка с тарелками', price: 576, isNft: true },
+      { id: 'nft7', key: 'ufcbox',      name: 'UFC Mystery Box',     price: 500,   isNft: true },
+      { id: 'nft8', key: 'peach',       name: 'Сладкий моти',        price: 656,   isNft: true },
+      { id: 'nft9', key: 'potgold',     name: 'Горшочек золота',     price: 367,   isNft: true },
+      { id: 'nft10',key: 'sakura',      name: 'Цветок Сакуры',       price: 754,   isNft: true },
+      { id: 'nft11',key: 'cauldron',    name: 'Котёл зелья',         price: 367,   isNft: true },
+      { id: 'nft12',key: 'crystalball', name: 'Магический шар',      price: 943,   isNft: true },
+      { id: 'nft13',key: 'mittens',     name: 'Зимние варежки',      price: 629,   isNft: true },
+      { id: 'nft14',key: 'starCharm',   name: 'Звёздочка-брелок',     price: 681,   isNft: true },
+      { id: 'nft15',key: 'bells',       name: 'Новогодние колокольцы', price: 681, isNft: true },
+      { id: 'nft16',key: 'heartBox',    name: 'Сердце с лентой',     price: 995,   isNft: true },
+      { id: 'nft17',key: 'ringBox',     name: 'Шкатулка с кольцом',  price: 2618,  isNft: true },
+      { id: 'nft18',key: 'spiderHeart', name: 'Сердце на паутине',   price: 1307,  isNft: true },
+      { id: 'nft19',key: 'turntable',   name: 'Виниловый проигрыватель', price: 961, isNft: true },
+      { id: 'nft20',key: 'lips',        name: 'Яркие губы',          price: 3456,  isNft: true },
+      { id: 'nft21',key: 'frog',        name: 'Лягушка с поцелуем',  price: 4608,  isNft: true },
+      { id: 'nft22',key: 'hoodBear',    name: 'Мишка в капюшоне',    price: 30163, isNft: true },
+      { id: 'nft23',key: 'crystals',    name: 'Кристаллы льда',      price: 5184,  isNft: true },
+      { id: 'nft24',key: 'sunglasses',  name: 'Тёмные очки',         price: 11643, isNft: true },
+      { id: 'nft25',key: 'perfume',     name: 'Флакон духов №5',     price: 5445,  isNft: true },
+      { id: 'nft26',key: 'brick',       name: 'Кирпич 1APR',         price: 5184,  isNft: true },
+      { id: 'nft27',key: 'goldHand',    name: 'Золотая перчатка',    price: 8373,  isNft: true },
+      { id: 'nft28',key: 'cap',         name: 'Кепка Telegram',      price: 25659, isNft: true },
+      { id: 'tg12', key: 'book',        name: 'Магическая книга',    price: 1000,  isNft: false },
+      { id: 'tg13', key: 'backpack',    name: 'Рюкзак Telegram',     price: 500,   isNft: false },
+      { id: 'tg14', key: 'briefcase',   name: 'Деловой кейс',        price: 5000,  isNft: false },
+      { id: 'tg15', key: 'pen',         name: 'Перьевая ручка',      price: 2500,  isNft: false },
+      { id: 'tg16', key: 'surfboard',   name: 'Доска для сёрфа',     price: 2500,  isNft: false },
+      { id: 'tg17', key: 'castle',      name: 'Песочный замок',      price: 500,   isNft: false },
+      { id: 'tg18', key: 'floatRing',   name: 'Надувной круг',       price: 300,   isNft: false },
+      { id: 'tg19', key: 'coconut',     name: 'Кокос с зонтиком',    price: 150,   isNft: false },
+      { id: 'tg20', key: 'dog',         name: 'Пёс в кепке',         price: 200,   isNft: false },
+      { id: 'tg21', key: 'car',         name: 'Ретро-авто',          price: 5000,  isNft: false },
+      { id: 'tg22', key: 'torch',       name: 'Факел свободы',       price: 150,   isNft: false },
+      { id: 'tg23', key: 'eagle',       name: 'Серебряный орёл',     price: 5000,  isNft: false },
+      { id: 'tg24', key: 'pacifier',    name: 'Золотая соска',       price: 5000,  isNft: false },
+      { id: 'tg25', key: 'icecream',    name: 'Шоколадное мороженое', price: 100,  isNft: false },
+      { id: 'tg26', key: 'redStar',     name: 'Красная звезда',      price: 100,   isNft: false },
+      { id: 'tg27', key: 'dove',        name: 'Голубь мира',         price: 150,   isNft: false },
+      { id: 'tg28', key: 'medal',       name: 'Золотая медаль',      price: 300,   isNft: false },
+      { id: 'tg29', key: 'may1',        name: '1 Мая',               price: 100,   isNft: false },
+      { id: 'tg30', key: 'easterEgg',   name: 'Пасхальное яйцо',     price: 150,   isNft: false },
+      { id: 'tg31', key: 'bunny',       name: 'Пасхальный кролик',   price: 200,   isNft: false }
+    ];
+
+    const CASES_DATA = [
+      { id: 'market-nft', name: 'Маркет NFT', price: 450, max: 2618, mainKey: 'ringBox', cat: 'lux', items: [
+        { key: 'ringBox',     name: 'Шкатулка с кольцом', price: 2618, isNft: true },
+        { key: 'heartBox',    name: 'Сердце с лентой',    price: 995,  isNft: true },
+        { key: 'crystalball', name: 'Магический шар',     price: 943,  isNft: true },
+        { key: 'sakura',      name: 'Цветок Сакуры',     price: 754,  isNft: true },
+        { key: 'starCharm',   name: 'Звёздочка-брелок',    price: 681,  isNft: true }
+      ]},
+      { id: 'mystic', name: 'Мистика Telegram', price: 320, max: 961, mainKey: 'turntable', cat: 'lux', items: [
+        { key: 'turntable',   name: 'Виниловый проигрыватель', price: 961, isNft: true },
+        { key: 'monkey',      name: 'Обезьянка',         price: 576,  isNft: true },
+        { key: 'moon',        name: 'Лунный кулон',      price: 471,  isNft: true },
+        { key: 'liberty',     name: 'Статуя Свободы',    price: 393,  isNft: true }
+      ]},
+      { id: 'classic', name: 'Классика Stars', price: 60, max: 300, mainKey: 'medal', cat: 'all', items: [
+        { key: 'medal',       name: 'Золотая медаль',    price: 300,  isNft: false },
+        { key: 'dog',         name: 'Пёс в кепке',       price: 200,  isNft: false },
+        { key: 'ring',        name: 'Кольцо с алмазом',  price: 100,  isNft: false },
+        { key: 'redStar',     name: 'Красная звезда',    price: 100,  isNft: false }
+      ]},
+      { id: 'starter', name: 'Бесплатный старт', price: 0, max: 50, mainKey: 'giftbox', cat: 'free', items: [
+        { key: 'cake',        name: 'Праздничный торт',  price: 50,   isNft: false },
+        { key: 'rose',        name: 'Алая роза',         price: 25,   isNft: false },
+        { key: 'bear',        name: 'Плюшевый мишка',    price: 15,   isNft: false },
+        { key: 'heart',       name: 'Сердце с лентой',    price: 15,   isNft: false }
+      ]}
+    ];
+
+    const NFT_TARGETS = [
+      { key: 'liberty',     name: 'Статуя Свободы',    price: 393,  isNft: true },
+      { key: 'sakura',      name: 'Цветок Сакуры',     price: 754,  isNft: true },
+      { key: 'heartBox',    name: 'Сердце с лентой',   price: 995,  isNft: true },
+      { key: 'ringBox',     name: 'Шкатулка с кольцом', price: 2618, isNft: true }
+    ];
+
+    let state = {
+      nickname: '',
+      mode: 'demo',
+      realBalance: 0,
+      demoBalance: 6897,
+      adventDay1Claimed: false,
+      inventory: [
+        { id: 1, key: 'snake',   name: 'Змейка 2025',      price: 367, isNft: true },
+        { id: 2, key: 'liberty', name: 'Статуя Свободы',   price: 393, isNft: true },
+        { id: 3, key: 'ring',    name: 'Кольцо с алмазом', price: 100, isNft: false }
+      ],
+      caseFilter: 'all',
+      shopFilter: 'all'
+    };
+
+    let upgStake = { type: 'stars', amount: 100 };
+    let upgTargetIdx = 0;
+    let upgChance = 45;
+
+    function getStakeValue() {
+      if (upgStake.type === 'stars') return upgStake.amount;
+      const item = state.inventory[upgStake.invIndex];
+      return item ? item.price : 100;
+    }
+
+    function refreshUpgradeStakeUI() {
+      const target = NFT_TARGETS[upgTargetIdx];
+      const stakeEl = document.getElementById('upgStakeDisplay');
+      const capEl = document.getElementById('upgStakeCaption');
+
+      if (upgStake.type === 'gift' && state.inventory[upgStake.invIndex]) {
+        const g = state.inventory[upgStake.invIndex];
+        capEl.textContent = 'Подарок из инвентаря';
+        stakeEl.innerHTML = `${giftIcon(g.key)}<span>${g.name} (${g.price}★)</span>`;
+      } else {
+        upgStake = { type: 'stars', amount: upgStake.amount || 100 };
+        capEl.textContent = 'Ставка звёздами';
+        stakeEl.innerHTML = `<span style="color:var(--gold);font-size:15px;">★</span><span>${upgStake.amount} ★</span>`;
+      }
+
+      const pct = Math.min(80, Math.max(5, Math.round((getStakeValue() / target.price) * 100)));
+      document.getElementById('chanceSlider').value = pct;
+      applyChanceVisual(pct);
+    }
+
+    function openStakePicker() {
+      const modal = document.getElementById('gameModal');
+      const content = document.getElementById('modalContent');
+      const presets = [50, 100, 250, 500];
+
+      const invCards = state.inventory.map((item, idx) => {
+        const isSel = upgStake.type === 'gift' && upgStake.invIndex === idx;
+        return `
+          <div class="stake-inv-card ${isSel ? 'selected' : ''}" onclick="selectStakeGift(${idx})">
+            ${item.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
+            ${giftIcon(item.key)}
+            <span class="stake-inv-name">${item.name}</span>
+            <span class="stake-inv-val">★ ${item.price}</span>
+          </div>
+        `;
+      }).join('');
+
+      content.innerHTML = `
+        <div class="stake-top-bar">
+          <div>
+            <h3>Выбор ставки</h3>
+            <p style="font-size:11px;color:var(--text-muted);margin-top:2px;">Подарок из инвентаря или звёзды</p>
+          </div>
+          <div class="stake-stars-box">
+            <div class="stake-stars-label">★ Звёзды</div>
+            <div class="stake-preset-row">
+              ${presets.map(p => `
+                <button class="stake-chip ${upgStake.type === 'stars' && upgStake.amount === p ? 'active' : ''}" onclick="selectStakeStars(${p})">${p}</button>
+              `).join('')}
+            </div>
+            <input type="number" min="10" max="50000" class="stake-custom-input" id="customStakeInput"
+              value="${upgStake.type === 'stars' ? upgStake.amount : 100}"
+              placeholder="Своя сумма ★"
+              onchange="selectStakeStars(Number(this.value) || 50)" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:13px;">Ваш инвентарь (${state.inventory.length})</strong>
+          <button class="circle-btn" style="width:28px;height:28px;font-size:13px;" onclick="closeModal()">✕</button>
+        </div>
+        ${state.inventory.length ? `<div class="stake-inv-grid">${invCards}</div>` : `<p style="font-size:12px;color:var(--text-muted);text-align:center;padding:18px;">Инвентарь пуст — выберите звёзды справа сверху</p>`}
+      `;
+      modal.classList.add('open');
+    }
+
+    function selectStakeStars(amt) {
+      upgStake = { type: 'stars', amount: Math.max(10, Math.round(amt)) };
+      refreshUpgradeStakeUI();
+      closeModal();
+      showToast(`Ставка установлена: ${upgStake.amount} ★`);
+    }
+
+    function selectStakeGift(invIndex) {
+      const g = state.inventory[invIndex];
+      if (!g) return;
+      upgStake = { type: 'gift', invIndex };
+      refreshUpgradeStakeUI();
+      closeModal();
+      showToast(`Выбран подарок: ${g.name}`);
+    }
+
+    function applyChanceVisual(val) {
+      upgChance = Number(val);
+      document.getElementById('chanceDisplay').textContent = upgChance + '%';
+      document.getElementById('sliderPct').textContent = upgChance + '%';
+      const circumference = 263.89;
+      const offset = circumference - (upgChance / 100) * circumference;
+      document.getElementById('chanceArc').style.strokeDashoffset = offset;
+
+      const btnText = upgStake.type === 'gift' && state.inventory[upgStake.invIndex]
+        ? `Улучшить «${state.inventory[upgStake.invIndex].name}» →`
+        : `Улучшить за ${getStakeValue()} ★ →`;
+      document.getElementById('upgradeBtn').textContent = btnText;
+    }
+
+    function updateUpgradeChance(val) {
+      applyChanceVisual(val);
+    }
+
+    function cycleTargetNft() {
+      upgTargetIdx = (upgTargetIdx + 1) % NFT_TARGETS.length;
+      const t = NFT_TARGETS[upgTargetIdx];
+      document.getElementById('upgTargetLabel').innerHTML = `${giftIcon(t.key)}<span>${t.name}</span>`;
+      refreshUpgradeStakeUI();
+    }
+
+    function spinUpgrade() {
+      const isGiftStake = upgStake.type === 'gift' && state.inventory[upgStake.invIndex];
+      const cost = getStakeValue();
+
+      if (!isGiftStake && getBalance() < cost) {
+        showToast('Недостаточно звёзд ★');
+        return;
+      }
+
+      let removedGift = null;
+      if (isGiftStake) {
+        removedGift = state.inventory.splice(upgStake.invIndex, 1)[0];
+        upgStake = { type: 'stars', amount: 100 };
+        syncUI();
+      } else {
+        setBalance(getBalance() - cost);
+      }
+
+      refreshUpgradeStakeUI();
+      const btn = document.getElementById('upgradeBtn');
+      btn.disabled = true;
+
+      const roll = Math.random() * 100;
+      const isWin = roll <= upgChance;
+      const targetAngle = isWin
+        ? (roll / 100) * 360
+        : ((upgChance + 5 + Math.random() * (90 - upgChance)) / 100) * 360;
+
+      const pointer = document.getElementById('upgradePointer');
+      const totalRot = 1440 + targetAngle;
+      pointer.style.transform = `rotate(${totalRot}deg)`;
+
+      setTimeout(() => {
+        const target = NFT_TARGETS[upgTargetIdx];
+        if (isWin) {
+          state.inventory.unshift({ id: Date.now(), ...target });
+          syncUI();
+          pushLiveItem({ game: 'Апгрейд', name: target.name, mult: 'NFT', key: target.key });
+          showToast(`Успех! Получен NFT «${target.name}»`);
+        } else {
+          showToast(removedGift ? `Подарок «${removedGift.name}» сгорел при апгрейде` : 'Не повезло в этот раз');
+        }
+        btn.disabled = false;
+        setTimeout(() => {
+          pointer.style.transition = 'none';
+          pointer.style.transform = `rotate(${targetAngle}deg)`;
+          setTimeout(() => pointer.style.transition = 'transform 2.6s cubic-bezier(0.15, 0.85, 0.25, 1)', 40);
+        }, 400);
+      }, 2700);
+    }
+
+    function renderAdventCalendar() {
+      const grid = document.getElementById('adventGrid');
+      const days = [1, 2, 3, 4, 5, 6, 7, 8];
+      grid.innerHTML = days.map(d => {
+        if (d === 1) {
+          const claimed = state.adventDay1Claimed;
+          return `
+            <div class="advent-day ${claimed ? 'claimed' : 'active-day'}" onclick="claimAdventDay1()">
+              <div class="advent-day-num">День 1</div>
+              <div class="advent-day-reward">100 ★</div>
+              <div class="advent-day-status">${claimed ? 'Получено ✓' : 'Забрать'}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="advent-day locked" onclick="showToast('День ${d} откроется позже')">
+            <div class="advent-day-num">День ${d}</div>
+            <div class="advent-day-reward">🔒</div>
+            <div class="advent-day-status">Скоро</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function claimAdventDay1() {
+      if (state.adventDay1Claimed) {
+        showToast('Награда за 1-й день уже получена!');
+        return;
+      }
+      state.adventDay1Claimed = true;
+      setBalance(getBalance() + 100);
+      renderAdventCalendar();
+      showToast('Адвент-календарь · День 1: +100 ★!');
+    }
+
+    function initNickname() {
+      const saved = localStorage.getItem('humup_nick');
+      if (saved) {
+        applyNickname(saved);
+        document.getElementById('nickOverlay').classList.add('hidden');
+      } else if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const u = tg.initDataUnsafe.user;
+        document.getElementById('nickEntryInput').value = u.username ? '@' + u.username : u.first_name;
+      }
+    }
+
+    function saveNickname() {
+      const raw = document.getElementById('nickEntryInput').value.trim();
+      const nick = raw ? raw : '@HumUp_Player';
+      localStorage.setItem('humup_nick', nick);
+      applyNickname(nick);
+      document.getElementById('nickOverlay').classList.add('hidden');
+      showToast('Добро пожаловать в HumUp, ' + nick + '!');
+    }
+
+    function openNickEditor() {
+      document.getElementById('nickEntryInput').value = state.nickname;
+      document.getElementById('nickOverlay').classList.remove('hidden');
+    }
+
+    function applyNickname(nick) {
+      state.nickname = nick;
+      document.getElementById('displayNick').textContent = nick;
+      const clean = nick.replace(/^@+/, '') || 'H';
+      const first = clean[0].toUpperCase();
+      document.getElementById('headerAvatar').textContent = first;
+      document.getElementById('profAvatar').textContent = first;
+    }
+
+    function getBalance() {
+      return state.mode === 'demo' ? state.demoBalance : state.realBalance;
+    }
+
+    function setBalance(val) {
+      val = Math.max(0, Math.round(val));
+      if (state.mode === 'demo') state.demoBalance = val;
+      else state.realBalance = val;
+      syncUI();
+    }
+
+    function syncUI() {
+      const bal = getBalance().toLocaleString('ru-RU');
+      document.getElementById('headerBalance').textContent = bal;
+      document.getElementById('profileBalance').textContent = bal;
+      renderInventory();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (tab === 'home' || tab === 'upgrade') document.getElementById('nav-home').classList.add('active');
+      if (tab === 'cases') document.getElementById('nav-cases').classList.add('active');
+      if (tab === 'shop') document.getElementById('nav-shop').classList.add('active');
+      if (tab === 'profile') document.getElementById('nav-profile').classList.add('active');
+    }
+
+    const LIVE_SAMPLES = [
+      { game: 'Апгрейд', name: 'Шкатулка с кольцом', mult: '2618★', key: 'ringBox' },
+      { game: 'Магазин',  name: 'Цветок Сакуры',      mult: 'NFT',   key: 'sakura' },
+      { game: 'Адвент',   name: 'День 1 · Награда',   mult: '+100★', key: 'giftbox' },
+      { game: 'Ракетка',  name: 'Звёздочка-брелок',   mult: '×3.4',  key: 'starCharm' },
+      { game: 'Магазин',  name: 'Виниловый проигрыватель', mult: 'NFT', key: 'turntable' }
+    ];
+
+    function pushLiveItem(item) {
+      const strip = document.getElementById('liveStrip');
+      const div = document.createElement('div');
+      div.className = 'live-item';
+      div.innerHTML = `
+        ${giftIcon(item.key, 'live-thumb')}
+        <div class="live-info">
+          <span class="live-game">${item.game}</span>
+          <span class="live-prize">${item.name}<span class="live-mult">${item.mult}</span></span>
+        </div>
+      `;
+      strip.insertBefore(div, strip.children[1]);
+      if (strip.children.length > 9) strip.lastChild.remove();
+    }
+
+    LIVE_SAMPLES.forEach(pushLiveItem);
+    setInterval(() => {
+      const rnd = LIVE_SAMPLES[Math.floor(Math.random() * LIVE_SAMPLES.length)];
+      pushLiveItem(rnd);
+      document.getElementById('onlineCount').textContent = 58 + Math.floor(Math.random() * 16);
+    }, 3500);
+
+    function filterCases(cat, btn) {
+      state.caseFilter = cat;
+      document.querySelectorAll('#screen-cases .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderCases();
+    }
+
+    function renderCases() {
+      const q = document.getElementById('caseSearch').value.toLowerCase();
+      const grid = document.getElementById('casesGrid');
+      const filtered = CASES_DATA.filter(c => {
+        const matchCat = state.caseFilter === 'all' || c.cat === state.caseFilter;
+        const matchText = c.name.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      grid.innerHTML = filtered.map(c => `
+        <div class="case-card" onclick="openCaseModal('${c.id}')">
+          <div class="case-visual">
+            ${giftIcon(c.mainKey, 'case-main-art')}
+            <div class="case-mini-items">${c.items.slice(0,3).map(i => giftIcon(i.key)).join('')}</div>
+          </div>
+          <div class="case-name">${c.name}</div>
+          <div class="case-price-pill">${c.price === 0 ? 'Бесплатно' : c.price.toLocaleString('ru-RU') + ' ★'}</div>
+          <div class="case-max">до ${c.max.toLocaleString('ru-RU')} ★</div>
+        </div>
+      `).join('');
+    }
+
+    function filterShop(cat, btn) {
+      state.shopFilter = cat;
+      document.querySelectorAll('#screen-shop .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderShop();
+    }
+
+    function renderShop() {
+      const q = document.getElementById('shopSearch').value.toLowerCase();
+      const grid = document.getElementById('shopGrid');
+      const list = TELEGRAM_GIFTS.filter(g => {
+        const matchCat = state.shopFilter === 'all' || (state.shopFilter === 'nft' && g.isNft) || (state.shopFilter === 'gift' && !g.isNft);
+        const matchText = g.name.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      grid.innerHTML = list.map(g => `
+        <div class="shop-card" onclick="buyShopGift('${g.id}')">
+          ${g.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
+          ${giftIcon(g.key, 'shop-gift-art')}
+          <div class="shop-name">${g.name}</div>
+          <div class="shop-price-pill">★ ${g.price.toLocaleString('ru-RU')}${g.isNft ? '+' : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function buyShopGift(id) {
+      const gift = TELEGRAM_GIFTS.find(g => g.id === id);
+      if (!gift) return;
+      if (getBalance() < gift.price) {
+        showToast('Недостаточно звёзд ★');
+        return;
+      }
+      setBalance(getBalance() - gift.price);
+      state.inventory.unshift({
+        id: Date.now(),
+        key: gift.key,
+        name: gift.name,
+        price: gift.price,
+        isNft: gift.isNft
+      });
+      syncUI();
+      pushLiveItem({
+        game: gift.isNft ? 'Маркет NFT' : 'Подарки',
+        name: gift.name,
+        mult: gift.price + '★',
+        key: gift.key
+      });
+      showToast(`Куплен ${gift.isNft ? 'NFT ' : ''}подарок «${gift.name}»!`);
+    }
+
+    function openCaseModal(caseId) {
+      const c = CASES_DATA.find(x => x.id === caseId);
+      const modal = document.getElementById('gameModal');
+      const content = document.getElementById('modalContent');
+      const stripItems = [];
+      for (let i = 0; i < 35; i++) {
+        stripItems.push(c.items[Math.floor(Math.random() * c.items.length)]);
+      }
+      const winItem = stripItems[28];
+      content.innerHTML = `
+        <div class="modal-header">
+          <h3>Кейс «${c.name}»</h3>
+          <button class="circle-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="roulette-window">
+          <div class="roulette-marker"></div>
+          <div class="roulette-track" id="caseTrack">
+            ${stripItems.map(it => `<div class="r-card">${giftIcon(it.key)}<span>${it.price}★</span></div>`).join('')}
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+          Внутри: ${c.items.map(i => i.name).join(' · ')}
+        </p>
+        <button class="primary-btn" id="spinCaseBtn" onclick="runCaseSpin('${c.id}')">
+          Открыть за ${c.price === 0 ? '0 ★' : c.price.toLocaleString('ru-RU') + ' ★'}
+        </button>
+      `;
+      modal.classList.add('open');
+      window._pendingWin = winItem;
+    }
+
+    function runCaseSpin(caseId) {
+      const c = CASES_DATA.find(x => x.id === caseId);
+      if (getBalance() < c.price) {
+        showToast('Недостаточно звёзд ★');
+        return;
+      }
+      setBalance(getBalance() - c.price);
+      const btn = document.getElementById('spinCaseBtn');
+      btn.disabled = true;
+      btn.textContent = 'Открываем...';
+      const track = document.getElementById('caseTrack');
+      const offset = (28 * 94) + 42;
+      track.style.transform = `translateX(-${offset}px)`;
+
+      setTimeout(() => {
+        const won = window._pendingWin;
+        state.inventory.unshift({ id: Date.now(), ...won });
+        syncUI();
+        pushLiveItem({ game: 'Кейсы', name: won.name, mult: won.price + '★', key: won.key });
+        showToast(`Выпал подарок: ${won.name} (${won.price} ★)!`);
+        btn.disabled = false;
+        btn.textContent = 'Открыть ещё раз';
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(0)';
+        setTimeout(() => track.style.transition = 'transform 3.2s cubic-bezier(0.12, 0.85, 0.2, 1)', 50);
+      }, 3300);
+    }
+
+    function openGameModal(type) {
+      const modal = document.getElementById('gameModal');
+      const content = document.getElementById('modalContent');
+      if (type === 'rocket') {
+        content.innerHTML = `<div class="modal-header"><h3>🚀 Ракетка</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><div class="rocket-stage"><div class="rocket-ship" id="rocketShip">🚀</div><div class="rocket-mult" id="rocketMult">1.00×</div></div><button class="primary-btn" id="rocketBtn" onclick="startRocket()">Ставка 100 ★</button>`;
+      } else if (type === 'mines') {
+        let cells = '';
+        for (let i = 0; i < 25; i++) cells += `<div class="mine-cell" onclick="clickMine(this, ${i})">?</div>`;
+        window._minesActive = false;
+        window._minesMult = 1.0;
+        content.innerHTML = `<div class="modal-header"><h3>💣 Мины (5 бомб)</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><div class="mines-board" id="minesBoard">${cells}</div><button class="primary-btn" id="minesBtn" onclick="startMines()">Играть за 100 ★</button>`;
+      } else if (type === 'roulette') {
+        content.innerHTML = `<div class="modal-header"><h3>🎡 Рулетка</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">Выберите цвет ставки (100 ★): Красное/Чёрное ×2, Золото ×18.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"><button class="btn-dark" style="background:#991b1b;" onclick="spinRoulette('red')">🔴 ×2</button><button class="btn-dark" style="background:#b45309;" onclick="spinRoulette('gold')">🟡 ×18</button><button class="btn-dark" style="background:#1e293b;" onclick="spinRoulette('black')">⚫ ×2</button></div>`;
+      } else if (type === 'dice') {
+        content.innerHTML = `<div class="modal-header"><h3>🎲 Кубики</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">Выпадет число от 4 до 6 — выигрыш ×1.8 (ставка 100 ★).</p><button class="primary-btn" onclick="playDice()">Бросить кубик · 100 ★</button>`;
+      } else if (type === 'coinflip') {
+        content.innerHTML = `<div class="modal-header"><h3>🪙 Монетка</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">Угадайте сторону монетки (ставка 100 ★, выигрыш ×2).</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><button class="btn-blue" onclick="playCoinflip('heads')">🦅 Орёл (×2)</button><button class="btn-dark" onclick="playCoinflip('tails')">🪙 Решка (×2)</button></div>`;
+      } else if (type === 'tower') {
+        content.innerHTML = `<div class="modal-header"><h3>🗼 Башня</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">Выберите дверь этажа (ставка 100 ★): безопасная дверь даёт ×1.6.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"><button class="btn-blue" onclick="playTower()">🚪 Дверь 1</button><button class="btn-blue" onclick="playTower()">🚪 Дверь 2</button><button class="btn-blue" onclick="playTower()">🚪 Дверь 3</button></div>`;
+      } else if (type === 'wheel') {
+        content.innerHTML = `<div class="modal-header"><h3>🎯 Колесо фортуны</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">Крутите колесо за 100 ★ и поймайте множитель до ×5!</p><button class="primary-btn" onclick="playWheel()">Крутить за 100 ★</button>`;
+      } else if (type === 'battle') {
+        content.innerHTML = `<div class="modal-header"><h3>👑 Hum Battle</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">Дуэль 1 на 1 против соперника за банк 200 ★ (ваш взнос 100 ★).</p><button class="primary-btn" onclick="playBattle()">Начать дуэль · 100 ★</button>`;
+      } else if (type === 'chicken') {
+        content.innerHTML = `<div class="modal-header"><h3>🐔 Курочка</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">Переведите курочку через полосу движения (ставка 100 ★, выигрыш ×1.9).</p><button class="primary-btn" onclick="playChicken()">Перейти дорогу · 100 ★</button>`;
+      } else {
+        content.innerHTML = `<div class="modal-header"><h3>📜 Контракт</h3><button class="circle-btn" onclick="closeModal()">✕</button></div><p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">Подпишите контракт на 100 ★ и получите случайный множитель от ×0.5 до ×3.</p><button class="primary-btn" onclick="playContract()">Подписать · 100 ★</button>`;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      clearInterval(window._rocketTimer);
+      window._rocketRunning = false;
+      document.getElementById('gameModal').classList.remove('open');
+    }
+
+    function startRocket() {
+      const btn = document.getElementById('rocketBtn');
+      if (window._rocketRunning) {
+        clearInterval(window._rocketTimer);
+        window._rocketRunning = false;
+        const win = Math.round(100 * window._currMult);
+        setBalance(getBalance() + win);
+        showToast(`Забрали ${win} ★ (${window._currMult.toFixed(2)}×)!`);
+        btn.textContent = 'Ставка 100 ★';
+        return;
+      }
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      window._rocketRunning = true;
+      window._currMult = 1.0;
+      const crashPoint = 1.15 + Math.random() * 3.6;
+      btn.textContent = 'Забрать выигрыш';
+      window._rocketTimer = setInterval(() => {
+        window._currMult += 0.07;
+        const multEl = document.getElementById('rocketMult');
+        const shipEl = document.getElementById('rocketShip');
+        if (!multEl || !shipEl) return;
+        multEl.textContent = window._currMult.toFixed(2) + '×';
+        shipEl.style.transform = `translateY(-${Math.min(35, (window._currMult - 1) * 12)}px)`;
+        if (window._currMult >= crashPoint) {
+          clearInterval(window._rocketTimer);
+          window._rocketRunning = false;
+          shipEl.textContent = '💥';
+          multEl.style.color = 'var(--red)';
+          btn.textContent = 'Взрыв! Ещё раз (100 ★)';
+          setTimeout(() => {
+            if (document.getElementById('rocketShip')) {
+              document.getElementById('rocketShip').textContent = '🚀';
+              document.getElementById('rocketMult').style.color = '#fff';
+            }
+          }, 1200);
+        }
+      }, 100);
+    }
+
+    function startMines() {
+      if (window._minesActive) {
+        window._minesActive = false;
+        const win = Math.round(100 * window._minesMult);
+        setBalance(getBalance() + win);
+        showToast(`Выигрыш ${win} ★!`);
+        document.getElementById('minesBtn').textContent = 'Играть за 100 ★';
+        return;
+      }
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      window._minesActive = true;
+      window._minesMult = 1.0;
+      window._bombs = new Set();
+      while (window._bombs.size < 5) window._bombs.add(Math.floor(Math.random() * 25));
+      document.querySelectorAll('.mine-cell').forEach(c => { c.className = 'mine-cell'; c.textContent = '?'; });
+      document.getElementById('minesBtn').textContent = 'Забрать 100 ★';
+    }
+
+    function clickMine(el, idx) {
+      if (!window._minesActive || el.classList.contains('safe')) return;
+      if (window._bombs.has(idx)) {
+        el.classList.add('bomb');
+        el.textContent = '💣';
+        window._minesActive = false;
+        document.getElementById('minesBtn').textContent = 'Бомба! Ещё раз (100 ★)';
+        showToast('Вы попали на мину!');
+      } else {
+        el.classList.add('safe');
+        el.textContent = '💎';
+        window._minesMult += 0.35;
+        document.getElementById('minesBtn').textContent = `Забрать ${Math.round(100 * window._minesMult)} ★`;
+      }
+    }
+
+    function spinRoulette(color) {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      const r = Math.random();
+      const landed = r < 0.06 ? 'gold' : (r < 0.53 ? 'red' : 'black');
+      if (landed === color) {
+        const mult = color === 'gold' ? 18 : 2;
+        setBalance(getBalance() + 100 * mult);
+        showToast(`Выигрыш ${100 * mult} ★!`);
+      } else showToast('Мимо, попробуйте ещё');
+    }
+
+    function playDice() {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      const roll = 1 + Math.floor(Math.random() * 6);
+      if (roll >= 4) { setBalance(getBalance() + 180); showToast(`Выпало ${roll}! +180 ★`); }
+      else showToast(`Выпало ${roll}, мимо`);
+    }
+
+    function playCoinflip(side) {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      const res = Math.random() < 0.5 ? 'heads' : 'tails';
+      if (res === side) { setBalance(getBalance() + 200); showToast('Угадали! +200 ★'); }
+      else showToast('Другая сторона, попробуйте ещё');
+    }
+
+    function playTower() {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      if (Math.random() < 0.65) { setBalance(getBalance() + 160); showToast('Дверь открыта! +160 ★'); }
+      else showToast('Ловушка на этаже!');
+    }
+
+    function playWheel() {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      const mults = [0, 0.5, 1, 1.5, 2, 3, 5];
+      const m = mults[Math.floor(Math.random() * mults.length)];
+      const win = Math.round(100 * m);
+      setBalance(getBalance() + win);
+      showToast(`Колесо остановилось на ×${m} (+${win} ★)`);
+    }
+
+    function playBattle() {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      if (Math.random() < 0.5) { setBalance(getBalance() + 200); showToast('Победа в дуэли! +200 ★'); }
+      else showToast('Соперник забрал раунд');
+    }
+
+    function playChicken() {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      if (Math.random() < 0.55) { setBalance(getBalance() + 190); showToast('Курочка перешла дорогу! +190 ★'); }
+      else showToast('Курочку спугнули!');
+    }
+
+    function playContract() {
+      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
+      setBalance(getBalance() - 100);
+      const m = (0.5 + Math.random() * 2.5).toFixed(1);
+      const win = Math.round(100 * Number(m));
+      setBalance(getBalance() + win);
+      showToast(`Контракт выполнен: ×${m} (+${win} ★)`);
+    }
+
+    function setAccountMode(mode) {
+      state.mode = mode;
+      document.getElementById('btnModeDemo').classList.toggle('active', mode === 'demo');
+      document.getElementById('btnModeReal').classList.toggle('active', mode === 'real');
+      document.getElementById('accountLabel').textContent = mode === 'demo' ? 'Виртуальный демо-счёт' : 'Основной баланс Telegram Stars';
+      document.getElementById('accountHint').textContent = mode === 'demo' ? 'Без риска' : 'Реальные ★';
+      syncUI();
+    }
+
+    function resetDemoBalance() {
+      state.mode = 'demo';
+      state.demoBalance = 6897;
+      setAccountMode('demo');
+      showToast('Демо-счёт восстановлен: 6 897 ★');
+    }
+
+    function openDeposit() {
+      setBalance(getBalance() + 1000);
+      showToast('+1 000 ★ начислено');
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      if (code === 'HUMUP') {
+        setBalance(getBalance() + 500);
+        document.getElementById('promoInput').value = '';
+        showToast('Промокод HUMUP активирован: +500 ★');
+      } else {
+        showToast('Неверный промокод (попробуйте HUMUP)');
+      }
+    }
+
+    function claimFreeCase() { openCaseModal('starter'); }
+    function copyRef() {
+      navigator.clipboard?.writeText('https://t.me/HumUp_bot?start=ref9090520189');
+      showToast('Реферальная ссылка скопирована!');
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById('inventoryGrid');
+      document.getElementById('invCount').textContent = state.inventory.length;
+      if (!state.inventory.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:24px;">Инвентарь пуст</div>`;
+        return;
+      }
+      grid.innerHTML = state.inventory.map((item, idx) => `
+        <div class="inv-item">
+          ${item.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
+          ${giftIcon(item.key)}
+          <span class="name">${item.name}</span>
+          <span class="val">★ ${item.price}</span>
+          <button class="inv-sell" onclick="sellItem(${idx})">Продать</button>
+        </div>
+      `).join('');
+    }
+
+    function sellItem(idx) {
+      const item = state.inventory[idx];
+      state.inventory.splice(idx, 1);
+      if (upgStake.type === 'gift') {
+        if (upgStake.invIndex === idx) upgStake = { type: 'stars', amount: 100 };
+        else if (upgStake.invIndex > idx) upgStake.invIndex -= 1;
+      }
+      setBalance(getBalance() + item.price);
+      refreshUpgradeStakeUI();
+      showToast(`Продано: ${item.name} (+${item.price} ★)`);
+    }
+
+    const bgFx = document.getElementById('bgFx');
+    for (let i = 0; i < 22; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'spark';
+      sp.style.left = Math.random() * 100 + 'vw';
+      sp.style.animationDuration = (7 + Math.random() * 9) + 's';
+      sp.style.animationDelay = (-Math.random() * 10) + 's';
+      bgFx.appendChild(sp);
+    }
+
+    initNickname();
+    renderAdventCalendar();
+    renderCases();
+    renderShop();
+    const initTarget = NFT_TARGETS[0];
+    document.getElementById('upgTargetLabel').innerHTML = `${giftIcon(initTarget.key)}<span>${initTarget.name}</span>`;
+    refreshUpgradeStakeUI();
+    syncUI();
+  </script>
+</body>
+</html>
