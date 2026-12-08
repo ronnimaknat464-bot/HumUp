@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -43,7 +42,6 @@
         radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.08) 0%, transparent 50%);
     }
 
-    /* Ambient floating particles */
     .bg-fx {
       position: fixed;
       inset: 0;
@@ -79,7 +77,7 @@
       to { transform: translateY(-10vh); opacity: 0; }
     }
 
-    /* Onboarding Nickname Overlay */
+    /* Nickname Overlay */
     .nick-overlay {
       position: fixed;
       inset: 0;
@@ -132,11 +130,8 @@
       margin-bottom: 14px;
       user-select: text;
     }
-    .nick-input:focus {
-      border-color: var(--accent);
-    }
+    .nick-input:focus { border-color: var(--accent); }
 
-    /* Custom Telegram Gift SVG Wrapper */
     .tg-gift {
       display: inline-flex;
       align-items: center;
@@ -162,25 +157,13 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
     }
-
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .logo-text {
-      font-size: 21px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -0.5px;
-    }
+    .logo-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .logo-text { font-size: 21px; font-weight: 900; font-style: italic; letter-spacing: -0.5px; }
     .logo-text span {
       background: linear-gradient(90deg, #00e5ff, #3b82f6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
     .online-badge {
       display: flex;
       align-items: center;
@@ -199,13 +182,7 @@
       border-radius: 50%;
       box-shadow: 0 0 8px var(--nft-green);
     }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .header-right { display: flex; align-items: center; gap: 8px; }
     .balance-pill {
       display: flex;
       align-items: center;
@@ -217,10 +194,7 @@
       font-weight: 700;
       font-size: 14px;
     }
-    .star-icon {
-      color: var(--gold);
-      font-size: 14px;
-    }
+    .star-icon { color: var(--gold); font-size: 14px; }
     .add-btn {
       width: 24px;
       height: 24px;
@@ -235,7 +209,6 @@
       justify-content: center;
       cursor: pointer;
     }
-
     .avatar-btn {
       width: 34px;
       height: 34px;
@@ -263,7 +236,6 @@
       scrollbar-width: none;
     }
     .live-strip::-webkit-scrollbar { display: none; }
-
     .live-tag {
       flex-shrink: 0;
       display: flex;
@@ -289,12 +261,7 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.4); opacity: 0.5; }
     }
-    .live-tag span {
-      font-size: 10px;
-      font-weight: 800;
-      color: #bae6fd;
-    }
-
+    .live-tag span { font-size: 10px; font-weight: 800; color: #bae6fd; }
     .live-item {
       flex-shrink: 0;
       display: flex;
@@ -305,26 +272,11 @@
       border-radius: 14px;
       padding: 6px 12px;
     }
-    .live-thumb {
-      width: 34px;
-      height: 34px;
-    }
-    .live-info {
-      display: flex;
-      flex-direction: column;
-    }
-    .live-game {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-    .live-prize {
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .live-mult {
-      color: var(--accent);
-      margin-left: 4px;
-    }
+    .live-thumb { width: 34px; height: 34px; }
+    .live-info { display: flex; flex-direction: column; }
+    .live-game { font-size: 10px; color: var(--text-muted); }
+    .live-prize { font-size: 12px; font-weight: 700; }
+    .live-mult { color: var(--accent); margin-left: 4px; }
 
     /* Screens */
     .screen {
@@ -346,7 +298,6 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     .game-card {
       position: relative;
       height: 168px;
@@ -364,7 +315,6 @@
     }
     .game-card:hover { border-color: rgba(0, 229, 255, 0.45); }
     .game-card:active { transform: scale(0.97); }
-
     .card-upgrade  { background: linear-gradient(155deg, #172554, #090d16 78%); }
     .card-rocket   { background: linear-gradient(155deg, #0c4a6e, #090d16 78%); }
     .card-mines    { background: linear-gradient(155deg, #1e1b4b, #090d16 78%); }
@@ -392,26 +342,56 @@
       align-items: center;
       gap: 5px;
     }
+    .game-art { font-size: 48px; margin-bottom: auto; margin-top: 14px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
+    .game-title { font-size: 17px; font-weight: 800; margin-bottom: 2px; }
+    .game-sub { font-size: 11px; color: #cbd5e1; opacity: 0.85; }
 
-    .game-art {
-      font-size: 48px;
-      margin-bottom: auto;
-      margin-top: 14px;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+    /* Advent Calendar Card */
+    .advent-card {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(37, 99, 235, 0.14) 55%, var(--bg-card));
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
+    .advent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .advent-title { font-size: 15px; font-weight: 800; }
+    .advent-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .advent-day {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .advent-day.active-day {
+      border-color: var(--accent);
+      background: rgba(0, 229, 255, 0.12);
+    }
+    .advent-day.claimed {
+      border-color: var(--nft-green);
+      opacity: 0.8;
+    }
+    .advent-day.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .advent-day-num { font-size: 11px; font-weight: 800; color: var(--accent); }
+    .advent-day-reward { font-size: 12px; font-weight: 700; margin-top: 4px; color: var(--gold); }
+    .advent-day-status { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
-    .game-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-    .game-sub {
-      font-size: 11px;
-      color: #cbd5e1;
-      opacity: 0.85;
-    }
-
-    /* Shared inputs & chips */
     .promo-banners {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -468,7 +448,6 @@
       font-weight: 800;
       border-color: transparent;
     }
-
     .section-title {
       font-size: 18px;
       font-weight: 800;
@@ -504,10 +483,7 @@
       margin-bottom: 10px;
       position: relative;
     }
-    .case-main-art {
-      width: 68px;
-      height: 68px;
-    }
+    .case-main-art { width: 68px; height: 68px; }
     .case-mini-items {
       position: absolute;
       bottom: 6px;
@@ -520,11 +496,7 @@
       gap: 3px;
     }
     .case-mini-items .tg-gift { width: 18px; height: 18px; }
-    .case-name {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    .case-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
     .case-price-pill {
       align-self: flex-start;
       background: var(--bg-pill);
@@ -535,12 +507,9 @@
       font-weight: 700;
       margin-bottom: 4px;
     }
-    .case-max {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .case-max { font-size: 11px; color: var(--text-muted); }
 
-    /* Telegram Gifts & Market NFT Shop (3-column Telegram style) */
+    /* Shop Grid */
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -563,7 +532,6 @@
     .shop-card:hover { border-color: rgba(0, 229, 255, 0.45); }
     .shop-card:active { transform: scale(0.96); }
 
-    /* Green diagonal "маркет" ribbon for NFT items */
     .market-ribbon {
       position: absolute;
       top: 10px;
@@ -581,11 +549,7 @@
       z-index: 2;
     }
 
-    .shop-gift-art {
-      width: 60px;
-      height: 60px;
-      margin: 4px 0 8px;
-    }
+    .shop-gift-art { width: 58px; height: 58px; margin: 4px 0 8px; }
     .shop-name {
       font-size: 11px;
       font-weight: 700;
@@ -635,7 +599,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .wheel-wrap {
       position: relative;
       width: 220px;
@@ -666,18 +629,9 @@
       font-size: 16px;
       text-shadow: 0 0 10px var(--accent);
     }
-    .wheel-center {
-      position: absolute;
-      text-align: center;
-    }
-    .wheel-percent {
-      font-size: 34px;
-      font-weight: 800;
-    }
-    .wheel-label {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .wheel-center { position: absolute; text-align: center; }
+    .wheel-percent { font-size: 34px; font-weight: 800; }
+    .wheel-label { font-size: 12px; color: var(--text-muted); }
 
     .upgrade-selectors {
       display: grid;
@@ -692,6 +646,10 @@
       border-radius: 14px;
       padding: 10px;
       cursor: pointer;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .sel-card small {
       display: block;
@@ -703,10 +661,10 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
-    .sel-target-wrap .tg-gift { width: 22px; height: 22px; }
+    .sel-target-wrap .tg-gift { width: 24px; height: 24px; }
 
     .slider-row {
       display: flex;
@@ -715,10 +673,7 @@
       margin-bottom: 16px;
       font-size: 13px;
     }
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-    }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
 
     .primary-btn {
       width: 100%;
@@ -731,12 +686,78 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 229, 255, 0.28);
-      transition: opacity 0.15s;
     }
-    .primary-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Stake Picker Popover Modal */
+    .stake-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
+    .stake-stars-box {
+      background: var(--bg-main);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: right;
+      min-width: 142px;
+    }
+    .stake-stars-label { font-size: 10px; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
+    .stake-preset-row { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+    .stake-chip {
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .stake-chip.active {
+      background: var(--gold);
+      color: #111827;
+      border-color: var(--gold);
+    }
+    .stake-custom-input {
+      width: 100%;
+      margin-top: 6px;
+      background: #080c14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      color: #fff;
+      font-size: 12px;
+      text-align: right;
+      outline: none;
+      user-select: text;
+    }
+
+    .stake-inv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stake-inv-card {
+      position: relative;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .stake-inv-card.selected {
+      border-color: var(--accent);
+      background: rgba(0, 229, 255, 0.12);
+    }
+    .stake-inv-card .tg-gift { width: 42px; height: 42px; margin-bottom: 4px; }
+    .stake-inv-name { font-size: 11px; font-weight: 700; display: block; }
+    .stake-inv-val { font-size: 11px; color: var(--gold); font-weight: 700; }
 
     /* Profile & Demo Mode */
     .profile-card {
@@ -750,11 +771,7 @@
       gap: 12px;
       margin-bottom: 12px;
     }
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .profile-left { display: flex; align-items: center; gap: 12px; }
     .profile-avatar {
       width: 52px;
       height: 52px;
@@ -777,7 +794,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -797,11 +813,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--bg-pill);
-      color: #fff;
-    }
-
+    .mode-btn.active { background: var(--bg-pill); color: #fff; }
     .demo-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -809,16 +821,8 @@
       padding: 16px;
       margin-bottom: 12px;
     }
-    .demo-bal {
-      font-size: 32px;
-      font-weight: 800;
-      margin: 8px 0 14px;
-    }
-    .demo-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .demo-bal { font-size: 32px; font-weight: 800; margin: 8px 0 14px; }
+    .demo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-blue {
       background: linear-gradient(90deg, #0284c7, #2563eb);
       color: #fff;
@@ -839,12 +843,7 @@
       font-size: 13px;
       cursor: pointer;
     }
-
-    .promo-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .promo-row { display: flex; gap: 8px; margin-bottom: 16px; }
     .promo-row input {
       flex: 1;
       background: var(--bg-card);
@@ -855,7 +854,6 @@
       outline: none;
       user-select: text;
     }
-
     .inventory-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -889,7 +887,7 @@
       cursor: pointer;
     }
 
-    /* Interactive Mini-Games Modal */
+    /* Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -920,7 +918,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .roulette-window {
@@ -966,12 +964,7 @@
     .r-card .tg-gift { width: 42px; height: 42px; }
     .r-card span { font-size: 10px; color: var(--gold); font-weight: 700; }
 
-    .mines-board {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin: 14px 0;
-    }
+    .mines-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
     .mine-cell {
       aspect-ratio: 1;
       background: var(--bg-card);
@@ -999,15 +992,8 @@
       position: relative;
       overflow: hidden;
     }
-    .rocket-mult {
-      font-size: 40px;
-      font-weight: 900;
-      z-index: 2;
-    }
-    .rocket-ship {
-      font-size: 38px;
-      transition: transform 0.2s;
-    }
+    .rocket-mult { font-size: 40px; font-weight: 900; z-index: 2; }
+    .rocket-ship { font-size: 38px; transition: transform 0.2s; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -1039,13 +1025,9 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .nav-item.active {
-      background: rgba(0, 229, 255, 0.14);
-      color: var(--accent);
-    }
+    .nav-item.active { background: rgba(0, 229, 255, 0.14); color: var(--accent); }
     .nav-icon { font-size: 17px; }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 66px;
@@ -1064,15 +1046,12 @@
       transition: all 0.25s ease;
       white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <!-- Nickname Entry Overlay -->
+  <!-- Nickname Onboarding -->
   <div class="nick-overlay" id="nickOverlay">
     <div class="nick-box">
       <div class="nick-logo">Hum<span>Up</span></div>
@@ -1082,7 +1061,6 @@
     </div>
   </div>
 
-  <!-- Ambient FX -->
   <div class="bg-fx" id="bgFx">
     <div class="fx-orb fx-1"></div>
     <div class="fx-orb fx-2"></div>
@@ -1118,14 +1096,14 @@
     </div>
   </div>
 
-  <!-- SCREEN 1: HOME (12 GAMES) -->
+  <!-- SCREEN 1: HOME -->
   <main class="screen active" id="screen-home">
     <div class="games-grid">
       <div class="game-card card-upgrade" onclick="switchTab('upgrade')">
         <div class="players-badge"><span class="online-dot"></span> 19 играют</div>
         <div class="game-art">⚡</div>
         <div class="game-title">Апгрейд</div>
-        <div class="game-sub">До ×20 · NFT Подарки</div>
+        <div class="game-sub">Звёзды или подарки</div>
       </div>
 
       <div class="game-card card-rocket" onclick="openGameModal('rocket')">
@@ -1143,7 +1121,7 @@
       <div class="game-card card-cases" onclick="switchTab('cases')">
         <div class="game-art">🧰</div>
         <div class="game-title">Кейсы</div>
-        <div class="game-sub">Подарки Telegram</div>
+        <div class="game-sub">Кейсы и Адвент</div>
       </div>
 
       <div class="game-card card-roulette" onclick="openGameModal('roulette')">
@@ -1196,8 +1174,20 @@
     </div>
   </main>
 
-  <!-- SCREEN 2: CASES -->
+  <!-- SCREEN 2: CASES & ADVENT CALENDAR -->
   <section class="screen" id="screen-cases">
+    <!-- Advent Calendar: Day 1 active = 100 stars -->
+    <div class="advent-card">
+      <div class="advent-top">
+        <div>
+          <div class="advent-title">🎄 Адвент-календарь HumUp</div>
+          <div class="advent-sub">Открыт 1-й день · Заберите награду 100 ★</div>
+        </div>
+        <span style="font-size:11px;font-weight:700;color:var(--accent);">День 1 / 8</span>
+      </div>
+      <div class="advent-grid" id="adventGrid"></div>
+    </div>
+
     <div class="promo-banners">
       <div class="promo-card" onclick="claimFreeCase()">
         <div style="font-size:22px;">🎁</div>
@@ -1229,7 +1219,7 @@
 
   <!-- SCREEN 3: HUMUP TELEGRAM GIFTS & NFT MARKET SHOP -->
   <section class="screen" id="screen-shop">
-    <input type="text" class="search-input" id="shopSearch" placeholder="🔍 Поиск подарка Telegram (Мишка, Змейка, Персик...)" oninput="renderShop()" />
+    <input type="text" class="search-input" id="shopSearch" placeholder="🔍 Поиск подарка Telegram (Сакура, Змейка, Пёс...)" oninput="renderShop()" />
 
     <div class="filter-chips">
       <button class="chip active" onclick="filterShop('all', this)">Все</button>
@@ -1247,7 +1237,7 @@
       <div class="upgrade-top">
         <button class="circle-btn" onclick="switchTab('home')">←</button>
         <span style="font-weight:700;font-size:15px;">Апгрейд подарков</span>
-        <button class="circle-btn" onclick="showToast('Выберите ставку и целевой подарок Telegram')">ⓘ</button>
+        <button class="circle-btn" onclick="showToast('Нажмите на ставку слева, чтобы выбрать звёзды или подарок из инвентаря')">ⓘ</button>
       </div>
 
       <div class="wheel-wrap">
@@ -1271,9 +1261,9 @@
       </div>
 
       <div class="upgrade-selectors">
-        <div class="sel-card" onclick="cycleUpgradeBet()">
-          <small>☆ С баланса</small>
-          <strong><span id="upgBetVal">100</span> ★</strong>
+        <div class="sel-card" onclick="openStakePicker()">
+          <small id="upgStakeCaption">Ставка · Изменить</small>
+          <div class="sel-target-wrap" id="upgStakeDisplay"></div>
         </div>
         <div style="color:var(--text-muted);">→</div>
         <div class="sel-card" onclick="cycleTargetNft()">
@@ -1333,7 +1323,7 @@
     <div class="inventory-grid" id="inventoryGrid"></div>
   </section>
 
-  <!-- MODAL FOR MINI-GAMES & CASE OPENING -->
+  <!-- MODAL FOR MINI-GAMES, STAKE PICKER & CASE OPENING -->
   <div class="modal" id="gameModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-sheet" id="modalContent"></div>
   </div>
@@ -1359,975 +1349,54 @@
   </nav>
 
   <script>
-    // Telegram WebApp Init
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    // Custom Telegram Gifts Vector Illustrations matching user's screenshots
+    // Telegram Gift Illustrations (Original + New from IMG_1083..IMG_1087)
     const TG_GIFT_SVGS = {
-      heart: `<svg viewBox="0 0 80 80">
-        <defs><radialGradient id="gHeart" cx="38%" cy="32%" r="62%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></radialGradient></defs>
-        <path d="M40 66 C18 50 12 36 12 27 C12 18 19 12 27 12 C33 12 37 15 40 20 C43 15 47 12 53 12 C61 12 68 18 68 27 C68 36 62 50 40 66 Z" fill="url(#gHeart)"/>
-        <path d="M12 31 Q40 43 68 31 L65 39 Q40 50 15 39 Z" fill="#facc15"/>
-      </svg>`,
-      bear: `<svg viewBox="0 0 80 80">
-        <defs><radialGradient id="gBear" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs>
-        <circle cx="24" cy="22" r="8" fill="url(#gBear)"/><circle cx="56" cy="22" r="8" fill="url(#gBear)"/>
-        <ellipse cx="40" cy="52" rx="18" ry="16" fill="url(#gBear)"/>
-        <circle cx="40" cy="30" r="16" fill="url(#gBear)"/>
-        <ellipse cx="40" cy="34" rx="7" ry="5" fill="#fde68a"/>
-        <circle cx="34" cy="27" r="2" fill="#1c1917"/><circle cx="46" cy="27" r="2" fill="#1c1917"/>
-        <circle cx="23" cy="60" r="7" fill="#92400e"/><circle cx="57" cy="60" r="7" fill="#92400e"/>
-      </svg>`,
-      giftbox: `<svg viewBox="0 0 80 80">
-        <rect x="18" y="32" width="44" height="34" rx="5" fill="#f59e0b"/>
-        <rect x="15" y="24" width="50" height="10" rx="3" fill="#fbbf24"/>
-        <rect x="36" y="24" width="8" height="42" fill="#ef4444"/>
-        <path d="M40 24 C28 10 20 18 32 24 Z" fill="#ef4444"/>
-        <path d="M40 24 C52 10 60 18 48 24 Z" fill="#dc2626"/>
-      </svg>`,
-      rose: `<svg viewBox="0 0 80 80">
-        <path d="M40 44 L40 68" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="48" cy="56" rx="8" ry="4" transform="rotate(-25 48 56)" fill="#22c55e"/>
-        <path d="M24 24 C24 14 56 14 56 24 C58 38 48 46 40 46 C32 46 22 38 24 24 Z" fill="#dc2626"/>
-        <path d="M29 22 Q40 31 51 22" stroke="#fca5a5" stroke-width="2" fill="none"/>
-      </svg>`,
-      cake: `<svg viewBox="0 0 80 80">
-        <ellipse cx="40" cy="54" rx="24" ry="12" fill="#cbd5e1"/>
-        <rect x="16" y="38" width="48" height="16" fill="#f8fafc"/>
-        <ellipse cx="40" cy="38" rx="24" ry="10" fill="#ffffff"/>
-        <rect x="38" y="21" width="4" height="14" rx="2" fill="#f1f5f9"/>
-        <path d="M40 13 C43 17 43 20 40 21 C37 20 37 17 40 13 Z" fill="#f59e0b"/>
-        <circle cx="28" cy="37" r="3" fill="#e11d48"/><circle cx="52" cy="37" r="3" fill="#e11d48"/>
-      </svg>`,
-      bouquet: `<svg viewBox="0 0 80 80">
-        <path d="M32 42 L42 66 M48 42 L38 66 M40 38 L40 68" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="31" cy="27" r="9" fill="#ec4899"/>
-        <circle cx="49" cy="27" r="9" fill="#eab308"/>
-        <circle cx="40" cy="37" r="9" fill="#f43f5e"/>
-      </svg>`,
-      rocket: `<svg viewBox="0 0 80 80">
-        <path d="M40 12 C53 24 53 45 40 55 C27 45 27 24 40 12 Z" fill="#e2e8f0"/>
-        <path d="M40 12 C46 18 49 24 50 30 L30 30 C31 24 34 18 40 12 Z" fill="#ef4444"/>
-        <circle cx="40" cy="36" r="7" fill="#0284c7" stroke="#94a3b8" stroke-width="2"/>
-        <path d="M33 55 L40 69 L47 55 Z" fill="#f97316"/>
-      </svg>`,
-      trophy: `<svg viewBox="0 0 80 80">
-        <path d="M24 18 H56 V35 C56 45 48 51 40 51 C32 51 24 45 24 35 Z" fill="#facc15"/>
-        <rect x="36" y="51" width="8" height="10" fill="#eab308"/>
-        <rect x="26" y="61" width="28" height="6" rx="2" fill="#ca8a04"/>
-      </svg>`,
-      ring: `<svg viewBox="0 0 80 80">
-        <circle cx="40" cy="48" r="16" fill="none" stroke="#cbd5e1" stroke-width="5"/>
-        <polygon points="40,14 51,23 40,32 29,23" fill="#38bdf8"/>
-        <polygon points="40,14 45,23 40,32 35,23" fill="#e0f2fe"/>
-      </svg>`,
-      gem: `<svg viewBox="0 0 80 80">
-        <polygon points="24,20 56,20 67,35 40,65 13,35" fill="#0ea5e9"/>
-        <polygon points="24,20 56,20 48,35 32,35" fill="#7dd3fc"/>
-      </svg>`,
-      champagne: `<svg viewBox="0 0 80 80">
-        <g transform="rotate(-32 40 42)">
-          <rect x="33" y="30" width="14" height="32" rx="4" fill="#3f6212"/>
-          <rect x="36" y="16" width="8" height="16" fill="#4d7c0f"/>
-          <rect x="35" y="13" width="10" height="5" rx="2" fill="#facc15"/>
-          <rect x="34" y="40" width="12" height="10" fill="#fef3c7"/>
-        </g>
-      </svg>`,
-      liberty: `<svg viewBox="0 0 80 80">
-        <path d="M24 66 C26 52 54 52 56 66 Z" fill="#10b981"/>
-        <circle cx="40" cy="39" r="14" fill="#34d399"/>
-        <polygon points="40,15 43,25 37,25" fill="#34d399"/>
-        <polygon points="26,21 33,27 29,30" fill="#34d399"/>
-        <polygon points="54,21 47,27 51,30" fill="#34d399"/>
-        <circle cx="35" cy="38" r="2.5" fill="#064e3b"/><circle cx="45" cy="38" r="2.5" fill="#064e3b"/>
-        <circle cx="62" cy="24" r="5" fill="#facc15"/>
-      </svg>`,
-      snake: `<svg viewBox="0 0 80 80">
-        <rect x="14" y="48" width="52" height="16" rx="8" fill="#cbd5e1"/>
-        <text x="40" y="60" font-size="13" font-weight="900" fill="#1e293b" text-anchor="middle">2025</text>
-        <path d="M32 48 C28 36 48 34 44 22 C42 16 34 16 34 22" stroke="#38bdf8" stroke-width="8" fill="none" stroke-linecap="round"/>
-        <polygon points="30,14 40,14 35,7" fill="#ef4444"/>
-      </svg>`,
-      gingerbread: `<svg viewBox="0 0 80 80">
-        <circle cx="40" cy="24" r="12" fill="#d97706"/>
-        <path d="M22 38 H58 M40 34 V56 L30 68 M40 56 L50 68" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
-        <circle cx="36" cy="22" r="2" fill="#fff"/><circle cx="44" cy="22" r="2" fill="#fff"/>
-        <circle cx="40" cy="40" r="2.5" fill="#ef4444"/><circle cx="40" cy="48" r="2.5" fill="#38bdf8"/>
-      </svg>`,
-      keycap: `<svg viewBox="0 0 80 80">
-        <polygon points="20,26 60,26 68,58 12,58" fill="#cbd5e1"/>
-        <polygon points="24,22 56,22 60,46 20,46" fill="#f8fafc"/>
-        <path d="M40 40 C32 34 30 29 34 26 C37 24 40 27 40 29 C40 27 43 24 46 26 C50 29 48 34 40 40 Z" fill="#ef4444"/>
-      </svg>`,
-      moon: `<svg viewBox="0 0 80 80">
-        <path d="M46 16 C28 18 20 36 28 52 C34 63 48 66 58 60 C44 60 36 48 38 34 C39 26 43 20 46 16 Z" fill="#facc15"/>
-        <polygon points="54,44 56,49 61,49 57,52 58,57 54,54 50,57 51,52 47,49 52,49" fill="#fde047"/>
-      </svg>`,
-      monkey: `<svg viewBox="0 0 80 80">
-        <circle cx="24" cy="32" r="7" fill="#92400e"/><circle cx="56" cy="32" r="7" fill="#92400e"/>
-        <circle cx="40" cy="34" r="16" fill="#78350f"/>
-        <ellipse cx="40" cy="37" rx="11" ry="9" fill="#fde68a"/>
-        <rect x="28" y="49" width="24" height="16" rx="6" fill="#ef4444"/>
-        <circle cx="21" cy="46" r="6" fill="#facc15"/><circle cx="59" cy="46" r="6" fill="#facc15"/>
-      </svg>`,
-      ufcbox: `<svg viewBox="0 0 80 80">
-        <rect x="20" y="16" width="40" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="40" y="38" font-size="12" font-weight="900" fill="#facc15" text-anchor="middle">UFC</text>
-        <text x="40" y="55" font-size="14" font-weight="900" fill="#38bdf8" text-anchor="middle">?</text>
-      </svg>`,
-      peach: `<svg viewBox="0 0 80 80">
-        <ellipse cx="40" cy="58" rx="24" ry="7" fill="#e2e8f0"/>
-        <path d="M24 54 C20 38 30 24 36 32 L40 24 L44 32 C50 24 60 38 56 54 Z" fill="#fef3c7"/>
-        <circle cx="36" cy="42" r="2" fill="#451a03"/><circle cx="44" cy="42" r="2" fill="#451a03"/>
-      </svg>`,
-      potgold: `<svg viewBox="0 0 80 80">
-        <ellipse cx="40" cy="32" rx="18" ry="7" fill="#facc15"/>
-        <path d="M22 32 C18 52 26 64 40 64 C54 64 62 52 58 32 Z" fill="#15803d"/>
-        <rect x="33" y="14" width="14" height="10" rx="2" fill="#22c55e"/>
-      </svg>`,
-      sakura: `<svg viewBox="0 0 80 80">
-        <circle cx="40" cy="24" r="11" fill="#f472b6"/>
-        <circle cx="55" cy="36" r="11" fill="#ec4899"/>
-        <circle cx="49" cy="54" r="11" fill="#f472b6"/>
-        <circle cx="31" cy="54" r="11" fill="#ec4899"/>
-        <circle cx="25" cy="36" r="11" fill="#f472b6"/>
-        <circle cx="40" cy="40" r="6" fill="#fde047"/>
-      </svg>`,
-      cauldron: `<svg viewBox="0 0 80 80">
-        <path d="M22 34 C18 54 26 64 40 64 C54 64 62 54 58 34 Z" fill="#4c1d95"/>
-        <ellipse cx="40" cy="34" rx="18" ry="6" fill="#84cc16"/>
-        <circle cx="43" cy="34" r="5" fill="#fff"/><circle cx="43" cy="34" r="2" fill="#000"/>
-      </svg>`,
-      crystalball: `<svg viewBox="0 0 80 80">
-        <circle cx="40" cy="37" r="21" fill="#9333ea"/>
-        <circle cx="40" cy="37" r="10" fill="#f8fafc"/>
-        <circle cx="37" cy="36" r="2" fill="#1e1b4b"/><circle cx="43" cy="36" r="2" fill="#1e1b4b"/>
-        <rect x="26" y="57" width="28" height="7" rx="3" fill="#475569"/>
-      </svg>`,
-      mittens: `<svg viewBox="0 0 80 80">
-        <rect x="18" y="24" width="18" height="28" rx="9" transform="rotate(-15 27 38)" fill="#ef4444"/>
-        <rect x="44" y="24" width="18" height="28" rx="9" transform="rotate(15 53 38)" fill="#dc2626"/>
-        <path d="M26 50 Q40 64 54 50" stroke="#f87171" stroke-width="2.5" fill="none"/>
-      </svg>`
-    };
-
-    function giftIcon(key, cls = '') {
-      const svg = TG_GIFT_SVGS[key] || TG_GIFT_SVGS.gem;
-      return `<span class="tg-gift ${cls}">${svg}</span>`;
-    }
-
-    // Complete Telegram Gifts & Market NFT Catalog from user's screenshots
-    const TELEGRAM_GIFTS = [
-      // Standard Telegram Gifts (IMG_1080)
-      { id: 'tg1',  key: 'heart',       name: 'Сердце с лентой',   price: 15,  isNft: false },
-      { id: 'tg2',  key: 'bear',        name: 'Плюшевый мишка',   price: 15,  isNft: false },
-      { id: 'tg3',  key: 'giftbox',     name: 'Подарочный бокс',  price: 25,  isNft: false },
-      { id: 'tg4',  key: 'rose',        name: 'Алая роза',        price: 25,  isNft: false },
-      { id: 'tg5',  key: 'cake',        name: 'Праздничный торт', price: 50,  isNft: false },
-      { id: 'tg6',  key: 'bouquet',     name: 'Букет цветов',     price: 50,  isNft: false },
-      { id: 'tg7',  key: 'rocket',      name: 'Ракета Telegram',  price: 50,  isNft: false },
-      { id: 'tg8',  key: 'trophy',      name: 'Золотой кубок',    price: 100, isNft: false },
-      { id: 'tg9',  key: 'ring',        name: 'Кольцо с алмазом', price: 100, isNft: false },
-      { id: 'tg10', key: 'gem',         name: 'Кристалл TON',     price: 100, isNft: false },
-      { id: 'tg11', key: 'champagne',   name: 'Шампанское',       price: 50,  isNft: false },
-      // Market NFT Gifts (green "маркет" badge from IMG_1080 & IMG_1081)
-      { id: 'nft1', key: 'liberty',     name: 'Статуя Свободы',   price: 393, isNft: true },
-      { id: 'nft2', key: 'snake',       name: 'Змейка 2025',      price: 367, isNft: true },
-      { id: 'nft3', key: 'gingerbread', name: 'Пряничный человечек', price: 367, isNft: true },
-      { id: 'nft4', key: 'keycap',      name: 'Кнопка Сердце',    price: 465, isNft: true },
-      { id: 'nft5', key: 'moon',        name: 'Лунный кулон',     price: 471, isNft: true },
-      { id: 'nft6', key: 'monkey',      name: 'Обезьянка с тарелками', price: 576, isNft: true },
-      { id: 'nft7', key: 'ufcbox',      name: 'UFC Mystery Box',  price: 500, isNft: true },
-      { id: 'nft8', key: 'peach',       name: 'Сладкий моти',     price: 656, isNft: true },
-      { id: 'nft9', key: 'potgold',     name: 'Горшочек золота',  price: 367, isNft: true },
-      { id: 'nft10',key: 'sakura',      name: 'Цветок Сакуры',    price: 754, isNft: true },
-      { id: 'nft11',key: 'cauldron',    name: 'Котёл зелья',      price: 367, isNft: true },
-      { id: 'nft12',key: 'crystalball', name: 'Магический шар',   price: 943, isNft: true },
-      { id: 'nft13',key: 'mittens',     name: 'Зимние варежки',   price: 629, isNft: true }
-    ];
-
-    const CASES_DATA = [
-      { id: 'market-nft', name: 'Маркет NFT', price: 450, max: 943, mainKey: 'crystalball', cat: 'lux', items: [
-        { key: 'crystalball', name: 'Магический шар', price: 943, isNft: true },
-        { key: 'sakura',      name: 'Цветок Сакуры',  price: 754, isNft: true },
-        { key: 'peach',       name: 'Сладкий моти',   price: 656, isNft: true },
-        { key: 'mittens',     name: 'Зимние варежки', price: 629, isNft: true },
-        { key: 'snake',       name: 'Змейка 2025',    price: 367, isNft: true }
-      ]},
-      { id: 'mystic', name: 'Мистика Telegram', price: 320, max: 576, mainKey: 'liberty', cat: 'lux', items: [
-        { key: 'monkey',      name: 'Обезьянка',      price: 576, isNft: true },
-        { key: 'moon',        name: 'Лунный кулон',   price: 471, isNft: true },
-        { key: 'keycap',      name: 'Кнопка Сердце',  price: 465, isNft: true },
-        { key: 'liberty',     name: 'Статуя Свободы', price: 393, isNft: true }
-      ]},
-      { id: 'classic', name: 'Классика Stars', price: 60, max: 100, mainKey: 'ring', cat: 'all', items: [
-        { key: 'ring',        name: 'Кольцо с алмазом', price: 100, isNft: false },
-        { key: 'trophy',      name: 'Золотой кубок',    price: 100, isNft: false },
-        { key: 'gem',         name: 'Кристалл TON',     price: 100, isNft: false },
-        { key: 'rocket',      name: 'Ракета Telegram',  price: 50,  isNft: false }
-      ]},
-      { id: 'starter', name: 'Бесплатный старт', price: 0, max: 50, mainKey: 'giftbox', cat: 'free', items: [
-        { key: 'cake',        name: 'Праздничный торт', price: 50,  isNft: false },
-        { key: 'rose',        name: 'Алая роза',        price: 25,  isNft: false },
-        { key: 'bear',        name: 'Плюшевый мишка',   price: 15,  isNft: false },
-        { key: 'heart',       name: 'Сердце с лентой',   price: 15,  isNft: false }
-      ]}
-    ];
-
-    const NFT_TARGETS = [
-      { key: 'liberty',     name: 'Статуя Свободы', price: 393, isNft: true },
-      { key: 'moon',        name: 'Лунный кулон',   price: 471, isNft: true },
-      { key: 'sakura',      name: 'Цветок Сакуры',  price: 754, isNft: true },
-      { key: 'crystalball', name: 'Магический шар', price: 943, isNft: true }
-    ];
-
-    // App State
-    let state = {
-      nickname: '',
-      mode: 'demo',
-      realBalance: 0,
-      demoBalance: 6897,
-      inventory: [
-        { id: 1, key: 'snake',   name: 'Змейка 2025',    price: 367, isNft: true },
-        { id: 2, key: 'liberty', name: 'Статуя Свободы', price: 393, isNft: true },
-        { id: 3, key: 'ring',    name: 'Кольцо с алмазом', price: 100, isNft: false }
-      ],
-      caseFilter: 'all',
-      shopFilter: 'all'
-    };
-
-    let upgBet = 100;
-    let upgTargetIdx = 0;
-    let upgChance = 45;
-
-    // Nickname Onboarding & Profile Update
-    function initNickname() {
-      const saved = localStorage.getItem('humup_nick');
-      if (saved) {
-        applyNickname(saved);
-        document.getElementById('nickOverlay').classList.add('hidden');
-      } else if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        const u = tg.initDataUnsafe.user;
-        document.getElementById('nickEntryInput').value = u.username ? '@' + u.username : u.first_name;
-      }
-    }
-
-    function saveNickname() {
-      const raw = document.getElementById('nickEntryInput').value.trim();
-      const nick = raw ? raw : '@HumUp_Player';
-      localStorage.setItem('humup_nick', nick);
-      applyNickname(nick);
-      document.getElementById('nickOverlay').classList.add('hidden');
-      showToast('Добро пожаловать в HumUp, ' + nick + '!');
-    }
-
-    function openNickEditor() {
-      document.getElementById('nickEntryInput').value = state.nickname;
-      document.getElementById('nickOverlay').classList.remove('hidden');
-    }
-
-    function applyNickname(nick) {
-      state.nickname = nick;
-      document.getElementById('displayNick').textContent = nick;
-      const clean = nick.replace(/^@+/, '') || 'H';
-      const first = clean[0].toUpperCase();
-      document.getElementById('headerAvatar').textContent = first;
-      document.getElementById('profAvatar').textContent = first;
-    }
-
-    // Balance & UI Sync
-    function getBalance() {
-      return state.mode === 'demo' ? state.demoBalance : state.realBalance;
-    }
-
-    function setBalance(val) {
-      val = Math.max(0, Math.round(val));
-      if (state.mode === 'demo') state.demoBalance = val;
-      else state.realBalance = val;
-      syncUI();
-    }
-
-    function syncUI() {
-      const bal = getBalance().toLocaleString('ru-RU');
-      document.getElementById('headerBalance').textContent = bal;
-      document.getElementById('profileBalance').textContent = bal;
-      renderInventory();
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-' + tab).classList.add('active');
-
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      if (tab === 'home' || tab === 'upgrade') document.getElementById('nav-home').classList.add('active');
-      if (tab === 'cases') document.getElementById('nav-cases').classList.add('active');
-      if (tab === 'shop') document.getElementById('nav-shop').classList.add('active');
-      if (tab === 'profile') document.getElementById('nav-profile').classList.add('active');
-    }
-
-    // Live Feed Generator
-    const LIVE_SAMPLES = [
-      { game: 'Апгрейд', name: 'Магический шар', mult: '943★', key: 'crystalball' },
-      { game: 'Магазин', name: 'Змейка 2025',    mult: 'NFT',  key: 'snake' },
-      { game: 'Кейсы',   name: 'Цветок Сакуры',  mult: '754★', key: 'sakura' },
-      { game: 'Ракетка', name: 'Кольцо TON',     mult: '×3.4', key: 'ring' },
-      { game: 'Магазин', name: 'Статуя Свободы', mult: 'NFT',  key: 'liberty' }
-    ];
-
-    function pushLiveItem(item) {
-      const strip = document.getElementById('liveStrip');
-      const div = document.createElement('div');
-      div.className = 'live-item';
-      div.innerHTML = `
-        ${giftIcon(item.key, 'live-thumb')}
-        <div class="live-info">
-          <span class="live-game">${item.game}</span>
-          <span class="live-prize">${item.name}<span class="live-mult">${item.mult}</span></span>
-        </div>
-      `;
-      strip.insertBefore(div, strip.children[1]);
-      if (strip.children.length > 9) strip.lastChild.remove();
-    }
-
-    LIVE_SAMPLES.forEach(pushLiveItem);
-    setInterval(() => {
-      const rnd = LIVE_SAMPLES[Math.floor(Math.random() * LIVE_SAMPLES.length)];
-      pushLiveItem(rnd);
-      document.getElementById('onlineCount').textContent = 58 + Math.floor(Math.random() * 16);
-    }, 3500);
-
-    // Cases Render & Spin
-    function filterCases(cat, btn) {
-      state.caseFilter = cat;
-      document.querySelectorAll('#screen-cases .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderCases();
-    }
-
-    function renderCases() {
-      const q = document.getElementById('caseSearch').value.toLowerCase();
-      const grid = document.getElementById('casesGrid');
-      const filtered = CASES_DATA.filter(c => {
-        const matchCat = state.caseFilter === 'all' || c.cat === state.caseFilter;
-        const matchText = c.name.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      grid.innerHTML = filtered.map(c => `
-        <div class="case-card" onclick="openCaseModal('${c.id}')">
-          <div class="case-visual">
-            ${giftIcon(c.mainKey, 'case-main-art')}
-            <div class="case-mini-items">${c.items.slice(0,3).map(i => giftIcon(i.key)).join('')}</div>
-          </div>
-          <div class="case-name">${c.name}</div>
-          <div class="case-price-pill">${c.price === 0 ? 'Бесплатно' : c.price.toLocaleString('ru-RU') + ' ★'}</div>
-          <div class="case-max">до ${c.max.toLocaleString('ru-RU')} ★</div>
-        </div>
-      `).join('');
-    }
-
-    // Telegram Gifts & Market NFT Shop
-    function filterShop(cat, btn) {
-      state.shopFilter = cat;
-      document.querySelectorAll('#screen-shop .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderShop();
-    }
-
-    function renderShop() {
-      const q = document.getElementById('shopSearch').value.toLowerCase();
-      const grid = document.getElementById('shopGrid');
-      const list = TELEGRAM_GIFTS.filter(g => {
-        const matchCat = state.shopFilter === 'all' || (state.shopFilter === 'nft' && g.isNft) || (state.shopFilter === 'gift' && !g.isNft);
-        const matchText = g.name.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      grid.innerHTML = list.map(g => `
-        <div class="shop-card" onclick="buyShopGift('${g.id}')">
-          ${g.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
-          ${giftIcon(g.key, 'shop-gift-art')}
-          <div class="shop-name">${g.name}</div>
-          <div class="shop-price-pill">★ ${g.price}${g.isNft ? '+' : ''}</div>
-        </div>
-      `).join('');
-    }
-
-    function buyShopGift(id) {
-      const gift = TELEGRAM_GIFTS.find(g => g.id === id);
-      if (!gift) return;
-      if (getBalance() < gift.price) {
-        showToast('Недостаточно звёзд ★');
-        return;
-      }
-      setBalance(getBalance() - gift.price);
-      state.inventory.unshift({
-        id: Date.now(),
-        key: gift.key,
-        name: gift.name,
-        price: gift.price,
-        isNft: gift.isNft
-      });
-      syncUI();
-      pushLiveItem({
-        game: gift.isNft ? 'Маркет NFT' : 'Подарки',
-        name: gift.name,
-        mult: gift.price + '★',
-        key: gift.key
-      });
-      showToast(`Куплен ${gift.isNft ? 'NFT ' : ''}подарок «${gift.name}»!`);
-    }
-
-    function openCaseModal(caseId) {
-      const c = CASES_DATA.find(x => x.id === caseId);
-      const modal = document.getElementById('gameModal');
-      const content = document.getElementById('modalContent');
-
-      const stripItems = [];
-      for (let i = 0; i < 35; i++) {
-        stripItems.push(c.items[Math.floor(Math.random() * c.items.length)]);
-      }
-      const winItem = stripItems[28];
-
-      content.innerHTML = `
-        <div class="modal-header">
-          <h3>Кейс «${c.name}»</h3>
-          <button class="circle-btn" onclick="closeModal()">✕</button>
-        </div>
-        <div class="roulette-window">
-          <div class="roulette-marker"></div>
-          <div class="roulette-track" id="caseTrack">
-            ${stripItems.map(it => `<div class="r-card">${giftIcon(it.key)}<span>${it.price}★</span></div>`).join('')}
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-          Внутри: ${c.items.map(i => i.name).join(' · ')}
-        </p>
-        <button class="primary-btn" id="spinCaseBtn" onclick="runCaseSpin('${c.id}')">
-          Открыть за ${c.price === 0 ? '0 ★' : c.price.toLocaleString('ru-RU') + ' ★'}
-        </button>
-      `;
-      modal.classList.add('open');
-      window._pendingWin = winItem;
-    }
-
-    function runCaseSpin(caseId) {
-      const c = CASES_DATA.find(x => x.id === caseId);
-      if (getBalance() < c.price) {
-        showToast('Недостаточно звёзд ★');
-        return;
-      }
-      setBalance(getBalance() - c.price);
-      const btn = document.getElementById('spinCaseBtn');
-      btn.disabled = true;
-      btn.textContent = 'Открываем...';
-
-      const track = document.getElementById('caseTrack');
-      const offset = (28 * 94) + 42;
-      track.style.transform = `translateX(-${offset}px)`;
-
-      setTimeout(() => {
-        const won = window._pendingWin;
-        state.inventory.unshift({ id: Date.now(), ...won });
-        syncUI();
-        pushLiveItem({ game: 'Кейсы', name: won.name, mult: won.price + '★', key: won.key });
-        showToast(`Выпал подарок: ${won.name} (${won.price} ★)!`);
-        btn.disabled = false;
-        btn.textContent = 'Открыть ещё раз';
-        track.style.transition = 'none';
-        track.style.transform = 'translateX(0)';
-        setTimeout(() => track.style.transition = 'transform 3.2s cubic-bezier(0.12, 0.85, 0.2, 1)', 50);
-      }, 3300);
-    }
-
-    // Upgrade Logic
-    function updateUpgradeChance(val) {
-      upgChance = Number(val);
-      document.getElementById('chanceDisplay').textContent = upgChance + '%';
-      document.getElementById('sliderPct').textContent = upgChance + '%';
-      const circumference = 263.89;
-      const offset = circumference - (upgChance / 100) * circumference;
-      document.getElementById('chanceArc').style.strokeDashoffset = offset;
-
-      const target = NFT_TARGETS[upgTargetIdx];
-      upgBet = Math.max(10, Math.round((target.price * upgChance) / 100));
-      document.getElementById('upgBetVal').textContent = upgBet;
-      document.getElementById('upgradeBtn').textContent = `Улучшить за ${upgBet} ★ →`;
-    }
-
-    function cycleUpgradeBet() {
-      const steps = [50, 100, 250, 500];
-      const next = steps[(steps.indexOf(upgBet) + 1) % steps.length] || 100;
-      upgBet = next;
-      const target = NFT_TARGETS[upgTargetIdx];
-      const pct = Math.min(80, Math.max(5, Math.round((upgBet / target.price) * 100)));
-      document.getElementById('chanceSlider').value = pct;
-      updateUpgradeChance(pct);
-    }
-
-    function cycleTargetNft() {
-      upgTargetIdx = (upgTargetIdx + 1) % NFT_TARGETS.length;
-      const t = NFT_TARGETS[upgTargetIdx];
-      document.getElementById('upgTargetLabel').innerHTML = `${giftIcon(t.key)}<span>${t.name}</span>`;
-      updateUpgradeChance(upgChance);
-    }
-
-    function spinUpgrade() {
-      if (getBalance() < upgBet) {
-        showToast('Недостаточно звёзд ★');
-        return;
-      }
-      setBalance(getBalance() - upgBet);
-      const btn = document.getElementById('upgradeBtn');
-      btn.disabled = true;
-
-      const roll = Math.random() * 100;
-      const isWin = roll <= upgChance;
-      const targetAngle = isWin
-        ? (roll / 100) * 360
-        : ((upgChance + 5 + Math.random() * (90 - upgChance)) / 100) * 360;
-
-      const pointer = document.getElementById('upgradePointer');
-      const totalRot = 1440 + targetAngle;
-      pointer.style.transform = `rotate(${totalRot}deg)`;
-
-      setTimeout(() => {
-        const target = NFT_TARGETS[upgTargetIdx];
-        if (isWin) {
-          state.inventory.unshift({ id: Date.now(), ...target });
-          syncUI();
-          pushLiveItem({ game: 'Апгрейд', name: target.name, mult: '×' + (target.price / upgBet).toFixed(1), key: target.key });
-          showToast(`Успех! Получен NFT «${target.name}»`);
-        } else {
-          showToast('Не повезло в этот раз');
-        }
-        btn.disabled = false;
-        setTimeout(() => {
-          pointer.style.transition = 'none';
-          pointer.style.transform = `rotate(${targetAngle}deg)`;
-          setTimeout(() => pointer.style.transition = 'transform 2.6s cubic-bezier(0.15, 0.85, 0.25, 1)', 40);
-        }, 400);
-      }, 2700);
-    }
-
-    // Mini Games Modal
-    function openGameModal(type) {
-      const modal = document.getElementById('gameModal');
-      const content = document.getElementById('modalContent');
-
-      if (type === 'rocket') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🚀 Ракетка</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <div class="rocket-stage">
-            <div class="rocket-ship" id="rocketShip">🚀</div>
-            <div class="rocket-mult" id="rocketMult">1.00×</div>
-          </div>
-          <button class="primary-btn" id="rocketBtn" onclick="startRocket()">Ставка 100 ★</button>
-        `;
-      } else if (type === 'mines') {
-        let cells = '';
-        for (let i = 0; i < 25; i++) {
-          cells += `<div class="mine-cell" onclick="clickMine(this, ${i})">?</div>`;
-        }
-        window._minesActive = false;
-        window._minesMult = 1.0;
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>💣 Мины (5 бомб)</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <div class="mines-board" id="minesBoard">${cells}</div>
-          <button class="primary-btn" id="minesBtn" onclick="startMines()">Играть за 100 ★</button>
-        `;
-      } else if (type === 'roulette') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🎡 Рулетка</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">
-            Выберите цвет ставки (100 ★): Красное/Чёрное ×2, Золото ×18.
-          </p>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <button class="btn-dark" style="background:#991b1b;" onclick="spinRoulette('red')">🔴 ×2</button>
-            <button class="btn-dark" style="background:#b45309;" onclick="spinRoulette('gold')">🟡 ×18</button>
-            <button class="btn-dark" style="background:#1e293b;" onclick="spinRoulette('black')">⚫ ×2</button>
-          </div>
-        `;
-      } else if (type === 'dice') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🎲 Кубики</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Выпадет число от 4 до 6 — выигрыш ×1.8 (ставка 100 ★).
-          </p>
-          <button class="primary-btn" onclick="playDice()">Бросить кубик · 100 ★</button>
-        `;
-      } else if (type === 'coinflip') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🪙 Монетка</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">
-            Угадайте сторону монетки (ставка 100 ★, выигрыш ×2).
-          </p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <button class="btn-blue" onclick="playCoinflip('heads')">🦅 Орёл (×2)</button>
-            <button class="btn-dark" onclick="playCoinflip('tails')">🪙 Решка (×2)</button>
-          </div>
-        `;
-      } else if (type === 'tower') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🗼 Башня</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">
-            Выберите дверь этажа (ставка 100 ★): безопасная дверь даёт ×1.6.
-          </p>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <button class="btn-blue" onclick="playTower()">🚪 Дверь 1</button>
-            <button class="btn-blue" onclick="playTower()">🚪 Дверь 2</button>
-            <button class="btn-blue" onclick="playTower()">🚪 Дверь 3</button>
-          </div>
-        `;
-      } else if (type === 'wheel') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🎯 Колесо фортуны</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Крутите колесо за 100 ★ и поймайте множитель до ×5!
-          </p>
-          <button class="primary-btn" onclick="playWheel()">Крутить за 100 ★</button>
-        `;
-      } else if (type === 'battle') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>👑 Hum Battle</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Дуэль 1 на 1 против соперника за банк 200 ★ (ваш взнос 100 ★).
-          </p>
-          <button class="primary-btn" onclick="playBattle()">Начать дуэль · 100 ★</button>
-        `;
-      } else if (type === 'chicken') {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🐔 Курочка</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Переведите курочку через полосу движения (ставка 100 ★, выигрыш ×1.9).
-          </p>
-          <button class="primary-btn" onclick="playChicken()">Перейти дорогу · 100 ★</button>
-        `;
-      } else {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>📜 Контракт</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Подпишите контракт на 100 ★ и получите случайный множитель от ×0.5 до ×3.
-          </p>
-          <button class="primary-btn" onclick="playContract()">Подписать · 100 ★</button>
-        `;
-      }
-      modal.classList.add('open');
-    }
-
-    function closeModal() {
-      clearInterval(window._rocketTimer);
-      window._rocketRunning = false;
-      document.getElementById('gameModal').classList.remove('open');
-    }
-
-    function startRocket() {
-      const btn = document.getElementById('rocketBtn');
-      if (window._rocketRunning) {
-        clearInterval(window._rocketTimer);
-        window._rocketRunning = false;
-        const win = Math.round(100 * window._currMult);
-        setBalance(getBalance() + win);
-        showToast(`Забрали ${win} ★ (${window._currMult.toFixed(2)}×)!`);
-        btn.textContent = 'Ставка 100 ★';
-        return;
-      }
-
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      window._rocketRunning = true;
-      window._currMult = 1.0;
-      const crashPoint = 1.15 + Math.random() * 3.6;
-      btn.textContent = 'Забрать выигрыш';
-
-      window._rocketTimer = setInterval(() => {
-        window._currMult += 0.07;
-        const multEl = document.getElementById('rocketMult');
-        const shipEl = document.getElementById('rocketShip');
-        if (!multEl || !shipEl) return;
-        multEl.textContent = window._currMult.toFixed(2) + '×';
-        shipEl.style.transform = `translateY(-${Math.min(35, (window._currMult - 1) * 12)}px)`;
-
-        if (window._currMult >= crashPoint) {
-          clearInterval(window._rocketTimer);
-          window._rocketRunning = false;
-          shipEl.textContent = '💥';
-          multEl.style.color = 'var(--red)';
-          btn.textContent = 'Взрыв! Ещё раз (100 ★)';
-          setTimeout(() => {
-            if (document.getElementById('rocketShip')) {
-              document.getElementById('rocketShip').textContent = '🚀';
-              document.getElementById('rocketMult').style.color = '#fff';
-            }
-          }, 1200);
-        }
-      }, 100);
-    }
-
-    function startMines() {
-      if (window._minesActive) {
-        window._minesActive = false;
-        const win = Math.round(100 * window._minesMult);
-        setBalance(getBalance() + win);
-        showToast(`Выигрыш ${win} ★!`);
-        document.getElementById('minesBtn').textContent = 'Играть за 100 ★';
-        return;
-      }
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      window._minesActive = true;
-      window._minesMult = 1.0;
-      window._bombs = new Set();
-      while (window._bombs.size < 5) window._bombs.add(Math.floor(Math.random() * 25));
-
-      document.querySelectorAll('.mine-cell').forEach(c => {
-        c.className = 'mine-cell';
-        c.textContent = '?';
-      });
-      document.getElementById('minesBtn').textContent = 'Забрать 100 ★';
-    }
-
-    function clickMine(el, idx) {
-      if (!window._minesActive || el.classList.contains('safe')) return;
-      if (window._bombs.has(idx)) {
-        el.classList.add('bomb');
-        el.textContent = '💣';
-        window._minesActive = false;
-        document.getElementById('minesBtn').textContent = 'Бомба! Ещё раз (100 ★)';
-        showToast('Вы попали на мину!');
-      } else {
-        el.classList.add('safe');
-        el.textContent = '💎';
-        window._minesMult += 0.35;
-        document.getElementById('minesBtn').textContent = `Забрать ${Math.round(100 * window._minesMult)} ★`;
-      }
-    }
-
-    function spinRoulette(color) {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      const r = Math.random();
-      const landed = r < 0.06 ? 'gold' : (r < 0.53 ? 'red' : 'black');
-      if (landed === color) {
-        const mult = color === 'gold' ? 18 : 2;
-        setBalance(getBalance() + 100 * mult);
-        showToast(`Выигрыш ${100 * mult} ★!`);
-      } else {
-        showToast('Мимо, попробуйте ещё');
-      }
-    }
-
-    function playDice() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      const roll = 1 + Math.floor(Math.random() * 6);
-      if (roll >= 4) {
-        setBalance(getBalance() + 180);
-        showToast(`Выпало ${roll}! +180 ★`);
-      } else {
-        showToast(`Выпало ${roll}, мимо`);
-      }
-    }
-
-    function playCoinflip(side) {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      const res = Math.random() < 0.5 ? 'heads' : 'tails';
-      if (res === side) {
-        setBalance(getBalance() + 200);
-        showToast('Угадали! +200 ★');
-      } else {
-        showToast('Другая сторона, попробуйте ещё');
-      }
-    }
-
-    function playTower() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      if (Math.random() < 0.65) {
-        setBalance(getBalance() + 160);
-        showToast('Дверь открыта! +160 ★');
-      } else {
-        showToast('Ловушка на этаже!');
-      }
-    }
-
-    function playWheel() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      const mults = [0, 0.5, 1, 1.5, 2, 3, 5];
-      const m = mults[Math.floor(Math.random() * mults.length)];
-      const win = Math.round(100 * m);
-      setBalance(getBalance() + win);
-      showToast(`Колесо остановилось на ×${m} (+${win} ★)`);
-    }
-
-    function playBattle() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      if (Math.random() < 0.5) {
-        setBalance(getBalance() + 200);
-        showToast('Победа в дуэли! +200 ★');
-      } else {
-        showToast('Соперник забрал раунд');
-      }
-    }
-
-    function playChicken() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      if (Math.random() < 0.55) {
-        setBalance(getBalance() + 190);
-        showToast('Курочка перешла дорогу! +190 ★');
-      } else {
-        showToast('Курочку спугнули!');
-      }
-    }
-
-    function playContract() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      const m = (0.5 + Math.random() * 2.5).toFixed(1);
-      const win = Math.round(100 * Number(m));
-      setBalance(getBalance() + win);
-      showToast(`Контракт выполнен: ×${m} (+${win} ★)`);
-    }
-
-    // Profile, Demo & Inventory
-    function setAccountMode(mode) {
-      state.mode = mode;
-      document.getElementById('btnModeDemo').classList.toggle('active', mode === 'demo');
-      document.getElementById('btnModeReal').classList.toggle('active', mode === 'real');
-      document.getElementById('accountLabel').textContent = mode === 'demo' ? 'Виртуальный демо-счёт' : 'Основной баланс Telegram Stars';
-      document.getElementById('accountHint').textContent = mode === 'demo' ? 'Без риска' : 'Реальные ★';
-      syncUI();
-    }
-
-    function resetDemoBalance() {
-      state.mode = 'demo';
-      state.demoBalance = 6897;
-      setAccountMode('demo');
-      showToast('Демо-счёт восстановлен: 6 897 ★');
-    }
-
-    function openDeposit() {
-      if (state.mode === 'demo') {
-        setBalance(getBalance() + 1000);
-        showToast('+1 000 демо ★ начислено');
-      } else {
-        setBalance(getBalance() + 500);
-        showToast('Пополнение +500 ★');
-      }
-    }
-
-    function applyPromo() {
-      const code = document.getElementById('promoInput').value.trim().toUpperCase();
-      if (code === 'HUMUP') {
-        setBalance(getBalance() + 500);
-        document.getElementById('promoInput').value = '';
-        showToast('Промокод HUMUP активирован: +500 ★');
-      } else {
-        showToast('Неверный промокод (попробуйте HUMUP)');
-      }
-    }
-
-    function claimFreeCase() {
-      openCaseModal('starter');
-    }
-
-    function copyRef() {
-      navigator.clipboard?.writeText('https://t.me/HumUp_bot?start=ref9090520189');
-      showToast('Реферальная ссылка скопирована!');
-    }
-
-    function renderInventory() {
-      const grid = document.getElementById('inventoryGrid');
-      document.getElementById('invCount').textContent = state.inventory.length;
-      if (!state.inventory.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:24px;">Инвентарь пуст</div>`;
-        return;
-      }
-      grid.innerHTML = state.inventory.map((item, idx) => `
-        <div class="inv-item">
-          ${item.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
-          ${giftIcon(item.key)}
-          <span class="name">${item.name}</span>
-          <span class="val">★ ${item.price}</span>
-          <button class="inv-sell" onclick="sellItem(${idx})">Продать</button>
-        </div>
-      `).join('');
-    }
-
-    function sellItem(idx) {
-      const item = state.inventory[idx];
-      state.inventory.splice(idx, 1);
-      setBalance(getBalance() + item.price);
-      showToast(`Продано: ${item.name} (+${item.price} ★)`);
-    }
-
-    // Background rising sparks
-    const bgFx = document.getElementById('bgFx');
-    for (let i = 0; i < 22; i++) {
-      const sp = document.createElement('div');
-      sp.className = 'spark';
-      sp.style.left = Math.random() * 100 + 'vw';
-      sp.style.animationDuration = (7 + Math.random() * 9) + 's';
-      sp.style.animationDelay = (-Math.random() * 10) + 's';
-      bgFx.appendChild(sp);
-    }
-
-    // Init everything cleanly
-    initNickname();
-    renderCases();
-    renderShop();
-    const initTarget = NFT_TARGETS[0];
-    document.getElementById('upgTargetLabel').innerHTML = `${giftIcon(initTarget.key)}<span>${initTarget.name}</span>`;
-    updateUpgradeChance(45);
-    syncUI();
-  </script>
-</body>
-</html>
-
-```
+      heart: `<svg viewBox="0 0 80 80"><defs><radialGradient id="gHeart" cx="38%" cy="32%" r="62%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></radialGradient></defs><path d="M40 66 C18 50 12 36 12 27 C12 18 19 12 27 12 C33 12 37 15 40 20 C43 15 47 12 53 12 C61 12 68 18 68 27 C68 36 62 50 40 66 Z" fill="url(#gHeart)"/><path d="M12 31 Q40 43 68 31 L65 39 Q40 50 15 39 Z" fill="#facc15"/></svg>`,
+      bear: `<svg viewBox="0 0 80 80"><defs><radialGradient id="gBear" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs><circle cx="24" cy="22" r="8" fill="url(#gBear)"/><circle cx="56" cy="22" r="8" fill="url(#gBear)"/><ellipse cx="40" cy="52" rx="18" ry="16" fill="url(#gBear)"/><circle cx="40" cy="30" r="16" fill="url(#gBear)"/><ellipse cx="40" cy="34" rx="7" ry="5" fill="#fde68a"/><circle cx="34" cy="27" r="2" fill="#1c1917"/><circle cx="46" cy="27" r="2" fill="#1c1917"/></svg>`,
+      giftbox: `<svg viewBox="0 0 80 80"><rect x="18" y="32" width="44" height="34" rx="5" fill="#f59e0b"/><rect x="15" y="24" width="50" height="10" rx="3" fill="#fbbf24"/><rect x="36" y="24" width="8" height="42" fill="#ef4444"/><path d="M40 24 C28 10 20 18 32 24 Z" fill="#ef4444"/><path d="M40 24 C52 10 60 18 48 24 Z" fill="#dc2626"/></svg>`,
+      rose: `<svg viewBox="0 0 80 80"><path d="M40 44 L40 68" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><path d="M24 24 C24 14 56 14 56 24 C58 38 48 46 40 46 C32 46 22 38 24 24 Z" fill="#dc2626"/></svg>`,
+      cake: `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="54" rx="24" ry="12" fill="#cbd5e1"/><rect x="16" y="38" width="48" height="16" fill="#f8fafc"/><ellipse cx="40" cy="38" rx="24" ry="10" fill="#ffffff"/><rect x="38" y="21" width="4" height="14" rx="2" fill="#f1f5f9"/><circle cx="40" cy="15" r="4" fill="#f59e0b"/></svg>`,
+      bouquet: `<svg viewBox="0 0 80 80"><path d="M32 42 L42 66 M48 42 L38 66 M40 38 L40 68" stroke="#16a34a" stroke-width="3.5"/><circle cx="31" cy="27" r="9" fill="#ec4899"/><circle cx="49" cy="27" r="9" fill="#eab308"/><circle cx="40" cy="37" r="9" fill="#f43f5e"/></svg>`,
+      rocket: `<svg viewBox="0 0 80 80"><path d="M40 12 C53 24 53 45 40 55 C27 45 27 24 40 12 Z" fill="#e2e8f0"/><path d="M40 12 C46 18 49 24 50 30 L30 30 C31 24 34 18 40 12 Z" fill="#ef4444"/><circle cx="40" cy="36" r="7" fill="#0284c7"/><path d="M33 55 L40 69 L47 55 Z" fill="#f97316"/></svg>`,
+      trophy: `<svg viewBox="0 0 80 80"><path d="M24 18 H56 V35 C56 45 48 51 40 51 C32 51 24 45 24 35 Z" fill="#facc15"/><rect x="36" y="51" width="8" height="10" fill="#eab308"/><rect x="26" y="61" width="28" height="6" rx="2" fill="#ca8a04"/></svg>`,
+      ring: `<svg viewBox="0 0 80 80"><circle cx="40" cy="48" r="16" fill="none" stroke="#cbd5e1" stroke-width="5"/><polygon points="40,14 51,23 40,32 29,23" fill="#38bdf8"/></svg>`,
+      gem: `<svg viewBox="0 0 80 80"><polygon points="24,20 56,20 67,35 40,65 13,35" fill="#0ea5e9"/><polygon points="24,20 56,20 48,35 32,35" fill="#7dd3fc"/></svg>`,
+      champagne: `<svg viewBox="0 0 80 80"><g transform="rotate(-32 40 42)"><rect x="33" y="30" width="14" height="32" rx="4" fill="#3f6212"/><rect x="36" y="16" width="8" height="16" fill="#4d7c0f"/><rect x="35" y="13" width="10" height="5" rx="2" fill="#facc15"/></g></svg>`,
+      liberty: `<svg viewBox="0 0 80 80"><circle cx="40" cy="39" r="14" fill="#34d399"/><polygon points="40,15 43,25 37,25" fill="#34d399"/><polygon points="26,21 33,27 29,30" fill="#34d399"/><polygon points="54,21 47,27 51,30" fill="#34d399"/><circle cx="62" cy="24" r="5" fill="#facc15"/></svg>`,
+      snake: `<svg viewBox="0 0 80 80"><rect x="14" y="48" width="52" height="16" rx="8" fill="#cbd5e1"/><text x="40" y="60" font-size="13" font-weight="900" fill="#1e293b" text-anchor="middle">2025</text><path d="M32 48 C28 36 48 34 44 22" stroke="#38bdf8" stroke-width="8" fill="none" stroke-linecap="round"/><polygon points="38,14 48,14 43,7" fill="#ef4444"/></svg>`,
+      gingerbread: `<svg viewBox="0 0 80 80"><circle cx="40" cy="24" r="12" fill="#d97706"/><path d="M22 38 H58 M40 34 V56 L30 68 M40 56 L50 68" stroke="#d97706" stroke-width="11" stroke-linecap="round"/><circle cx="40" cy="40" r="2.5" fill="#ef4444"/></svg>`,
+      keycap: `<svg viewBox="0 0 80 80"><polygon points="20,26 60,26 68,58 12,58" fill="#cbd5e1"/><polygon points="24,22 56,22 60,46 20,46" fill="#f8fafc"/><path d="M40 40 C32 34 30 29 34 26 C37 24 40 27 40 29 C40 27 43 24 46 26 C50 29 48 34 40 40 Z" fill="#ef4444"/></svg>`,
+      moon: `<svg viewBox="0 0 80 80"><path d="M46 16 C28 18 20 36 28 52 C34 63 48 66 58 60 C44 60 36 48 38 34 Z" fill="#facc15"/><circle cx="54" cy="48" r="4" fill="#fde047"/></svg>`,
+      monkey: `<svg viewBox="0 0 80 80"><circle cx="40" cy="34" r="16" fill="#78350f"/><ellipse cx="40" cy="37" rx="11" ry="9" fill="#fde68a"/><rect x="28" y="49" width="24" height="16" rx="6" fill="#ef4444"/><circle cx="21" cy="46" r="6" fill="#facc15"/><circle cx="59" cy="46" r="6" fill="#facc15"/></svg>`,
+      ufcbox: `<svg viewBox="0 0 80 80"><rect x="20" y="16" width="40" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="40" y="38" font-size="12" font-weight="900" fill="#facc15" text-anchor="middle">UFC</text><text x="40" y="55" font-size="14" font-weight="900" fill="#38bdf8" text-anchor="middle">?</text></svg>`,
+      peach: `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="58" rx="24" ry="7" fill="#e2e8f0"/><path d="M24 54 C20 38 30 24 36 32 L40 24 L44 32 C50 24 60 38 56 54 Z" fill="#fef3c7"/></svg>`,
+      potgold: `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="32" rx="18" ry="7" fill="#facc15"/><path d="M22 32 C18 52 26 64 40 64 C54 64 62 52 58 32 Z" fill="#15803d"/><rect x="33" y="14" width="14" height="10" rx="2" fill="#22c55e"/></svg>`,
+      sakura: `<svg viewBox="0 0 80 80"><circle cx="40" cy="24" r="11" fill="#f472b6"/><circle cx="55" cy="36" r="11" fill="#ec4899"/><circle cx="49" cy="54" r="11" fill="#f472b6"/><circle cx="31" cy="54" r="11" fill="#ec4899"/><circle cx="25" cy="36" r="11" fill="#f472b6"/><circle cx="40" cy="40" r="6" fill="#fde047"/></svg>`,
+      cauldron: `<svg viewBox="0 0 80 80"><path d="M22 34 C18 54 26 64 40 64 C54 64 62 54 58 34 Z" fill="#4c1d95"/><ellipse cx="40" cy="34" rx="18" ry="6" fill="#84cc16"/><circle cx="43" cy="34" r="5" fill="#fff"/></svg>`,
+      crystalball: `<svg viewBox="0 0 80 80"><circle cx="40" cy="37" r="21" fill="#9333ea"/><circle cx="40" cy="37" r="10" fill="#f8fafc"/><rect x="26" y="57" width="28" height="7" rx="3" fill="#475569"/></svg>`,
+      mittens: `<svg viewBox="0 0 80 80"><rect x="18" y="24" width="18" height="28" rx="9" transform="rotate(-15 27 38)" fill="#ef4444"/><rect x="44" y="24" width="18" height="28" rx="9" transform="rotate(15 53 38)" fill="#dc2626"/></svg>`,
+      /* New gifts from IMG_1083..IMG_1087 */
+      starCharm: `<svg viewBox="0 0 80 80"><circle cx="40" cy="14" r="5" fill="none" stroke="#cbd5e1" stroke-width="2.5"/><polygon points="40,18 48,32 64,34 52,45 55,61 40,53 25,61 28,45 16,34 32,32" fill="#facc15"/><circle cx="36" cy="38" r="2" fill="#1e293b"/><circle cx="44" cy="38" r="2" fill="#1e293b"/></svg>`,
+      bells: `<svg viewBox="0 0 80 80"><path d="M22 52 C22 34 32 28 32 28 L36 52 Z" fill="#facc15"/><path d="M58 52 C58 34 48 28 48 28 L44 52 Z" fill="#eab308"/><circle cx="40" cy="24" r="8" fill="#ef4444"/><path d="M24 20 L40 26 L56 20" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/></svg>`,
+      heartBox: `<svg viewBox="0 0 80 80"><path d="M40 65 C18 50 12 36 12 27 C12 18 19 13 27 13 C33 13 37 16 40 21 C43 16 47 13 53 13 C61 13 68 18 68 27 C68 36 62 50 40 65 Z" fill="#dc2626"/><path d="M14 28 Q40 42 66 28" stroke="#f472b6" stroke-width="4" fill="none"/></svg>`,
+      ringBox: `<svg viewBox="0 0 80 80"><rect x="18" y="34" width="44" height="30" rx="6" fill="#06b6d4"/><rect x="18" y="22" width="44" height="14" rx="5" fill="#22d3ee"/><circle cx="40" cy="29" r="3" fill="#fff"/></svg>`,
+      spiderHeart: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M40 60 C22 48 18 36 18 29 C18 22 24 17 30 17 C35 17 38 20 40 24 C42 20 45 17 50 17 C56 17 62 22 62 29 C62 36 58 48 40 60 Z" fill="#ec4899"/></svg>`,
+      turntable: `<svg viewBox="0 0 80 80"><rect x="14" y="24" width="52" height="38" rx="6" fill="#f97316"/><circle cx="38" cy="44" r="13" fill="#1e293b"/><circle cx="38" cy="44" r="4" fill="#facc15"/><line x1="56" y1="28" x2="52" y2="48" stroke="#e2e8f0" stroke-width="3"/></svg>`,
+      lips: `<svg viewBox="0 0 80 80"><path d="M16 40 Q40 20 64 40 Q40 60 16 40 Z" fill="#dc2626"/><path d="M32 40 L48 40 L44 54 L36 54 Z" fill="#84cc16"/></svg>`,
+      frog: `<svg viewBox="0 0 80 80"><ellipse cx="40" cy="46" rx="22" ry="16" fill="#22c55e"/><circle cx="28" cy="28" r="8" fill="#22c55e"/><circle cx="52" cy="28" r="8" fill="#22c55e"/><circle cx="28" cy="28" r="3" fill="#0f172a"/><circle cx="52" cy="28" r="3" fill="#0f172a"/><circle cx="54" cy="46" r="7" fill="#ef4444"/></svg>`,
+      hoodBear: `<svg viewBox="0 0 80 80"><path d="M20 64 C20 34 26 16 40 16 C54 16 60 34 60 64 Z" fill="#334155"/><circle cx="40" cy="40" r="14" fill="#f8fafc"/><circle cx="35" cy="38" r="2" fill="#0f172a"/><circle cx="45" cy="38" r="2" fill="#0f172a"/></svg>`,
+      crystals: `<svg viewBox="0 0 80 80"><polygon points="22,58 14,34 28,24 36,58" fill="#38bdf8"/><polygon points="34,58 38,18 52,24 48,58" fill="#0ea5e9"/><polygon points="48,58 54,32 66,40 60,58" fill="#7dd3fc"/></svg>`,
+      sunglasses: `<svg viewBox="0 0 80 80"><rect x="12" y="30" width="24" height="16" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="2"/><rect x="44" y="30" width="24" height="16" rx="5" fill="#1e293b" stroke="#64748b" stroke-width="2"/><path d="M36 35 H44 M12 34 L8 31 M68 34 L72 31" stroke="#64748b" stroke-width="2.5"/></svg>`,
+      perfume: `<svg viewBox="0 0 80 80"><rect x="24" y="28" width="32" height="36" rx="6" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/><rect x="34" y="16" width="12" height="12" rx="2" fill="#e2e8f0"/><rect x="28" y="38" width="24" height="16" fill="#fffbeb"/></svg>`,
+      brick: `<svg viewBox="0 0 80 80"><polygon points="16,44 46,20 66,34 36,58" fill="#ea580c"/><polygon points="16,44 36,58 36,66 16,52" fill="#c2410c"/><polygon points="36,58 66,34 66,42 36,66" fill="#9a3412"/></svg>`,
+      goldHand: `<svg viewBox="0 0 80 80"><path d="M28 62 V32 L20 22 M36 42 V16 M44 42 V18 M52 44 V24" stroke="#facc15" stroke-width="7" stroke-linecap="round"/><rect x="28" y="42" width="24" height="20" rx="6" fill="#eab308"/></svg>`,
+      cap: `<svg viewBox="0 0 80 80"><path d="M18 44 C18 24 30 18 42 18 C54 18 62 26 62 44 Z" fill="#1e293b"/><path d="M14 44 Q42 52 68 44" stroke="#334155" stroke-width="6" stroke-linecap="round"/></svg>`,
+      book: `<svg viewBox="0 0 80 80"><path d="M14 22 Q27 18 40 24 Q53 18 66 22 V58 Q53 54 40 60 Q27 54 14 58 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><line x1="40" y1="24" x2="40" y2="60" stroke="#92400e" stroke-width="2"/></svg>`,
+      backpack: `<svg viewBox="0 0 80 80"><rect x="22" y="22" width="36" height="42" rx="12" fill="#334155"/><rect x="28" y="40" width="24" height="16" rx="5" fill="#475569"/><path d="M32 22 C32 14 48 14 48 22" fill="none" stroke="#64748b" stroke-width="4"/></svg>`,
+      briefcase: `<svg viewBox="0 0 80 80"><rect x="14" y="28" width="52" height="34" rx="6" fill="#1e3a8a"/><path d="M32 28 V20 H48 V28" fill="none" stroke="#facc15" stroke-width="3"/><rect x="36" y="40" width="8" height="8" rx="2
