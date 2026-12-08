@@ -4,23 +4,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HumUp — Магазин подарков и мини-игры</title>
+  <title>HumUp — Магазин подарков и игры</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-main: #090c12;
-      --bg-card: #121722;
-      --bg-card-hover: #19202f;
-      --bg-pill: #1b2232;
+      --bg-main: #06090f;
+      --bg-card: #0e1420;
+      --bg-card-2: #141c2b;
+      --bg-pill: #182234;
       --border: rgba(255, 255, 255, 0.08);
-      --accent: #2ea6ff;
-      --accent-glow: rgba(46, 166, 255, 0.45);
-      --purple: #8b5cf6;
-      --green: #22c55e;
-      --gold: #f59e0b;
+      --accent: #00e5ff;
+      --accent-2: #3b82f6;
+      --nft-green: #22c55e;
+      --gold: #fbbf24;
       --red: #ef4444;
-      --text-main: #ffffff;
-      --text-muted: #8b95a5;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * {
@@ -39,27 +38,115 @@
       padding-bottom: 96px;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(46, 166, 255, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+        radial-gradient(circle at 20% 0%, rgba(0, 229, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.08) 0%, transparent 50%);
     }
 
-    /* Snow particles */
-    .snow-container {
+    /* Ambient floating particles */
+    .bg-fx {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
     }
-    .snowflake {
+    .fx-orb {
       position: absolute;
-      background: #fff;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.25;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .fx-1 { width: 220px; height: 220px; background: #00e5ff; top: -40px; left: -40px; }
+    .fx-2 { width: 240px; height: 240px; background: #2563eb; top: 220px; right: -70px; animation-delay: -4s; }
+    @keyframes drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(18px, 24px); }
+    }
+    .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #7dd3fc;
       border-radius: 50%;
       opacity: 0.45;
-      animation: fall linear infinite;
+      animation: rise linear infinite;
     }
-    @keyframes fall {
-      to { transform: translateY(105vh); }
+    @keyframes rise {
+      from { transform: translateY(105vh); opacity: 0; }
+      30% { opacity: 0.6; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Onboarding Nickname Overlay */
+    .nick-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(6, 9, 15, 0.94);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .nick-overlay.hidden { display: none; }
+    .nick-box {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(160deg, #131c2e, #0c111c);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 26px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .nick-logo {
+      font-size: 28px;
+      font-weight: 900;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .nick-logo span {
+      background: linear-gradient(90deg, #00e5ff, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nick-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .nick-input {
+      width: 100%;
+      background: #080c14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      user-select: text;
+    }
+    .nick-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Custom Telegram Gift SVG Wrapper */
+    .tg-gift {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tg-gift svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
     }
 
     /* Header */
@@ -67,8 +154,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 12, 18, 0.88);
-      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 15, 0.86);
+      backdrop-filter: blur(16px);
       padding: 10px 14px;
       display: flex;
       align-items: center;
@@ -82,15 +169,16 @@
       gap: 8px;
       cursor: pointer;
     }
-
     .logo-text {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       font-style: italic;
       letter-spacing: -0.5px;
     }
     .logo-text span {
-      color: var(--accent);
+      background: linear-gradient(90deg, #00e5ff, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .online-badge {
@@ -107,9 +195,9 @@
     .online-dot {
       width: 7px;
       height: 7px;
-      background: var(--green);
+      background: var(--nft-green);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--green);
+      box-shadow: 0 0 8px var(--nft-green);
     }
 
     .header-right {
@@ -123,24 +211,24 @@
       align-items: center;
       gap: 6px;
       background: var(--bg-pill);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(0, 229, 255, 0.25);
       padding: 4px 4px 4px 11px;
       border-radius: 24px;
       font-weight: 700;
       font-size: 14px;
     }
     .star-icon {
-      color: var(--accent);
+      color: var(--gold);
       font-size: 14px;
     }
     .add-btn {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #fff;
-      color: #000;
+      background: linear-gradient(135deg, #00e5ff, #3b82f6);
+      color: #04101d;
       border: none;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 16px;
       display: flex;
       align-items: center;
@@ -149,26 +237,18 @@
     }
 
     .avatar-btn {
-      position: relative;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #3b82f6);
-      border: none;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      border: 1px solid rgba(255,255,255,0.2);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .santa-hat {
-      position: absolute;
-      top: -8px;
-      right: -4px;
-      font-size: 16px;
-      transform: rotate(15deg);
     }
 
     /* Live Feed */
@@ -190,8 +270,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(0, 229, 255, 0.14), var(--bg-card));
+      border: 1px solid rgba(0, 229, 255, 0.28);
       border-radius: 14px;
       padding: 8px 12px;
       min-width: 58px;
@@ -212,7 +292,7 @@
     .live-tag span {
       font-size: 10px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: #bae6fd;
     }
 
     .live-item {
@@ -223,24 +303,18 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 7px 12px;
+      padding: 6px 12px;
     }
-    .live-emoji {
-      font-size: 22px;
-      background: rgba(255,255,255,0.05);
+    .live-thumb {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .live-info {
       display: flex;
       flex-direction: column;
     }
     .live-game {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
     }
     .live-prize {
@@ -249,7 +323,7 @@
     }
     .live-mult {
       color: var(--accent);
-      margin-left: 3px;
+      margin-left: 4px;
     }
 
     /* Screens */
@@ -275,8 +349,8 @@
 
     .game-card {
       position: relative;
-      height: 170px;
-      border-radius: 20px;
+      height: 168px;
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--border);
       cursor: pointer;
@@ -286,31 +360,29 @@
       align-items: center;
       text-align: center;
       padding: 14px 10px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .game-card:active {
-      transform: scale(0.97);
-    }
+    .game-card:hover { border-color: rgba(0, 229, 255, 0.45); }
+    .game-card:active { transform: scale(0.97); }
 
-    .card-upgrade  { background: radial-gradient(circle at 50% 35%, #1d4ed8 0%, #0f172a 75%); }
-    .card-rocket   { background: radial-gradient(circle at 50% 35%, #0284c7 0%, #0b1324 75%); }
-    .card-mines    { background: radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0d121d 75%); }
-    .card-cases    { background: radial-gradient(circle at 50% 35%, #b45309 0%, #111827 75%); }
-    .card-roulette { background: radial-gradient(circle at 50% 35%, #991b1b 0%, #0f172a 75%); }
-    .card-battle   { background: radial-gradient(circle at 50% 35%, #6d28d9 0%, #0f172a 75%); }
-    .card-chicken  { background: radial-gradient(circle at 50% 35%, #0369a1 0%, #0f172a 75%); }
-    .card-contract { background: radial-gradient(circle at 50% 35%, #047857 0%, #0f172a 75%); }
-    .card-dice     { background: radial-gradient(circle at 50% 35%, #be185d 0%, #0f172a 75%); }
-    .card-coinflip { background: radial-gradient(circle at 50% 35%, #a16207 0%, #0f172a 75%); }
-    .card-tower    { background: radial-gradient(circle at 50% 35%, #0f766e 0%, #0f172a 75%); }
-    .card-wheel    { background: radial-gradient(circle at 50% 35%, #4338ca 0%, #0f172a 75%); }
+    .card-upgrade  { background: linear-gradient(155deg, #172554, #090d16 78%); }
+    .card-rocket   { background: linear-gradient(155deg, #0c4a6e, #090d16 78%); }
+    .card-mines    { background: linear-gradient(155deg, #1e1b4b, #090d16 78%); }
+    .card-cases    { background: linear-gradient(155deg, #78350f, #090d16 78%); }
+    .card-roulette { background: linear-gradient(155deg, #7f1d1d, #090d16 78%); }
+    .card-battle   { background: linear-gradient(155deg, #581c87, #090d16 78%); }
+    .card-chicken  { background: linear-gradient(155deg, #075985, #090d16 78%); }
+    .card-contract { background: linear-gradient(155deg, #065f46, #090d16 78%); }
+    .card-dice     { background: linear-gradient(155deg, #831843, #090d16 78%); }
+    .card-coinflip { background: linear-gradient(155deg, #713f12, #090d16 78%); }
+    .card-tower    { background: linear-gradient(155deg, #115e59, #090d16 78%); }
+    .card-wheel    { background: linear-gradient(155deg, #312e81, #090d16 78%); }
 
     .players-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(9, 12, 18, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(6, 9, 15, 0.78);
       border: 1px solid var(--border);
       padding: 4px 8px;
       border-radius: 12px;
@@ -322,21 +394,16 @@
     }
 
     .game-art {
-      font-size: 52px;
+      font-size: 48px;
       margin-bottom: auto;
       margin-top: 14px;
       filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
-      transition: transform 0.25s ease;
-    }
-    .game-card:hover .game-art {
-      transform: scale(1.08) translateY(-3px);
     }
 
     .game-title {
       font-size: 17px;
       font-weight: 800;
       margin-bottom: 2px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
     }
     .game-sub {
       font-size: 11px;
@@ -344,7 +411,7 @@
       opacity: 0.85;
     }
 
-    /* Cases Screen */
+    /* Shared inputs & chips */
     .promo-banners {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -361,20 +428,11 @@
       gap: 10px;
       cursor: pointer;
     }
-    .promo-card-icon {
-      font-size: 22px;
-      color: var(--accent);
-    }
     .promo-card h4 { font-size: 13px; font-weight: 700; }
     .promo-card p { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
 
-    .search-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
     .search-input {
-      flex: 1;
+      width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -382,6 +440,8 @@
       color: #fff;
       font-size: 13px;
       outline: none;
+      margin-bottom: 12px;
+      user-select: text;
     }
     .filter-chips {
       display: flex;
@@ -403,8 +463,9 @@
       white-space: nowrap;
     }
     .chip.active {
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: #fff;
+      background: linear-gradient(135deg, #00e5ff, #2563eb);
+      color: #04101d;
+      font-weight: 800;
       border-color: transparent;
     }
 
@@ -412,8 +473,12 @@
       font-size: 18px;
       font-weight: 800;
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
+    /* Cases Grid */
     .cases-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -427,29 +492,34 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s;
     }
     .case-card:active { transform: scale(0.97); }
     .case-visual {
-      height: 110px;
+      height: 112px;
       border-radius: 14px;
-      background: radial-gradient(circle, rgba(46,166,255,0.22) 0%, rgba(15,23,42,0.9) 80%);
+      background: radial-gradient(circle, rgba(0,229,255,0.18) 0%, rgba(14,20,32,0.95) 82%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 50px;
       margin-bottom: 10px;
       position: relative;
+    }
+    .case-main-art {
+      width: 68px;
+      height: 68px;
     }
     .case-mini-items {
       position: absolute;
       bottom: 6px;
       right: 6px;
-      background: rgba(0,0,0,0.6);
-      padding: 2px 6px;
-      border-radius: 8px;
-      font-size: 12px;
+      background: rgba(6, 9, 15, 0.78);
+      border: 1px solid var(--border);
+      padding: 3px 6px;
+      border-radius: 10px;
+      display: flex;
+      gap: 3px;
     }
+    .case-mini-items .tg-gift { width: 18px; height: 18px; }
     .case-name {
       font-size: 14px;
       font-weight: 700;
@@ -470,52 +540,74 @@
       color: var(--text-muted);
     }
 
-    /* Shop Screen */
+    /* Telegram Gifts & Market NFT Shop (3-column Telegram style) */
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
     }
     .shop-card {
-      background: var(--bg-card);
+      position: relative;
+      background: #141923;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 12px 6px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.2s;
     }
-    .shop-emoji {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      background: radial-gradient(circle, rgba(46,166,255,0.2) 0%, rgba(15,23,42,0.9) 85%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      margin-bottom: 8px;
+    .shop-card:hover { border-color: rgba(0, 229, 255, 0.45); }
+    .shop-card:active { transform: scale(0.96); }
+
+    /* Green diagonal "маркет" ribbon for NFT items */
+    .market-ribbon {
+      position: absolute;
+      top: 10px;
+      right: -24px;
+      width: 82px;
+      background: #22c55e;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-align: center;
+      padding: 2px 0;
+      transform: rotate(45deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .shop-gift-art {
+      width: 60px;
+      height: 60px;
+      margin: 4px 0 8px;
     }
     .shop-name {
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .shop-sub {
       font-size: 11px;
-      color: var(--text-muted);
-      margin: 2px 0 10px;
-    }
-    .shop-buy-btn {
-      width: 100%;
-      padding: 9px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
-      color: #fff;
-      font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .shop-price-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a;
+      padding: 4px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
     }
 
     /* Upgrade Screen */
@@ -607,9 +699,14 @@
       color: var(--text-muted);
       margin-bottom: 4px;
     }
-    .sel-card strong {
-      font-size: 14px;
+    .sel-target-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
     }
+    .sel-target-wrap .tg-gift { width: 22px; height: 22px; }
 
     .slider-row {
       display: flex;
@@ -625,15 +722,15 @@
 
     .primary-btn {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border-radius: 16px;
       border: none;
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      background: linear-gradient(90deg, #00e5ff, #2563eb);
       color: #fff;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(46, 166, 255, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.28);
       transition: opacity 0.15s;
     }
     .primary-btn:disabled {
@@ -649,21 +746,38 @@
       padding: 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 12px;
+    }
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     .profile-avatar {
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      background: linear-gradient(135deg, #00e5ff, #3b82f6);
+      color: #04101d;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      font-weight: 800;
-      position: relative;
+      font-weight: 900;
     }
+    .edit-nick-btn {
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -706,7 +820,7 @@
       gap: 10px;
     }
     .btn-blue {
-      background: var(--accent);
+      background: linear-gradient(90deg, #0284c7, #2563eb);
       color: #fff;
       border: none;
       padding: 11px;
@@ -739,6 +853,7 @@
       padding: 10px 12px;
       color: #fff;
       outline: none;
+      user-select: text;
     }
 
     .inventory-grid {
@@ -748,18 +863,23 @@
       margin-top: 10px;
     }
     .inv-item {
+      position: relative;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 6px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
     }
-    .inv-item .emoji { font-size: 28px; display: block; margin-bottom: 4px; }
+    .inv-item .tg-gift { width: 44px; height: 44px; margin-bottom: 5px; }
     .inv-item .name { font-size: 11px; font-weight: 600; display: block; }
-    .inv-item .val { font-size: 11px; color: var(--accent); font-weight: 700; }
+    .inv-item .val { font-size: 11px; color: var(--gold); font-weight: 700; }
     .inv-sell {
       margin-top: 6px;
-      background: rgba(46, 166, 255, 0.15);
+      background: rgba(0, 229, 255, 0.14);
       color: var(--accent);
       border: none;
       padding: 4px 8px;
@@ -773,7 +893,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 14, 0.85);
+      background: rgba(4, 7, 12, 0.86);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -782,7 +902,7 @@
     }
     .modal.open { display: flex; }
     .modal-sheet {
-      background: #101520;
+      background: #0e1420;
       border-top: 1px solid var(--border);
       border-radius: 24px 24px 0 0;
       width: 100%;
@@ -805,7 +925,7 @@
 
     .roulette-window {
       position: relative;
-      height: 110px;
+      height: 116px;
       background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -832,7 +952,7 @@
     }
     .r-card {
       width: 84px;
-      height: 86px;
+      height: 92px;
       flex-shrink: 0;
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -841,9 +961,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      gap: 4px;
     }
-    .r-card span { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+    .r-card .tg-gift { width: 42px; height: 42px; }
+    .r-card span { font-size: 10px; color: var(--gold); font-weight: 700; }
 
     .mines-board {
       display: grid;
@@ -862,12 +983,12 @@
       font-size: 22px;
       cursor: pointer;
     }
-    .mine-cell.safe { background: rgba(34, 197, 94, 0.2); border-color: var(--green); }
+    .mine-cell.safe { background: rgba(34, 197, 94, 0.2); border-color: var(--nft-green); }
     .mine-cell.bomb { background: rgba(239, 68, 68, 0.25); border-color: var(--red); }
 
     .rocket-stage {
       height: 160px;
-      background: radial-gradient(circle at 50% 80%, #172554, #090c12);
+      background: radial-gradient(circle at 50% 80%, #172554, #06090f);
       border: 1px solid var(--border);
       border-radius: 18px;
       display: flex;
@@ -894,7 +1015,7 @@
       bottom: 12px;
       left: 12px;
       right: 12px;
-      background: rgba(18, 23, 34, 0.94);
+      background: rgba(14, 20, 32, 0.94);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 26px;
@@ -902,7 +1023,7 @@
       grid-template-columns: repeat(4, 1fr);
       padding: 6px;
       z-index: 60;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
     }
     .nav-item {
       display: flex;
@@ -919,7 +1040,7 @@
       transition: all 0.2s;
     }
     .nav-item.active {
-      background: rgba(46, 166, 255, 0.14);
+      background: rgba(0, 229, 255, 0.14);
       color: var(--accent);
     }
     .nav-icon { font-size: 17px; }
@@ -930,7 +1051,7 @@
       top: 66px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: #1e293b;
+      background: #131c2e;
       border: 1px solid var(--accent);
       color: #fff;
       padding: 10px 18px;
@@ -951,7 +1072,22 @@
 </head>
 <body>
 
-  <div class="snow-container" id="snow"></div>
+  <!-- Nickname Entry Overlay -->
+  <div class="nick-overlay" id="nickOverlay">
+    <div class="nick-box">
+      <div class="nick-logo">Hum<span>Up</span></div>
+      <div class="nick-sub">Введите ваш никнейм для профиля и таблицы лидеров</div>
+      <input type="text" class="nick-input" id="nickEntryInput" maxlength="18" placeholder="Ваш ник (например, @alex)" onkeydown="if(event.key==='Enter') saveNickname()" />
+      <button class="primary-btn" onclick="saveNickname()">Продолжить →</button>
+    </div>
+  </div>
+
+  <!-- Ambient FX -->
+  <div class="bg-fx" id="bgFx">
+    <div class="fx-orb fx-1"></div>
+    <div class="fx-orb fx-2"></div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <!-- Header -->
@@ -960,7 +1096,7 @@
       <div class="logo-text">Hum<span>Up</span></div>
       <div class="online-badge">
         <span class="online-dot"></span>
-        <span id="onlineCount">59</span>
+        <span id="onlineCount">64</span>
       </div>
     </div>
 
@@ -970,10 +1106,7 @@
         <span class="star-icon">★</span>
         <button class="add-btn" onclick="openDeposit()">+</button>
       </div>
-      <button class="avatar-btn" onclick="switchTab('profile')">
-        <span class="santa-hat">🎅</span>
-        <span id="avatarLetter">H</span>
-      </button>
+      <button class="avatar-btn" onclick="switchTab('profile')" id="headerAvatar">H</button>
     </div>
   </header>
 
@@ -990,9 +1123,9 @@
     <div class="games-grid">
       <div class="game-card card-upgrade" onclick="switchTab('upgrade')">
         <div class="players-badge"><span class="online-dot"></span> 19 играют</div>
-        <div class="game-art">🧢</div>
+        <div class="game-art">⚡</div>
         <div class="game-title">Апгрейд</div>
-        <div class="game-sub">До ×20 · Подарки</div>
+        <div class="game-sub">До ×20 · NFT Подарки</div>
       </div>
 
       <div class="game-card card-rocket" onclick="openGameModal('rocket')">
@@ -1010,7 +1143,7 @@
       <div class="game-card card-cases" onclick="switchTab('cases')">
         <div class="game-art">🧰</div>
         <div class="game-title">Кейсы</div>
-        <div class="game-sub">20 кейсов</div>
+        <div class="game-sub">Подарки Telegram</div>
       </div>
 
       <div class="game-card card-roulette" onclick="openGameModal('roulette')">
@@ -1022,7 +1155,7 @@
       <div class="game-card card-battle" onclick="openGameModal('battle')">
         <div class="game-art">👑</div>
         <div class="game-title">Hum Battle</div>
-        <div class="game-sub">Дуэли 1 на 1 · Chad</div>
+        <div class="game-sub">Дуэли 1 на 1</div>
       </div>
 
       <div class="game-card card-chicken" onclick="openGameModal('chicken')">
@@ -1067,28 +1200,26 @@
   <section class="screen" id="screen-cases">
     <div class="promo-banners">
       <div class="promo-card" onclick="claimFreeCase()">
-        <div class="promo-card-icon">🎁</div>
+        <div style="font-size:22px;">🎁</div>
         <div>
           <h4>Бесплатный кейс</h4>
           <p>За подписку на каналы</p>
         </div>
       </div>
       <div class="promo-card" onclick="copyRef()">
-        <div class="promo-card-icon">👑</div>
+        <div style="font-size:22px;">👑</div>
         <div>
-          <h4>Подарки за друзей</h4>
+          <h4>NFT за друзей</h4>
           <p>Пригласи 5 друзей</p>
         </div>
       </div>
     </div>
 
-    <div class="search-row">
-      <input type="text" class="search-input" id="caseSearch" placeholder="🔍 Поиск кейсов" oninput="renderCases()" />
-    </div>
+    <input type="text" class="search-input" id="caseSearch" placeholder="🔍 Поиск кейсов" oninput="renderCases()" />
 
     <div class="filter-chips">
-      <button class="chip active" onclick="filterCases('all', this)">Кейсы</button>
-      <button class="chip" onclick="filterCases('lux', this)">Луксмакс</button>
+      <button class="chip active" onclick="filterCases('all', this)">Все кейсы</button>
+      <button class="chip" onclick="filterCases('lux', this)">Маркет NFT</button>
       <button class="chip" onclick="filterCases('free', this)">Бесплатные</button>
     </div>
 
@@ -1096,10 +1227,17 @@
     <div class="cases-grid" id="casesGrid"></div>
   </section>
 
-  <!-- SCREEN 3: HUMUP GIFT SHOP -->
+  <!-- SCREEN 3: HUMUP TELEGRAM GIFTS & NFT MARKET SHOP -->
   <section class="screen" id="screen-shop">
-    <input type="text" class="search-input" id="shopSearch" placeholder="🔍 Поиск подарка в магазине HumUp" oninput="renderShop()" />
-    <h3 class="section-title">HumUp магазин подарков</h3>
+    <input type="text" class="search-input" id="shopSearch" placeholder="🔍 Поиск подарка Telegram (Мишка, Змейка, Персик...)" oninput="renderShop()" />
+
+    <div class="filter-chips">
+      <button class="chip active" onclick="filterShop('all', this)">Все</button>
+      <button class="chip" onclick="filterShop('nft', this)">Маркет (NFT)</button>
+      <button class="chip" onclick="filterShop('gift', this)">Обычные подарки</button>
+    </div>
+
+    <h3 class="section-title">Купить подарок Telegram</h3>
     <div class="shop-grid" id="shopGrid"></div>
   </section>
 
@@ -1109,7 +1247,7 @@
       <div class="upgrade-top">
         <button class="circle-btn" onclick="switchTab('home')">←</button>
         <span style="font-weight:700;font-size:15px;">Апгрейд подарков</span>
-        <button class="circle-btn" onclick="showToast('Выберите ставку и подарок')">ⓘ</button>
+        <button class="circle-btn" onclick="showToast('Выберите ставку и целевой подарок Telegram')">ⓘ</button>
       </div>
 
       <div class="wheel-wrap">
@@ -1119,8 +1257,8 @@
             stroke-dasharray="263.89" stroke-dashoffset="145" stroke-linecap="round" />
           <defs>
             <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#8b5cf6" />
-              <stop offset="100%" stop-color="#2ea6ff" />
+              <stop offset="0%" stop-color="#00e5ff" />
+              <stop offset="100%" stop-color="#3b82f6" />
             </linearGradient>
           </defs>
         </svg>
@@ -1140,7 +1278,7 @@
         <div style="color:var(--text-muted);">→</div>
         <div class="sel-card" onclick="cycleTargetNft()">
           <small>+ Выбрать подарок</small>
-          <strong id="upgTargetLabel">🧸 Мишка (220★)</strong>
+          <div class="sel-target-wrap" id="upgTargetLabel"></div>
         </div>
       </div>
 
@@ -1154,19 +1292,19 @@
     </div>
   </section>
 
-  <!-- SCREEN 5: PROFILE & DEMO -->
+  <!-- SCREEN 5: PROFILE & INVENTORY -->
   <section class="screen" id="screen-profile">
     <div class="profile-card">
-      <div class="profile-avatar">
-        <span class="santa-hat">🎅</span>
-        <span id="profLetter">H</span>
-      </div>
-      <div>
-        <div style="font-weight:800;font-size:16px;" id="tgUsername">@HumUp_bot</div>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
-          @hisodos · <span style="background:var(--bg-pill);padding:2px 6px;border-radius:6px;">ID 9090520189</span>
+      <div class="profile-left">
+        <div class="profile-avatar" id="profAvatar">H</div>
+        <div>
+          <div style="font-weight:800;font-size:16px;" id="displayNick">@Player</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
+            HumUp ID <span style="background:var(--bg-pill);padding:2px 6px;border-radius:6px;">9090520189</span>
+          </div>
         </div>
       </div>
+      <button class="edit-nick-btn" onclick="openNickEditor()">✏️ Ник</button>
     </div>
 
     <div class="mode-switch">
@@ -1179,7 +1317,7 @@
         <span id="accountLabel">Виртуальный демо-счёт</span>
         <span id="accountHint">Без риска</span>
       </div>
-      <div class="demo-bal"><span id="profileBalance">0</span> <span style="color:var(--accent);">★</span></div>
+      <div class="demo-bal"><span id="profileBalance">0</span> <span style="color:var(--gold);">★</span></div>
       <div class="demo-actions">
         <button class="btn-blue" onclick="resetDemoBalance()">↻ Сбросить · 6 897 ★</button>
         <button class="btn-dark" onclick="setAccountMode('real')">💼 На основной</button>
@@ -1215,8 +1353,8 @@
       <span>Магазин</span>
     </div>
     <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
-      <span class="nav-icon">🪙</span>
-      <span>Заработок</span>
+      <span class="nav-icon">👤</span>
+      <span>Профиль</span>
     </div>
   </nav>
 
@@ -1226,74 +1364,282 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        const u = tg.initDataUnsafe.user;
-        document.getElementById('tgUsername').textContent = u.username ? '@' + u.username : u.first_name;
-        const letter = (u.first_name || 'H')[0].toUpperCase();
-        document.getElementById('avatarLetter').textContent = letter;
-        document.getElementById('profLetter').textContent = letter;
-      }
     }
 
-    // State
+    // Custom Telegram Gifts Vector Illustrations matching user's screenshots
+    const TG_GIFT_SVGS = {
+      heart: `<svg viewBox="0 0 80 80">
+        <defs><radialGradient id="gHeart" cx="38%" cy="32%" r="62%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></radialGradient></defs>
+        <path d="M40 66 C18 50 12 36 12 27 C12 18 19 12 27 12 C33 12 37 15 40 20 C43 15 47 12 53 12 C61 12 68 18 68 27 C68 36 62 50 40 66 Z" fill="url(#gHeart)"/>
+        <path d="M12 31 Q40 43 68 31 L65 39 Q40 50 15 39 Z" fill="#facc15"/>
+      </svg>`,
+      bear: `<svg viewBox="0 0 80 80">
+        <defs><radialGradient id="gBear" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs>
+        <circle cx="24" cy="22" r="8" fill="url(#gBear)"/><circle cx="56" cy="22" r="8" fill="url(#gBear)"/>
+        <ellipse cx="40" cy="52" rx="18" ry="16" fill="url(#gBear)"/>
+        <circle cx="40" cy="30" r="16" fill="url(#gBear)"/>
+        <ellipse cx="40" cy="34" rx="7" ry="5" fill="#fde68a"/>
+        <circle cx="34" cy="27" r="2" fill="#1c1917"/><circle cx="46" cy="27" r="2" fill="#1c1917"/>
+        <circle cx="23" cy="60" r="7" fill="#92400e"/><circle cx="57" cy="60" r="7" fill="#92400e"/>
+      </svg>`,
+      giftbox: `<svg viewBox="0 0 80 80">
+        <rect x="18" y="32" width="44" height="34" rx="5" fill="#f59e0b"/>
+        <rect x="15" y="24" width="50" height="10" rx="3" fill="#fbbf24"/>
+        <rect x="36" y="24" width="8" height="42" fill="#ef4444"/>
+        <path d="M40 24 C28 10 20 18 32 24 Z" fill="#ef4444"/>
+        <path d="M40 24 C52 10 60 18 48 24 Z" fill="#dc2626"/>
+      </svg>`,
+      rose: `<svg viewBox="0 0 80 80">
+        <path d="M40 44 L40 68" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="48" cy="56" rx="8" ry="4" transform="rotate(-25 48 56)" fill="#22c55e"/>
+        <path d="M24 24 C24 14 56 14 56 24 C58 38 48 46 40 46 C32 46 22 38 24 24 Z" fill="#dc2626"/>
+        <path d="M29 22 Q40 31 51 22" stroke="#fca5a5" stroke-width="2" fill="none"/>
+      </svg>`,
+      cake: `<svg viewBox="0 0 80 80">
+        <ellipse cx="40" cy="54" rx="24" ry="12" fill="#cbd5e1"/>
+        <rect x="16" y="38" width="48" height="16" fill="#f8fafc"/>
+        <ellipse cx="40" cy="38" rx="24" ry="10" fill="#ffffff"/>
+        <rect x="38" y="21" width="4" height="14" rx="2" fill="#f1f5f9"/>
+        <path d="M40 13 C43 17 43 20 40 21 C37 20 37 17 40 13 Z" fill="#f59e0b"/>
+        <circle cx="28" cy="37" r="3" fill="#e11d48"/><circle cx="52" cy="37" r="3" fill="#e11d48"/>
+      </svg>`,
+      bouquet: `<svg viewBox="0 0 80 80">
+        <path d="M32 42 L42 66 M48 42 L38 66 M40 38 L40 68" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="31" cy="27" r="9" fill="#ec4899"/>
+        <circle cx="49" cy="27" r="9" fill="#eab308"/>
+        <circle cx="40" cy="37" r="9" fill="#f43f5e"/>
+      </svg>`,
+      rocket: `<svg viewBox="0 0 80 80">
+        <path d="M40 12 C53 24 53 45 40 55 C27 45 27 24 40 12 Z" fill="#e2e8f0"/>
+        <path d="M40 12 C46 18 49 24 50 30 L30 30 C31 24 34 18 40 12 Z" fill="#ef4444"/>
+        <circle cx="40" cy="36" r="7" fill="#0284c7" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M33 55 L40 69 L47 55 Z" fill="#f97316"/>
+      </svg>`,
+      trophy: `<svg viewBox="0 0 80 80">
+        <path d="M24 18 H56 V35 C56 45 48 51 40 51 C32 51 24 45 24 35 Z" fill="#facc15"/>
+        <rect x="36" y="51" width="8" height="10" fill="#eab308"/>
+        <rect x="26" y="61" width="28" height="6" rx="2" fill="#ca8a04"/>
+      </svg>`,
+      ring: `<svg viewBox="0 0 80 80">
+        <circle cx="40" cy="48" r="16" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+        <polygon points="40,14 51,23 40,32 29,23" fill="#38bdf8"/>
+        <polygon points="40,14 45,23 40,32 35,23" fill="#e0f2fe"/>
+      </svg>`,
+      gem: `<svg viewBox="0 0 80 80">
+        <polygon points="24,20 56,20 67,35 40,65 13,35" fill="#0ea5e9"/>
+        <polygon points="24,20 56,20 48,35 32,35" fill="#7dd3fc"/>
+      </svg>`,
+      champagne: `<svg viewBox="0 0 80 80">
+        <g transform="rotate(-32 40 42)">
+          <rect x="33" y="30" width="14" height="32" rx="4" fill="#3f6212"/>
+          <rect x="36" y="16" width="8" height="16" fill="#4d7c0f"/>
+          <rect x="35" y="13" width="10" height="5" rx="2" fill="#facc15"/>
+          <rect x="34" y="40" width="12" height="10" fill="#fef3c7"/>
+        </g>
+      </svg>`,
+      liberty: `<svg viewBox="0 0 80 80">
+        <path d="M24 66 C26 52 54 52 56 66 Z" fill="#10b981"/>
+        <circle cx="40" cy="39" r="14" fill="#34d399"/>
+        <polygon points="40,15 43,25 37,25" fill="#34d399"/>
+        <polygon points="26,21 33,27 29,30" fill="#34d399"/>
+        <polygon points="54,21 47,27 51,30" fill="#34d399"/>
+        <circle cx="35" cy="38" r="2.5" fill="#064e3b"/><circle cx="45" cy="38" r="2.5" fill="#064e3b"/>
+        <circle cx="62" cy="24" r="5" fill="#facc15"/>
+      </svg>`,
+      snake: `<svg viewBox="0 0 80 80">
+        <rect x="14" y="48" width="52" height="16" rx="8" fill="#cbd5e1"/>
+        <text x="40" y="60" font-size="13" font-weight="900" fill="#1e293b" text-anchor="middle">2025</text>
+        <path d="M32 48 C28 36 48 34 44 22 C42 16 34 16 34 22" stroke="#38bdf8" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <polygon points="30,14 40,14 35,7" fill="#ef4444"/>
+      </svg>`,
+      gingerbread: `<svg viewBox="0 0 80 80">
+        <circle cx="40" cy="24" r="12" fill="#d97706"/>
+        <path d="M22 38 H58 M40 34 V56 L30 68 M40 56 L50 68" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="36" cy="22" r="2" fill="#fff"/><circle cx="44" cy="22" r="2" fill="#fff"/>
+        <circle cx="40" cy="40" r="2.5" fill="#ef4444"/><circle cx="40" cy="48" r="2.5" fill="#38bdf8"/>
+      </svg>`,
+      keycap: `<svg viewBox="0 0 80 80">
+        <polygon points="20,26 60,26 68,58 12,58" fill="#cbd5e1"/>
+        <polygon points="24,22 56,22 60,46 20,46" fill="#f8fafc"/>
+        <path d="M40 40 C32 34 30 29 34 26 C37 24 40 27 40 29 C40 27 43 24 46 26 C50 29 48 34 40 40 Z" fill="#ef4444"/>
+      </svg>`,
+      moon: `<svg viewBox="0 0 80 80">
+        <path d="M46 16 C28 18 20 36 28 52 C34 63 48 66 58 60 C44 60 36 48 38 34 C39 26 43 20 46 16 Z" fill="#facc15"/>
+        <polygon points="54,44 56,49 61,49 57,52 58,57 54,54 50,57 51,52 47,49 52,49" fill="#fde047"/>
+      </svg>`,
+      monkey: `<svg viewBox="0 0 80 80">
+        <circle cx="24" cy="32" r="7" fill="#92400e"/><circle cx="56" cy="32" r="7" fill="#92400e"/>
+        <circle cx="40" cy="34" r="16" fill="#78350f"/>
+        <ellipse cx="40" cy="37" rx="11" ry="9" fill="#fde68a"/>
+        <rect x="28" y="49" width="24" height="16" rx="6" fill="#ef4444"/>
+        <circle cx="21" cy="46" r="6" fill="#facc15"/><circle cx="59" cy="46" r="6" fill="#facc15"/>
+      </svg>`,
+      ufcbox: `<svg viewBox="0 0 80 80">
+        <rect x="20" y="16" width="40" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="40" y="38" font-size="12" font-weight="900" fill="#facc15" text-anchor="middle">UFC</text>
+        <text x="40" y="55" font-size="14" font-weight="900" fill="#38bdf8" text-anchor="middle">?</text>
+      </svg>`,
+      peach: `<svg viewBox="0 0 80 80">
+        <ellipse cx="40" cy="58" rx="24" ry="7" fill="#e2e8f0"/>
+        <path d="M24 54 C20 38 30 24 36 32 L40 24 L44 32 C50 24 60 38 56 54 Z" fill="#fef3c7"/>
+        <circle cx="36" cy="42" r="2" fill="#451a03"/><circle cx="44" cy="42" r="2" fill="#451a03"/>
+      </svg>`,
+      potgold: `<svg viewBox="0 0 80 80">
+        <ellipse cx="40" cy="32" rx="18" ry="7" fill="#facc15"/>
+        <path d="M22 32 C18 52 26 64 40 64 C54 64 62 52 58 32 Z" fill="#15803d"/>
+        <rect x="33" y="14" width="14" height="10" rx="2" fill="#22c55e"/>
+      </svg>`,
+      sakura: `<svg viewBox="0 0 80 80">
+        <circle cx="40" cy="24" r="11" fill="#f472b6"/>
+        <circle cx="55" cy="36" r="11" fill="#ec4899"/>
+        <circle cx="49" cy="54" r="11" fill="#f472b6"/>
+        <circle cx="31" cy="54" r="11" fill="#ec4899"/>
+        <circle cx="25" cy="36" r="11" fill="#f472b6"/>
+        <circle cx="40" cy="40" r="6" fill="#fde047"/>
+      </svg>`,
+      cauldron: `<svg viewBox="0 0 80 80">
+        <path d="M22 34 C18 54 26 64 40 64 C54 64 62 54 58 34 Z" fill="#4c1d95"/>
+        <ellipse cx="40" cy="34" rx="18" ry="6" fill="#84cc16"/>
+        <circle cx="43" cy="34" r="5" fill="#fff"/><circle cx="43" cy="34" r="2" fill="#000"/>
+      </svg>`,
+      crystalball: `<svg viewBox="0 0 80 80">
+        <circle cx="40" cy="37" r="21" fill="#9333ea"/>
+        <circle cx="40" cy="37" r="10" fill="#f8fafc"/>
+        <circle cx="37" cy="36" r="2" fill="#1e1b4b"/><circle cx="43" cy="36" r="2" fill="#1e1b4b"/>
+        <rect x="26" y="57" width="28" height="7" rx="3" fill="#475569"/>
+      </svg>`,
+      mittens: `<svg viewBox="0 0 80 80">
+        <rect x="18" y="24" width="18" height="28" rx="9" transform="rotate(-15 27 38)" fill="#ef4444"/>
+        <rect x="44" y="24" width="18" height="28" rx="9" transform="rotate(15 53 38)" fill="#dc2626"/>
+        <path d="M26 50 Q40 64 54 50" stroke="#f87171" stroke-width="2.5" fill="none"/>
+      </svg>`
+    };
+
+    function giftIcon(key, cls = '') {
+      const svg = TG_GIFT_SVGS[key] || TG_GIFT_SVGS.gem;
+      return `<span class="tg-gift ${cls}">${svg}</span>`;
+    }
+
+    // Complete Telegram Gifts & Market NFT Catalog from user's screenshots
+    const TELEGRAM_GIFTS = [
+      // Standard Telegram Gifts (IMG_1080)
+      { id: 'tg1',  key: 'heart',       name: 'Сердце с лентой',   price: 15,  isNft: false },
+      { id: 'tg2',  key: 'bear',        name: 'Плюшевый мишка',   price: 15,  isNft: false },
+      { id: 'tg3',  key: 'giftbox',     name: 'Подарочный бокс',  price: 25,  isNft: false },
+      { id: 'tg4',  key: 'rose',        name: 'Алая роза',        price: 25,  isNft: false },
+      { id: 'tg5',  key: 'cake',        name: 'Праздничный торт', price: 50,  isNft: false },
+      { id: 'tg6',  key: 'bouquet',     name: 'Букет цветов',     price: 50,  isNft: false },
+      { id: 'tg7',  key: 'rocket',      name: 'Ракета Telegram',  price: 50,  isNft: false },
+      { id: 'tg8',  key: 'trophy',      name: 'Золотой кубок',    price: 100, isNft: false },
+      { id: 'tg9',  key: 'ring',        name: 'Кольцо с алмазом', price: 100, isNft: false },
+      { id: 'tg10', key: 'gem',         name: 'Кристалл TON',     price: 100, isNft: false },
+      { id: 'tg11', key: 'champagne',   name: 'Шампанское',       price: 50,  isNft: false },
+      // Market NFT Gifts (green "маркет" badge from IMG_1080 & IMG_1081)
+      { id: 'nft1', key: 'liberty',     name: 'Статуя Свободы',   price: 393, isNft: true },
+      { id: 'nft2', key: 'snake',       name: 'Змейка 2025',      price: 367, isNft: true },
+      { id: 'nft3', key: 'gingerbread', name: 'Пряничный человечек', price: 367, isNft: true },
+      { id: 'nft4', key: 'keycap',      name: 'Кнопка Сердце',    price: 465, isNft: true },
+      { id: 'nft5', key: 'moon',        name: 'Лунный кулон',     price: 471, isNft: true },
+      { id: 'nft6', key: 'monkey',      name: 'Обезьянка с тарелками', price: 576, isNft: true },
+      { id: 'nft7', key: 'ufcbox',      name: 'UFC Mystery Box',  price: 500, isNft: true },
+      { id: 'nft8', key: 'peach',       name: 'Сладкий моти',     price: 656, isNft: true },
+      { id: 'nft9', key: 'potgold',     name: 'Горшочек золота',  price: 367, isNft: true },
+      { id: 'nft10',key: 'sakura',      name: 'Цветок Сакуры',    price: 754, isNft: true },
+      { id: 'nft11',key: 'cauldron',    name: 'Котёл зелья',      price: 367, isNft: true },
+      { id: 'nft12',key: 'crystalball', name: 'Магический шар',   price: 943, isNft: true },
+      { id: 'nft13',key: 'mittens',     name: 'Зимние варежки',   price: 629, isNft: true }
+    ];
+
+    const CASES_DATA = [
+      { id: 'market-nft', name: 'Маркет NFT', price: 450, max: 943, mainKey: 'crystalball', cat: 'lux', items: [
+        { key: 'crystalball', name: 'Магический шар', price: 943, isNft: true },
+        { key: 'sakura',      name: 'Цветок Сакуры',  price: 754, isNft: true },
+        { key: 'peach',       name: 'Сладкий моти',   price: 656, isNft: true },
+        { key: 'mittens',     name: 'Зимние варежки', price: 629, isNft: true },
+        { key: 'snake',       name: 'Змейка 2025',    price: 367, isNft: true }
+      ]},
+      { id: 'mystic', name: 'Мистика Telegram', price: 320, max: 576, mainKey: 'liberty', cat: 'lux', items: [
+        { key: 'monkey',      name: 'Обезьянка',      price: 576, isNft: true },
+        { key: 'moon',        name: 'Лунный кулон',   price: 471, isNft: true },
+        { key: 'keycap',      name: 'Кнопка Сердце',  price: 465, isNft: true },
+        { key: 'liberty',     name: 'Статуя Свободы', price: 393, isNft: true }
+      ]},
+      { id: 'classic', name: 'Классика Stars', price: 60, max: 100, mainKey: 'ring', cat: 'all', items: [
+        { key: 'ring',        name: 'Кольцо с алмазом', price: 100, isNft: false },
+        { key: 'trophy',      name: 'Золотой кубок',    price: 100, isNft: false },
+        { key: 'gem',         name: 'Кристалл TON',     price: 100, isNft: false },
+        { key: 'rocket',      name: 'Ракета Telegram',  price: 50,  isNft: false }
+      ]},
+      { id: 'starter', name: 'Бесплатный старт', price: 0, max: 50, mainKey: 'giftbox', cat: 'free', items: [
+        { key: 'cake',        name: 'Праздничный торт', price: 50,  isNft: false },
+        { key: 'rose',        name: 'Алая роза',        price: 25,  isNft: false },
+        { key: 'bear',        name: 'Плюшевый мишка',   price: 15,  isNft: false },
+        { key: 'heart',       name: 'Сердце с лентой',   price: 15,  isNft: false }
+      ]}
+    ];
+
+    const NFT_TARGETS = [
+      { key: 'liberty',     name: 'Статуя Свободы', price: 393, isNft: true },
+      { key: 'moon',        name: 'Лунный кулон',   price: 471, isNft: true },
+      { key: 'sakura',      name: 'Цветок Сакуры',  price: 754, isNft: true },
+      { key: 'crystalball', name: 'Магический шар', price: 943, isNft: true }
+    ];
+
+    // App State
     let state = {
+      nickname: '',
       mode: 'demo',
       realBalance: 0,
       demoBalance: 6897,
       inventory: [
-        { id: 1, name: 'Красная роза', emoji: '🌹', price: 150 },
-        { id: 2, name: 'Кепка', emoji: '🧢', price: 850 }
+        { id: 1, key: 'snake',   name: 'Змейка 2025',    price: 367, isNft: true },
+        { id: 2, key: 'liberty', name: 'Статуя Свободы', price: 393, isNft: true },
+        { id: 3, key: 'ring',    name: 'Кольцо с алмазом', price: 100, isNft: false }
       ],
-      caseFilter: 'all'
+      caseFilter: 'all',
+      shopFilter: 'all'
     };
-
-    const CASES_DATA = [
-      { id: 'frontman', name: 'Фронтмен', price: 4137, max: 184979, emoji: '🎭', cat: 'lux', items: [
-        { name: 'Лягушонок', emoji: '🐸', price: 45000 },
-        { name: 'Кепка', emoji: '🧢', price: 8500 },
-        { name: 'Кристалл', emoji: '💎', price: 4200 },
-        { name: 'Кубок', emoji: '🏆', price: 2500 },
-        { name: 'Красная роза', emoji: '🌹', price: 900 }
-      ]},
-      { id: 'winner', name: 'Победитель', price: 2758, max: 122412, emoji: '🏆', cat: 'lux', items: [
-        { name: 'Кольцо', emoji: '💍', price: 25000 },
-        { name: 'Трофей', emoji: '🏆', price: 6000 },
-        { name: 'Шампанское', emoji: '🍾', price: 2800 },
-        { name: 'Медаль', emoji: '🎖️', price: 1100 }
-      ]},
-      { id: 'rocket', name: 'Космос', price: 500, max: 15000, emoji: '🚀', cat: 'all', items: [
-        { name: 'Космонавт', emoji: '🧑‍🚀', price: 5000 },
-        { name: 'Ракета', emoji: '🚀', price: 1200 },
-        { name: 'Луна', emoji: '🌙', price: 550 },
-        { name: 'Звезда', emoji: '✨', price: 200 }
-      ]},
-      { id: 'starter', name: 'Бесплатный старт', price: 0, max: 500, emoji: '🎁', cat: 'free', items: [
-        { name: 'Подарок', emoji: '💝', price: 250 },
-        { name: 'Красная роза', emoji: '🌹', price: 100 },
-        { name: 'Леденец', emoji: '🍭', price: 35 }
-      ]}
-    ];
-
-    const SHOP_GIFTS = [
-      { id: 'sg1', name: 'Плюшевый мишка', tag: 'Подарок HumUp', emoji: '🧸', price: 250 },
-      { id: 'sg2', name: 'Красная роза', tag: 'Подарок HumUp', emoji: '🌹', price: 400 },
-      { id: 'sg3', name: 'Тортик', tag: 'Праздничный', emoji: '🎂', price: 650 },
-      { id: 'sg4', name: 'Кольцо с алмазом', tag: 'Премиум', emoji: '💍', price: 1500 },
-      { id: 'sg5', name: 'Кубок победителя', tag: 'Коллекция', emoji: '🏆', price: 2200 },
-      { id: 'sg6', name: 'Космо-ракета', tag: 'Лимитированный', emoji: '🚀', price: 3100 }
-    ];
-
-    const NFT_TARGETS = [
-      { name: 'Мишка', emoji: '🧸', price: 220 },
-      { name: 'Красная роза', emoji: '🌹', price: 500 },
-      { name: 'Кепка', emoji: '🧢', price: 1200 },
-      { name: 'Лягушонок', emoji: '🐸', price: 5000 }
-    ];
 
     let upgBet = 100;
     let upgTargetIdx = 0;
     let upgChance = 45;
 
+    // Nickname Onboarding & Profile Update
+    function initNickname() {
+      const saved = localStorage.getItem('humup_nick');
+      if (saved) {
+        applyNickname(saved);
+        document.getElementById('nickOverlay').classList.add('hidden');
+      } else if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const u = tg.initDataUnsafe.user;
+        document.getElementById('nickEntryInput').value = u.username ? '@' + u.username : u.first_name;
+      }
+    }
+
+    function saveNickname() {
+      const raw = document.getElementById('nickEntryInput').value.trim();
+      const nick = raw ? raw : '@HumUp_Player';
+      localStorage.setItem('humup_nick', nick);
+      applyNickname(nick);
+      document.getElementById('nickOverlay').classList.add('hidden');
+      showToast('Добро пожаловать в HumUp, ' + nick + '!');
+    }
+
+    function openNickEditor() {
+      document.getElementById('nickEntryInput').value = state.nickname;
+      document.getElementById('nickOverlay').classList.remove('hidden');
+    }
+
+    function applyNickname(nick) {
+      state.nickname = nick;
+      document.getElementById('displayNick').textContent = nick;
+      const clean = nick.replace(/^@+/, '') || 'H';
+      const first = clean[0].toUpperCase();
+      document.getElementById('headerAvatar').textContent = first;
+      document.getElementById('profAvatar').textContent = first;
+    }
+
+    // Balance & UI Sync
     function getBalance() {
       return state.mode === 'demo' ? state.demoBalance : state.realBalance;
     }
@@ -1333,11 +1679,11 @@
 
     // Live Feed Generator
     const LIVE_SAMPLES = [
-      { game: 'Апгрейд', name: 'Красная роза', mult: '×2.5', emoji: '🌹' },
-      { game: 'Апгрейд', name: 'Ракета', mult: '×1.8', emoji: '🚀' },
-      { game: 'Кейсы', name: 'Кепка', mult: '8 500★', emoji: '🧢' },
-      { game: 'Ракетка', name: 'Выигрыш', mult: '×4.2', emoji: '💎' },
-      { game: 'Мины', name: 'Кристалл', mult: '×3.1', emoji: '💠' }
+      { game: 'Апгрейд', name: 'Магический шар', mult: '943★', key: 'crystalball' },
+      { game: 'Магазин', name: 'Змейка 2025',    mult: 'NFT',  key: 'snake' },
+      { game: 'Кейсы',   name: 'Цветок Сакуры',  mult: '754★', key: 'sakura' },
+      { game: 'Ракетка', name: 'Кольцо TON',     mult: '×3.4', key: 'ring' },
+      { game: 'Магазин', name: 'Статуя Свободы', mult: 'NFT',  key: 'liberty' }
     ];
 
     function pushLiveItem(item) {
@@ -1345,7 +1691,7 @@
       const div = document.createElement('div');
       div.className = 'live-item';
       div.innerHTML = `
-        <div class="live-emoji">${item.emoji}</div>
+        ${giftIcon(item.key, 'live-thumb')}
         <div class="live-info">
           <span class="live-game">${item.game}</span>
           <span class="live-prize">${item.name}<span class="live-mult">${item.mult}</span></span>
@@ -1359,7 +1705,7 @@
     setInterval(() => {
       const rnd = LIVE_SAMPLES[Math.floor(Math.random() * LIVE_SAMPLES.length)];
       pushLiveItem(rnd);
-      document.getElementById('onlineCount').textContent = 54 + Math.floor(Math.random() * 15);
+      document.getElementById('onlineCount').textContent = 58 + Math.floor(Math.random() * 16);
     }, 3500);
 
     // Cases Render & Spin
@@ -1382,8 +1728,8 @@
       grid.innerHTML = filtered.map(c => `
         <div class="case-card" onclick="openCaseModal('${c.id}')">
           <div class="case-visual">
-            ${c.emoji}
-            <div class="case-mini-items">${c.items.slice(0,3).map(i => i.emoji).join('')}</div>
+            ${giftIcon(c.mainKey, 'case-main-art')}
+            <div class="case-mini-items">${c.items.slice(0,3).map(i => giftIcon(i.key)).join('')}</div>
           </div>
           <div class="case-name">${c.name}</div>
           <div class="case-price-pill">${c.price === 0 ? 'Бесплатно' : c.price.toLocaleString('ru-RU') + ' ★'}</div>
@@ -1392,34 +1738,56 @@
       `).join('');
     }
 
-    // Shop Render & Buy
+    // Telegram Gifts & Market NFT Shop
+    function filterShop(cat, btn) {
+      state.shopFilter = cat;
+      document.querySelectorAll('#screen-shop .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderShop();
+    }
+
     function renderShop() {
       const q = document.getElementById('shopSearch').value.toLowerCase();
       const grid = document.getElementById('shopGrid');
-      const list = SHOP_GIFTS.filter(g => g.name.toLowerCase().includes(q) || g.tag.toLowerCase().includes(q));
+      const list = TELEGRAM_GIFTS.filter(g => {
+        const matchCat = state.shopFilter === 'all' || (state.shopFilter === 'nft' && g.isNft) || (state.shopFilter === 'gift' && !g.isNft);
+        const matchText = g.name.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
       grid.innerHTML = list.map(g => `
-        <div class="shop-card">
-          <div class="shop-emoji">${g.emoji}</div>
+        <div class="shop-card" onclick="buyShopGift('${g.id}')">
+          ${g.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
+          ${giftIcon(g.key, 'shop-gift-art')}
           <div class="shop-name">${g.name}</div>
-          <div class="shop-sub">${g.tag}</div>
-          <button class="shop-buy-btn" onclick="buyShopGift('${g.id}')">Купить · ${g.price.toLocaleString('ru-RU')} ★</button>
+          <div class="shop-price-pill">★ ${g.price}${g.isNft ? '+' : ''}</div>
         </div>
       `).join('');
     }
 
     function buyShopGift(id) {
-      const gift = SHOP_GIFTS.find(g => g.id === id);
+      const gift = TELEGRAM_GIFTS.find(g => g.id === id);
       if (!gift) return;
       if (getBalance() < gift.price) {
         showToast('Недостаточно звёзд ★');
         return;
       }
       setBalance(getBalance() - gift.price);
-      state.inventory.unshift({ id: Date.now(), name: gift.name, emoji: gift.emoji, price: gift.price });
+      state.inventory.unshift({
+        id: Date.now(),
+        key: gift.key,
+        name: gift.name,
+        price: gift.price,
+        isNft: gift.isNft
+      });
       syncUI();
-      pushLiveItem({ game: 'Магазин', name: gift.name, mult: gift.price + '★', emoji: gift.emoji });
-      showToast(`Куплено: ${gift.emoji} ${gift.name}`);
+      pushLiveItem({
+        game: gift.isNft ? 'Маркет NFT' : 'Подарки',
+        name: gift.name,
+        mult: gift.price + '★',
+        key: gift.key
+      });
+      showToast(`Куплен ${gift.isNft ? 'NFT ' : ''}подарок «${gift.name}»!`);
     }
 
     function openCaseModal(caseId) {
@@ -1435,17 +1803,17 @@
 
       content.innerHTML = `
         <div class="modal-header">
-          <h3>${c.emoji} Кейс «${c.name}»</h3>
+          <h3>Кейс «${c.name}»</h3>
           <button class="circle-btn" onclick="closeModal()">✕</button>
         </div>
         <div class="roulette-window">
           <div class="roulette-marker"></div>
           <div class="roulette-track" id="caseTrack">
-            ${stripItems.map(it => `<div class="r-card">${it.emoji}<span>${it.price}★</span></div>`).join('')}
+            ${stripItems.map(it => `<div class="r-card">${giftIcon(it.key)}<span>${it.price}★</span></div>`).join('')}
           </div>
         </div>
         <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-          Возможный дроп: ${c.items.map(i => i.emoji + ' ' + i.name).join(' · ')}
+          Внутри: ${c.items.map(i => i.name).join(' · ')}
         </p>
         <button class="primary-btn" id="spinCaseBtn" onclick="runCaseSpin('${c.id}')">
           Открыть за ${c.price === 0 ? '0 ★' : c.price.toLocaleString('ru-RU') + ' ★'}
@@ -1474,8 +1842,8 @@
         const won = window._pendingWin;
         state.inventory.unshift({ id: Date.now(), ...won });
         syncUI();
-        pushLiveItem({ game: 'Кейсы', name: won.name, mult: won.price + '★', emoji: won.emoji });
-        showToast(`Выпало: ${won.emoji} ${won.name} (${won.price} ★)!`);
+        pushLiveItem({ game: 'Кейсы', name: won.name, mult: won.price + '★', key: won.key });
+        showToast(`Выпал подарок: ${won.name} (${won.price} ★)!`);
         btn.disabled = false;
         btn.textContent = 'Открыть ещё раз';
         track.style.transition = 'none';
@@ -1500,7 +1868,7 @@
     }
 
     function cycleUpgradeBet() {
-      const steps = [50, 100, 250, 500, 1000];
+      const steps = [50, 100, 250, 500];
       const next = steps[(steps.indexOf(upgBet) + 1) % steps.length] || 100;
       upgBet = next;
       const target = NFT_TARGETS[upgTargetIdx];
@@ -1512,7 +1880,7 @@
     function cycleTargetNft() {
       upgTargetIdx = (upgTargetIdx + 1) % NFT_TARGETS.length;
       const t = NFT_TARGETS[upgTargetIdx];
-      document.getElementById('upgTargetLabel').textContent = `${t.emoji} ${t.name} (${t.price}★)`;
+      document.getElementById('upgTargetLabel').innerHTML = `${giftIcon(t.key)}<span>${t.name}</span>`;
       updateUpgradeChance(upgChance);
     }
 
@@ -1540,8 +1908,8 @@
         if (isWin) {
           state.inventory.unshift({ id: Date.now(), ...target });
           syncUI();
-          pushLiveItem({ game: 'Апгрейд', name: target.name, mult: '×' + (target.price / upgBet).toFixed(1), emoji: target.emoji });
-          showToast(`Успех! Получен ${target.emoji} ${target.name}`);
+          pushLiveItem({ game: 'Апгрейд', name: target.name, mult: '×' + (target.price / upgBet).toFixed(1), key: target.key });
+          showToast(`Успех! Получен NFT «${target.name}»`);
         } else {
           showToast('Не повезло в этот раз');
         }
@@ -1659,7 +2027,7 @@
             <button class="circle-btn" onclick="closeModal()">✕</button>
           </div>
           <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Дуэль 1 на 1 против Chad за банк 200 ★ (ваш взнос 100 ★).
+            Дуэль 1 на 1 против соперника за банк 200 ★ (ваш взнос 100 ★).
           </p>
           <button class="primary-btn" onclick="playBattle()">Начать дуэль · 100 ★</button>
         `;
@@ -1674,7 +2042,7 @@
           </p>
           <button class="primary-btn" onclick="playChicken()">Перейти дорогу · 100 ★</button>
         `;
-      } else if (type === 'contract') {
+      } else {
         content.innerHTML = `
           <div class="modal-header">
             <h3>📜 Контракт</h3>
@@ -1685,23 +2053,13 @@
           </p>
           <button class="primary-btn" onclick="playContract()">Подписать · 100 ★</button>
         `;
-      } else {
-        content.innerHTML = `
-          <div class="modal-header">
-            <h3>🎲 Быстрая игра</h3>
-            <button class="circle-btn" onclick="closeModal()">✕</button>
-          </div>
-          <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px;">
-            Сделайте ставку 100 ★ на удвоение баланса (шанс 50%).
-          </p>
-          <button class="primary-btn" onclick="quickFlip()">Поставить 100 ★ (×2)</button>
-        `;
       }
       modal.classList.add('open');
     }
 
     function closeModal() {
       clearInterval(window._rocketTimer);
+      window._rocketRunning = false;
       document.getElementById('gameModal').classList.remove('open');
     }
 
@@ -1721,19 +2079,22 @@
       setBalance(getBalance() - 100);
       window._rocketRunning = true;
       window._currMult = 1.0;
-      const crashPoint = 1.1 + Math.random() * 3.8;
+      const crashPoint = 1.15 + Math.random() * 3.6;
       btn.textContent = 'Забрать выигрыш';
 
       window._rocketTimer = setInterval(() => {
         window._currMult += 0.07;
-        document.getElementById('rocketMult').textContent = window._currMult.toFixed(2) + '×';
-        document.getElementById('rocketShip').style.transform = `translateY(-${Math.min(35, (window._currMult - 1) * 12)}px)`;
+        const multEl = document.getElementById('rocketMult');
+        const shipEl = document.getElementById('rocketShip');
+        if (!multEl || !shipEl) return;
+        multEl.textContent = window._currMult.toFixed(2) + '×';
+        shipEl.style.transform = `translateY(-${Math.min(35, (window._currMult - 1) * 12)}px)`;
 
         if (window._currMult >= crashPoint) {
           clearInterval(window._rocketTimer);
           window._rocketRunning = false;
-          document.getElementById('rocketShip').textContent = '💥';
-          document.getElementById('rocketMult').style.color = 'var(--red)';
+          shipEl.textContent = '💥';
+          multEl.style.color = 'var(--red)';
           btn.textContent = 'Взрыв! Ещё раз (100 ★)';
           setTimeout(() => {
             if (document.getElementById('rocketShip')) {
@@ -1788,13 +2149,13 @@
       if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
       setBalance(getBalance() - 100);
       const r = Math.random();
-      const landed = r < 0.05 ? 'gold' : (r < 0.525 ? 'red' : 'black');
+      const landed = r < 0.06 ? 'gold' : (r < 0.53 ? 'red' : 'black');
       if (landed === color) {
         const mult = color === 'gold' ? 18 : 2;
         setBalance(getBalance() + 100 * mult);
-        showToast(`Выпало ${landed}! Выигрыш ${100 * mult} ★`);
+        showToast(`Выигрыш ${100 * mult} ★!`);
       } else {
-        showToast(`Выпало ${landed}, мимо`);
+        showToast('Мимо, попробуйте ещё');
       }
     }
 
@@ -1848,9 +2209,9 @@
       setBalance(getBalance() - 100);
       if (Math.random() < 0.5) {
         setBalance(getBalance() + 200);
-        showToast('Победа над Chad! +200 ★');
+        showToast('Победа в дуэли! +200 ★');
       } else {
-        showToast('Chad забрал раунд');
+        showToast('Соперник забрал раунд');
       }
     }
 
@@ -1872,17 +2233,6 @@
       const win = Math.round(100 * Number(m));
       setBalance(getBalance() + win);
       showToast(`Контракт выполнен: ×${m} (+${win} ★)`);
-    }
-
-    function quickFlip() {
-      if (getBalance() < 100) return showToast('Недостаточно звёзд ★');
-      setBalance(getBalance() - 100);
-      if (Math.random() > 0.5) {
-        setBalance(getBalance() + 200);
-        showToast('Победа! +200 ★');
-      } else {
-        showToast('Мимо, попробуйте ещё');
-      }
     }
 
     // Profile, Demo & Inventory
@@ -1908,7 +2258,7 @@
         showToast('+1 000 демо ★ начислено');
       } else {
         setBalance(getBalance() + 500);
-        showToast('Тестовое пополнение +500 ★');
+        showToast('Пополнение +500 ★');
       }
     }
 
@@ -1917,7 +2267,7 @@
       if (code === 'HUMUP') {
         setBalance(getBalance() + 500);
         document.getElementById('promoInput').value = '';
-        showToast('Промокод активирован: +500 ★');
+        showToast('Промокод HUMUP активирован: +500 ★');
       } else {
         showToast('Неверный промокод (попробуйте HUMUP)');
       }
@@ -1941,9 +2291,10 @@
       }
       grid.innerHTML = state.inventory.map((item, idx) => `
         <div class="inv-item">
-          <span class="emoji">${item.emoji}</span>
+          ${item.isNft ? '<div class="market-ribbon">маркет</div>' : ''}
+          ${giftIcon(item.key)}
           <span class="name">${item.name}</span>
-          <span class="val">${item.price} ★</span>
+          <span class="val">★ ${item.price}</span>
           <button class="inv-sell" onclick="sellItem(${idx})">Продать</button>
         </div>
       `).join('');
@@ -1956,23 +2307,23 @@
       showToast(`Продано: ${item.name} (+${item.price} ★)`);
     }
 
-    // Snowflakes background
-    const snowContainer = document.getElementById('snow');
-    for (let i = 0; i < 24; i++) {
-      const flake = document.createElement('div');
-      flake.className = 'snowflake';
-      const size = 2 + Math.random() * 3;
-      flake.style.width = size + 'px';
-      flake.style.height = size + 'px';
-      flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.animationDuration = (6 + Math.random() * 8) + 's';
-      flake.style.animationDelay = (-Math.random() * 10) + 's';
-      snowContainer.appendChild(flake);
+    // Background rising sparks
+    const bgFx = document.getElementById('bgFx');
+    for (let i = 0; i < 22; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'spark';
+      sp.style.left = Math.random() * 100 + 'vw';
+      sp.style.animationDuration = (7 + Math.random() * 9) + 's';
+      sp.style.animationDelay = (-Math.random() * 10) + 's';
+      bgFx.appendChild(sp);
     }
 
-    // Init
+    // Init everything cleanly
+    initNickname();
     renderCases();
     renderShop();
+    const initTarget = NFT_TARGETS[0];
+    document.getElementById('upgTargetLabel').innerHTML = `${giftIcon(initTarget.key)}<span>${initTarget.name}</span>`;
     updateUpgradeChance(45);
     syncUI();
   </script>
